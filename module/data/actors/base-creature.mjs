@@ -63,10 +63,12 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
     super.prepareDerivedData();
     
-    // Prepare Size related values
+    // Prepare derived stats
     const size = this.stats.size;
-    const scale = parseFloat((0.4 / size ** -0.5 + 0.4).toFixed(2));
     this.stats.sizeFraction = game.weirdwizard.utils.nearestFraction(size);
+
+    // Prepare Size token resizing
+    const scale = parseFloat((0.4 / size ** -0.5 + 0.4).toFixed(2));
 
     // Make Token Sizes match Actor Size value through an artificial AE Change applied to token
     this.parent.tokenActiveEffectChanges.initial.push(
@@ -80,13 +82,15 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
     )
 
     // Make Token Scale change proportional to Actor Size
+    const finalScale = size < 1 ? scale : 1; // Only scale for Size < 1
+    
     this.parent.tokenActiveEffectChanges.initial.push(
       ...["texture.scaleX", "texture.scaleY"].map(key => ({
         key,
         phase: "initial",
         priority: 5,
         type: "multiply",
-        value: size < 1 ? scale : 1 // Only scale for Size < 1
+        value: finalScale
       }))
     )
   }

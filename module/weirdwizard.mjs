@@ -362,15 +362,16 @@ Hooks.once('ready', function (app, html) {
  * This function runs after game data has been requested and loaded from the servers, so entities exist
  */
 Hooks.once('setup', function () {
-  // Get afflictions
+  // Get WW status effects (Afflictions)
+  const oldEffects = [... CONFIG.statusEffects];
   const afflictions = game.settings.get('weirdwizard', 'availableAfflictions');
   const statusEffects = [... Object.values(afflictions)];
 
-  // Add invisible and dead status to the list of statusEffects so that
-  statusEffects.push(CONFIG.statusEffects.find(e => e.id === 'invisible'));
-  statusEffects.push(CONFIG.statusEffects.find(e => e.id === 'dead'));
+  // Add invisible and dead status to the list of statusEffects
+  statusEffects.push(oldEffects.find(e => e.id === 'invisible'));
+  statusEffects.push(oldEffects.find(e => e.id === 'dead'));
 
-  // Assign Afflictions to token HUD
+  // Assign to CONFIG
   CONFIG.statusEffects = statusEffects;
 
   // Assign blinded as the BLIND special status effect
