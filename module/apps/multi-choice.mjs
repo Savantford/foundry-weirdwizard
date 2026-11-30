@@ -73,6 +73,7 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
       for (const choice of section.choices) {
         if (choice.path) choice.value = foundry.utils.getProperty(this.document, choice.path);
       }
+      
     }
     
     // Define submit button label
