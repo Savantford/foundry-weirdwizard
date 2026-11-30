@@ -63,20 +63,17 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
       document: opt.document,
       sections: {...opt.sections}
     }
-    
-    // Prepare sections
-    for (const s in context.sections) {
-      const section = context.sections[s];
 
+    // Prepare sections
+    for (const section of Object.values(context.sections)) {
       // Prepare cols
-      if (!section.cols) section.cols = 'auto auto';
+      section.cols ??= 'auto auto';
 
       // Prepare choices
-      for (const c in section.choices) {
-        const choice = section.choices[c];
-
+      for (const choice of section.choices) {
         if (choice.path) choice.value = foundry.utils.getProperty(this.document, choice.path);
       }
+      
     }
     
     // Define submit button label
@@ -138,13 +135,8 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
 
     // Handle specific purposes
     switch (opt.purpose) {
-
-      case 'editWeaponTraits':
-        opt.document.update(obj);
-      break;
-
       // Update Afflictions
-      case 'updateAfflictions':
+      case 'updateAfflictions': {
         const ActiveEffect = getDocumentClass("ActiveEffect");
 
         for (const affId in CONFIG.WW.AFFLICTIONS) {
@@ -160,10 +152,10 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
             if (affliction) await affliction.delete();
           }
         }
-      break;
+      }; break;
 
       // Chat Effect Application
-      case 'applyEffect':
+      case 'applyEffect': {
         const value = opt.dataset.value;
         const effect = opt.dataset.effectUuid;
 
@@ -181,10 +173,10 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
             case 'applyEffect': target.applyEffect(effect); break;
           }
         }
-      break;
+      }; break;
 
       // Inline Attribute Call
-      case 'attributeCall':
+      case 'attributeCall': {
         const { attribute, fixedBoons } = opt.dataset;
 
         for (const uuid in selected) {
@@ -212,9 +204,7 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
 
           actor.useActivity(activityOptions);
         }
-
-      break;    
-      
+      }; break;
     }
     
   }

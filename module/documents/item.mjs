@@ -255,7 +255,7 @@ export default class WWItem extends WWDocumentMixin(foundry.documents.Item) {
       shape = area.shape ?? 'circle',
       measure = area.measure ?? 5,
       width = (area.width === 0 ? 0.25 : area.width) ?? 1, // Width for line
-      attached = area.attached ?? true,
+      attached = area.shape === 'emanation' ? area.attached : false,
       color = area.color ?? game.user.color,
       restriction = area.restriction
     } = options;
