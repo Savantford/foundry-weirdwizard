@@ -76,7 +76,7 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
         key,
         phase: "initial",
         priority: 5,
-        type: "multiply",
+        type: "override",
         value: size >= 1 ? size : 1 // Limit token dimension to 1 yard
       }))
     )
