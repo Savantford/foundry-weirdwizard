@@ -185,21 +185,20 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
 
           const activityOptions = {
             actor,
-            roll: {
-              attribute: {
-                key: attribute
-              },
-              boons: {
-                fixed: parseInt(fixedBoons)
-              }
-            },
             message: {
               flavor: _loc(CONFIG.WW.ROLL_ATTRIBUTES[attribute]),
               content: '',  
             },
-            args: {
-              noTargeting: true
-            }
+            
+            steps: [
+              {
+                operation: 'roll',
+                roll: {
+                  attribute,
+                  boons: { fixed: parseInt(fixedBoons)}
+                }
+              }
+            ]
           }
 
           actor.useActivity(activityOptions);
