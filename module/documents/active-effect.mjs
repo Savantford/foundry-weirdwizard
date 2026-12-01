@@ -10,7 +10,7 @@ export default class WWActiveEffect extends WWDocumentMixin(foundry.documents.Ac
   
   /** @inheritDoc */
   _onDelete(options, userId) {
-    if (this.isTemporary && this.actor) ChatMessage.create({
+    if (game.userId === userId && this.isTemporary && this.actor) ChatMessage.create({
       type: 'status',
       content: `<p>${this.actor.link}:
         <a class="content-link" data-tooltip="${escape(this.description)}"><img src="${this.img}"> ${this.name}</a>
