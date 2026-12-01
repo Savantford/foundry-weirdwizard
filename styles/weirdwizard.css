@@ -4656,18 +4656,6 @@ ol.list-entries.inline {
   filter: drop-shadow(0 0 0px var(--control-active-border-color)) drop-shadow(0 0 0px var(--control-active-border-color));
 }
 
-.activity-app .roll-details {
-  padding: 0 0.5em;
-  font: inherit;
-
-  .wrapper {
-    display: flex;
-    flex-flow: column;
-    gap: 5px;
-    padding: 5px;
-  }
-}
-
 .weirdwizard .form-footer button:hover,
 .weirdwizard .form-footer button:focus,
 .weirdwizard.roll-table-sheet .form-footer > button:hover,
@@ -4676,8 +4664,6 @@ ol.list-entries.inline {
 #multi-choice .mc-buttons button:focus,
 .activity-app .window-content button:hover,
 .activity-app .window-content button:focus,
-.activity-app .roll-details:hover,
-.activity-app .roll-details:focus,
 #roll-damage .form-footer button:hover,
 #roll-damage .form-footer button:focus {
   border-image-source: url(../assets/ui/plates/single-transparent-thicker.svg);
@@ -5461,36 +5447,48 @@ details.document-card .card-header:hover::after {
       color: var(--pink);
     }
   }
+
+  .automation-step {
+    .roll {
+      .roll-details {
+        display: flex;
+        flex-flow: column;
+        gap: 5px;
+        padding: 0.5em;
+        font: inherit;
+      }
+
+      .override input {
+        width: 30px;
+      }
+
+      .adjustment-widget {
+        margin-top: 7px;
+
+        > a {
+          background: url(../assets/icons/boons-colored.svg);
+          background-size: contain;
+        }
+
+        > a.down {
+          background-image: url(../assets/icons/banes-colored.svg);
+        }
+      }
+
+      h4.boons-header {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        padding: 2px 5px 2px 7px;
+      }
+
+      .boons-display {
+        text-align: center;
+        width: 30px;
+      }
+    }
+  }
   
-  h4.boons-header {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    padding: 2px 5px 2px 7px;
-  }
-
-  .boons-display {
-    text-align: center;
-    width: 30px;
-  }
-
-  .adjustment-widget {
-    margin-top: 7px;
-
-    > a {
-      background: url(../assets/icons/boons-colored.svg);
-      background-size: contain;
-    }
-
-    > a.down {
-      background-image: url(../assets/icons/banes-colored.svg);
-    }
-  }
-
-  .override input {
-    width: 30px;
-  }
-
   .targets-box {
     li {
       display: flex;

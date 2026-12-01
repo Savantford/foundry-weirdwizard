@@ -44,7 +44,6 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       placeArea: ActivityApp.#placeArea,
 
       // Roll
-      toggleRollDetails: ActivityApp.#onToggleRollDetails,
       situationalUp: ActivityApp.#changeSituationalBoons,
       situationalDown: ActivityApp.#changeSituationalBoons
     },
@@ -364,18 +363,6 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
   /* -------------------------------------------- */
   /*  Roll Actions                                */
-  /* -------------------------------------------- */
-
-  /**
-   * @param {PointerEvent} event - The originating click event
-   * @param {HTMLElement} target - the capturing HTML element which defined a [data-action]
-  */
-  static #onToggleRollDetails(event, target) {
-    const open = target.parentNode.open;
-    
-    this.activity.system.steps[this.currentIdx].rollDetailsOpen = !open;
-  }
-
   /* -------------------------------------------- */
 
   /**
