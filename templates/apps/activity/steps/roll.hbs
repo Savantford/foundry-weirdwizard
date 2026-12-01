@@ -46,11 +46,14 @@
     {{/if}}
 
     {{!-- Against --}}
-    {{#if (or ../roll.against (ne against.tn 10))}}
+    {{log (ne against.tn 10)}}
+    {{log ../roll}}
+    {{log this}}
+    {{#if (or (ne ../roll.against "default") against.customTn)}}
     <div class="operator against mx-1">vs</div>
 
     <div class="term against" data-tooltip="{{ against.label }}">
-      {{#unless ../roll.against}}<div>{{ against.tn }}</div>{{/unless}}
+      {{#if against.customTn}}<div>{{ against.customTn }}</div>{{/if}}
 
       <img src="{{ against.icon }}" />
     </div>
