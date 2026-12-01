@@ -130,8 +130,8 @@ export class Activity {
   async rollDice(step) {
     const system = this.system;
     const { actor, item, itemProperties } = system;
-    const { attribute, against, flatMod } = system.roll;
-    const { attribute: attributeB, boons: boonsB } = system.rollBreakdown;
+    const { attribute, against } = system.roll;
+    const { attribute: attributeB, boons: boonsB, flatMod } = system.rollBreakdown;
 
     // Proceed to roll
     const rollData = this.getRollData();

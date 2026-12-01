@@ -125,7 +125,8 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
       if (step.operation === 'roll') {
         // Attribute variables
-        const { attribute, against, flatMod } = step.roll;
+        const { attribute, against } = step.roll;
+        const { flatMod } = step.rollBreakdown;
         const attMod = sys.attributes[attribute]?.mod ? plusify(sys.attributes[attribute].mod) : '+0';
         const attLabel = _loc(CONFIG.WW.ROLL_ATTRIBUTES[attribute]);
 
@@ -197,7 +198,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         // Merge roll breakdown
         foundry.utils.mergeObject(step.rollBreakdown, {
           expression: makeRollExpressionText({ attribute, against, boonsFinal })/*attDisplay + boonsDisplay + againstDisplay*/,
-          flatModAbs: Math.abs(step.roll.flatMod ?? 0),
+          flatModAbs: Math.abs(step.rollBreakdown.flatMod ?? 0),
           attribute: {
             mod: attMod,
             icon: CONFIG.WW.ATTRIBUTE_ICONS[attribute] ?? null,  
