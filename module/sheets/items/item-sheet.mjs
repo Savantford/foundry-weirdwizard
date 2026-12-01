@@ -47,6 +47,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
 
       stepAdd: this.#onStepAdd,
       stepRemove: this.#onStepRemove,
+      stepToggle: this.#onStepToggle,
       
       effectCreate: this.#onActiveEffectCreate,
       effectEdit: this.#onActiveEffectEdit,
@@ -171,6 +172,9 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     }
 
     context.automationSteps = autoSteps;
+    
+    // Prepare collapsible open state for steps
+    context.stepsOpenState = this.stepsOpenState ??= Object.fromEntries(autoSteps.map((_, index) => [index, false]));
 
     // Prepare specific dropdown menu objects
     switch (context.item.type) {
@@ -509,6 +513,12 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     arr.splice(index, 1);
     
     this.document.update({ 'system.autoSteps': arr });
+  }
+
+  static #onStepToggle(event, target) {
+    const open = target.parentNode.hasAttribute('open');
+    
+    this.stepsOpenState[parseInt(target.dataset.stepIndex)] = !open;
   }
 
   /* -------------------------------------------- */
