@@ -1,7 +1,4 @@
 import WWDocumentMixin from './ww-document.mjs';
-import ActivityApp from '../apps/activity-app.mjs';
-import TargetingHelper from '../apps/targeting-helper.mjs';
-import WWRoll from '../dice/roll.mjs';
 import { Activity } from '../helpers/activity.mjs';
 
 /**
@@ -9,6 +6,24 @@ import { Activity } from '../helpers/activity.mjs';
 * @extends {Actor}
  */
 export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
+  /* -------------------------------------------- */
+  /*  Getters and Setters                         */
+  /* -------------------------------------------- */
+
+  /**
+   * Attempt to infer an Actor token for the item.
+   * @returns {TokenDocument}
+  */
+  get inferToken() {
+    const actorTokens = this.getActiveTokens();
+    const controlledTokens = canvas.tokens.controlled;
+
+    if (this.token) return this.token; // Unlinked synthetic actor's token
+    if (actorTokens.length) return actorTokens[0].document; // First token associated the linked Actor
+    if (controlledTokens.length) return controlledTokens[0].document; // First controlled token
+    return null;
+  }
+
   /* -------------------------------------------- */
   /*  Document Creation                           */
   /* -------------------------------------------- */

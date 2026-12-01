@@ -1,12 +1,13 @@
 import ActivityApp from "../apps/activity-app.mjs";
 import TargetingHelper from "../apps/targeting-helper.mjs";
 import ActivityModel from "../data/activities/activity.mjs";
+import AutomationStepModel from "../data/activities/automation-step.mjs";
 
 export class Activity {
   constructor(options) {
     const system = {
       ...options,
-      steps: options.steps.map(step => step.toObject())
+      steps: options.steps.map(step => step instanceof AutomationStepModel ? step.toObject() : step)
     };
     
     const { args = {}, actor, item = null, steps, message = {}, title } = system;
@@ -27,7 +28,7 @@ export class Activity {
     foundry.utils.mergeObject(this, {
       item: item,
       actor: actor,
-      token: actor.token ?? item.inferToken,
+      token: item?.inferToken ?? actor?.inferToken,
       skipApp: args.skipApp ?? !!(args.noRoll && args.noTargeting && args.noArea)
     })
     

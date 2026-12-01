@@ -135,13 +135,7 @@ export default class WWItem extends WWDocumentMixin(foundry.documents.Item) {
    * @returns {TokenDocument}
   */
   get inferToken() {
-    const actorTokens = this.actor.getActiveTokens();
-    const controlledTokens = canvas.tokens.controlled;
-
-    if (this.actor.token) return this.actor.token; // Unlinked synthetic actor's token
-    if (actorTokens.length) return actorTokens[0].document; // First token associated the linked Actor
-    if (controlledTokens.length) return controlledTokens[0].document; // First controlled token
-    return null;
+    return this.actor.inferToken ?? null;
   }
 
   /* -------------------------------------------- */

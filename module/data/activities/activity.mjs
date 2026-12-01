@@ -1,7 +1,5 @@
-import { makeBooField, makeHtmlField, makeIntField, makeRequiredStrField, makeStrField } from '../field-presets.mjs';
+import { makeHtmlField, makeStrField } from '../field-presets.mjs';
 import AutomationStepModel from './automation-step.mjs';
-import WWItem from '../../documents/item.mjs';
-import WWActor from '../../documents/actor.mjs';
 
 export default class ActivityModel extends foundry.abstract.DataModel {
   /** @inheritdoc */
