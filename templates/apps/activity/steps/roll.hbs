@@ -1,9 +1,6 @@
 <section class="roll">
-  {{!-- Roll Expression --}}
   {{#with rollBreakdown}}
-  <div class="roll-expression">{{ expression }}</div>
-  
-  {{!-- Icons --}}
+  {{!-- Icon Expression --}}
   <div class="icons-expression mt-1">
     {{!-- d20 --}}
     <div class="term d20">
@@ -46,7 +43,7 @@
     {{/if}}
 
     {{!-- Against --}}
-    {{#if (or (ne ../roll.against "default") against.customTn)}}
+    {{#if (or ../roll.against against.customTn)}}
     <div class="operator against mx-1">vs</div>
 
     <div class="term against" data-tooltip="{{ against.label }}">
@@ -56,6 +53,9 @@
     </div>
     {{/if}}
   </div>
+
+  {{!-- Text Expression --}}
+  <div class="roll-expression">{{ expression }}</div>
   {{/with}}
 
   {{!-- Roll Details Collapsible --}}

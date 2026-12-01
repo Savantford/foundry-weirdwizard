@@ -59,8 +59,8 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
           initial: 'str',
           choices: CONFIG.WW.ROLL_ATTRIBUTES
         }),
-        against: makeRequiredStrField({
-          initial: 'default',
+        against: makeStrField({
+          initial: '',
           choices: CONFIG.WW.ROLL_AGAINST
         }),
         boons: new fields.NumberField({
@@ -76,7 +76,10 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
 
       // Instant Effect
       instant: new fields.SchemaField({
-        value: makeStrField({ placeholder: '1d6' }),
+        value: makeRequiredStrField({
+          placeholder: '1d6',
+          initial: '1d6'
+        }),
 
         restriction: makeRequiredStrField({
           initial: 'any',

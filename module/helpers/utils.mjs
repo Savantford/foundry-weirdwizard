@@ -121,10 +121,8 @@ export function getAutomationStepSummary(step) {
     };
 
     case 'roll': {
-      const { attribute, boons, against } = step.roll;
-
       return {
-        title: makeRollExpressionText({ attribute, boons, against }),
+        title: makeRollStepExpression(step, { simplified: true }),
         subtitle: null
       };
     };
@@ -157,20 +155,36 @@ export function getAutomationStepSummary(step) {
   }
 }
 
-export function makeRollExpressionText(options={}) {
-  const attribute = _loc(CONFIG.WW.ROLL_ATTRIBUTES[options.attribute]);
-  const against = _loc(CONFIG.WW.ROLL_AGAINST[options.against])
+export function makeRollStepExpression(step, options={}) {
+  const { roll, rollBreakdown } = step;
 
-  // Prepare boons display
-  const boonsAbs = Math.abs(options.boons);
+  // Prepare Modifiers
+  let attribute = _loc(CONFIG.WW.ROLL_ATTRIBUTES[roll.attribute]);
+
+  if (!options.simplified) {
+    const attMod = rollBreakdown.attribute.mod;
+    const flatMod = rollBreakdown.flatMod;
+    if (attMod) attribute += ` (${attMod})`;
+    if (flatMod) attribute += ` ${plusify(flatMod)}`;
+  }
+  
+  // Prepare Boons
+  const boonsValue = rollBreakdown?.boons?.final ?? roll.boons;
+  const boonsAbs = Math.abs(boonsValue);
   let boons = '';
 
-  if (options.boons > 1) boons = _loc("WW.Roll.Expression.Boons", { number: boonsAbs });
-  else if (options.boons > 0) boons = _loc("WW.Roll.Expression.Boon", { number: boonsAbs });
-  else if (options.boons < -1) boons = _loc("WW.Roll.Expression.Banes", { number: boonsAbs });
-  else if (options.boons < 0) boons = _loc("WW.Roll.Expression.Bane", { number: boonsAbs });
+  if (!options.simplified) {
+    if (boonsValue > 1) boons = _loc("WW.Roll.Expression.Boons", { number: boonsAbs });
+    else if (boonsValue > 0) boons = _loc("WW.Roll.Expression.Boon", { number: boonsAbs });
+    else if (boonsValue < -1) boons = _loc("WW.Roll.Expression.Banes", { number: boonsAbs });
+    else if (boonsValue < 0) boons = _loc("WW.Roll.Expression.Bane", { number: boonsAbs });
+  }
 
-  // Make string
+  // Prepare Against
+  const customTn = rollBreakdown?.against?.customTn;
+  const against = customTn ?? (roll.against !== "default" ? _loc(CONFIG.WW.ROLL_AGAINST[roll.against]) : null);
+
+  // Prepare Expression
   if (attribute && boons && against) return _loc("WW.Roll.Expression.Complete", { attribute, boons, against });
   if (attribute && boons) return _loc("WW.Roll.Expression.NoAgainst", { attribute, boons });
   if (attribute && against) return _loc("WW.Roll.Expression.NoBoons", { attribute, against });

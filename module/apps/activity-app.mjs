@@ -1,6 +1,5 @@
-import ActivityModel from '../data/activities/activity.mjs';
 import AutomationStepModel from '../data/activities/automation-step.mjs';
-import { getAutomationStepSummary, makeRollExpressionText, plusify } from '../helpers/utils.mjs';
+import { getAutomationStepSummary, makeRollStepExpression, plusify } from '../helpers/utils.mjs';
 import TargetingHelper from './targeting-helper.mjs';
 
 // Similar syntax to importing, but note that
@@ -120,9 +119,6 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     const steps = context.system.steps;
 
     if (steps && steps.length) for (const [idx, step] of steps.entries()) {
-      step.icon = CONFIG.WW.AUTOMATION_STEP_ICONS[step.operation];
-      step.summary = getAutomationStepSummary(step);
-
       if (step.operation === 'roll') {
         // Attribute variables
         const { attribute, against } = step.roll;
@@ -197,7 +193,6 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
         // Merge roll breakdown
         foundry.utils.mergeObject(step.rollBreakdown, {
-          expression: makeRollExpressionText({ attribute, against, boonsFinal })/*attDisplay + boonsDisplay + againstDisplay*/,
           flatModAbs: Math.abs(step.rollBreakdown.flatMod ?? 0),
           attribute: {
             mod: attMod,
@@ -210,6 +205,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
             label: CONFIG.WW.ROLL_AGAINST[against]
           }
         });
+
+        // Prepare expression
+        step.rollBreakdown.expression = makeRollStepExpression(step)/*attDisplay + boonsDisplay + againstDisplay*/;
+
       } else if (step.operation === 'target') { // Targeting Bar
         const targetingRestriction = step.targeting.restriction;
 
@@ -217,6 +216,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
           return {label, action, active: action === targetingRestriction};
         });
       }
+
+      // Get summary and icon
+      step.summary = getAutomationStepSummary(step);
+      step.icon = CONFIG.WW.AUTOMATION_STEP_ICONS[step.operation];
     }
 
     context.currentIdx = this.currentIdx;
