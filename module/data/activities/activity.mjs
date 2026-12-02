@@ -5,7 +5,6 @@ export default class ActivityModel extends foundry.abstract.DataModel {
   /** @inheritdoc */
   static defineSchema() {
     const fields = foundry.data.fields;
-    console.log(fields)
     
     const schema = {
       // Message
@@ -20,16 +19,5 @@ export default class ActivityModel extends foundry.abstract.DataModel {
     }
     
     return schema;
-  }
-
-  get itemProperties() {
-    const sys = this.item.system;
-
-    return {
-      isAttack: sys.isAttack,
-      isWeapon: sys.isWeapon,
-      isSpell: sys.isSpell,
-      isMagical: sys.magical
-    }
   }
 }

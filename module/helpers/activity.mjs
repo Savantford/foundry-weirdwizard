@@ -2,6 +2,7 @@ import ActivityApp from "../apps/activity-app.mjs";
 import TargetingHelper from "../apps/targeting-helper.mjs";
 import ActivityModel from "../data/activities/activity.mjs";
 import AutomationStepModel from "../data/activities/automation-step.mjs";
+import WWRoll from "../dice/roll.mjs";
 
 export class Activity {
   constructor(options) {
@@ -25,10 +26,13 @@ export class Activity {
     })
 
     // Add document and data references
+    const { isAttack, isWeapon, isSpell, magical } = item.system;
+
     foundry.utils.mergeObject(this, {
-      item: item,
-      actor: actor,
+      actor, item,
+      itemProperties: { isAttack, isWeapon, isSpell, magical },
       token: item?.inferToken ?? actor?.inferToken,
+      lastTargets: { all: [], valid: [], invalid: [] },
       skipApp: args.skipApp ?? !!(args.noRoll && args.noTargeting && args.noArea)
     })
     
@@ -115,9 +119,26 @@ export class Activity {
 
   async resolveSteps() {
     for (const [idx, step] of this.system.steps) {
-      console.log(step)
-      if (!args.noRoll) await this.rollDice(step); // Handle roll
+      await this.resolveSteps(step);
     }
+  }
+
+  /* -------------------------------------------- */
+
+  async resolveStep(step) {
+    switch (step.operation) {
+      case 'targeting': await this.setLastTargets(step); break;
+      case 'roll': await this.rollDice(step); break;
+      default: break;
+    }
+
+    step.resolved = true;
+  }
+
+  /* -------------------------------------------- */
+
+  async setLastTargets(step) {
+    this.lastTargets = this.getTargets(step);
   }
 
   /* -------------------------------------------- */
@@ -129,12 +150,12 @@ export class Activity {
    */
   async rollDice(step) {
     const system = this.system;
-    const { actor, item, itemProperties } = system;
-    const { attribute, against } = system.roll;
-    const { attribute: attributeB, boons: boonsB, flatMod } = system.rollBreakdown;
+    const { actor, item } = this;
+    const { attribute, against } = step.roll;
+    const { attribute: attributeB, boons: boonsB, flatMod } = step.rollBreakdown;
 
     // Proceed to roll
-    const rollData = this.getRollData();
+    const rollData = actor.getRollData();
     const rollOptions = {
       actor, item,
       template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
@@ -158,18 +179,19 @@ export class Activity {
     step.rollBreakdown.boons.final = boonsFinal;
 
     // Check if user has valid targets
-    const validTargets = this.getTargets(step).valid;
+    console.log(this.lastTargets)
+    const validTargets = this.lastTargets.valid;
 
     if (!!validTargets.length && against) { // If Action is Targeted and Against is filled: perform one separate roll for each target
       for (const tar of validTargets) {
         // Set boons text
         let boonsAgainst = 0;
         if (tar.boonsAgainst) boonsAgainst += tar.boonsAgainst[against];
-        if (itemProperties.isAttack) boonsAgainst += tar.boonsAgainst.fromAttacks;
-        if (itemProperties.isSpell) boonsAgainst += tar.boonsAgainst.fromSpells;
-        if (itemProperties.isMagical) boonsAgainst += tar.boonsAgainst.fromMagical;
+        if (this.itemProperties.isAttack) boonsAgainst += tar.boonsAgainst.fromAttacks;
+        if (this.itemProperties.isSpell) boonsAgainst += tar.boonsAgainst.fromSpells;
+        if (this.itemProperties.isMagical) boonsAgainst += tar.boonsAgainst.fromMagical;
 
-        const boonsNo = parseInt(boons.final) + boonsAgainst;
+        const boonsNo = parseInt(boonsB.final) + boonsAgainst;
 
         if (boonsNo != 0) {
           boonsDisplay = (boonsNo < 0 ? "" : "+") + boonsNo + "d6kh"
@@ -182,7 +204,7 @@ export class Activity {
           "1d20",
           (attribute && attribute !== 'luck') ? `${attributeB.mod}[${_loc(CONFIG.WW.ATTRIBUTES_SHORT[attribute])}]` : null,
           flatMod ? flatMod + `[${_loc("WW.Roll.Flat")}]` : null,
-          boonsDisplay ? boonsDisplay + `[${_loc(boons.final < 0 ? "WW.Roll.Banes" : "WW.Roll.Boons")}]` : null
+          boonsDisplay ? boonsDisplay + `[${_loc(boonsB.final < 0 ? "WW.Roll.Banes" : "WW.Roll.Boons")}]` : null
         ].filterJoin(" + ");
 
         // Determine target number
@@ -209,14 +231,14 @@ export class Activity {
 
     } else { // No targets and Against is false: perform a SINGLE ROLL for all targets
       // Set boons text
-      if (boons.final != 0) { boonsDisplay = boons.final + "d6kh" } else { boonsDisplay = ""; };
+      if (boonsB.final != 0) { boonsDisplay = boonsB.final + "d6kh" } else { boonsDisplay = ""; };
       
       // Determine the rollFormula
       const rollFormula = [
         "1d20",
         (attribute && attribute !== 'luck') ? `${attributeB.mod}[${_loc(CONFIG.WW.ATTRIBUTES_SHORT[attribute])}]` : null,
         flatMod ? flatMod + `[${_loc("WW.Roll.Flat")}]` : null,
-        boonsDisplay ? boonsDisplay + `[${_loc(boons.final < 0 ? "WW.Roll.Banes" : "WW.Roll.Boons")}]` : null
+        boonsDisplay ? boonsDisplay + `[${_loc(boonsB.final < 0 ? "WW.Roll.Banes" : "WW.Roll.Boons")}]` : null
       ].filterJoin(" + ");
 
       // Set targetNo to the custom; 10 is used otherwise
@@ -238,7 +260,7 @@ export class Activity {
     }
 
     // Add rolls array to system
-    system.rollsArray = rollsArray;
+    step.rollsArray = rollsArray;
     
     return system;
   }
@@ -344,7 +366,7 @@ export class Activity {
     }
 
     // If Targeting Method is Self, infer token and target it
-    const item = this.system.item;
+    const item = this.item;
     if (item?.system?.targeting?.method === 'self' && item?.inferToken) canvas.tokens.setTargets([item.inferToken.object.id]);
 
     // Loop through targets
@@ -385,7 +407,7 @@ export class Activity {
 
   /* -------------------------------------------- */
 
-  getActiveEffects(system) {
+  getActiveEffects() {
     const effs = {
       onUse: [],
       onSuccess: [],
@@ -393,7 +415,7 @@ export class Activity {
       onFailure: []
     }
     
-    system.item?.effects?.forEach(effect => {
+    this.item?.effects?.forEach(effect => {
       const e = {...effect};
       e.uuid = effect.uuid;
 
@@ -416,7 +438,7 @@ export class Activity {
 
   /* -------------------------------------------- */
 
-  getActivityInstantEffects(system) {
+  getActivityInstantEffects() {
     const effs = {
       onUse: [],
       onSuccess: [],
@@ -425,16 +447,16 @@ export class Activity {
     }
 
     // Return earlier if there is no item
-    if (!system.item) return effs;
+    if (!this.item) return effs;
 
     // Add Weapon Damage
-    const itemSystem = system.item.system;
+    const itemSystem = this.item.system;
     const weaponDamage = (itemSystem.subtype === 'weapon' && itemSystem.damage) ? itemSystem.damage : 0;
     
     if (weaponDamage) {
       const eff = {
         label: 'damage',
-        item: system.item,
+        item: this.item,
         value: weaponDamage
       };
       
@@ -443,7 +465,7 @@ export class Activity {
     }
     
     // Add Instant Effects
-    system.item.system.instant.forEach(e => {
+    this.item.system.instant.forEach(e => {
       
       if (!e.trigger) e.trigger = e.flags.weirdwizard.trigger;
 

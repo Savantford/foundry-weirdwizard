@@ -298,6 +298,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
    * @type {ApplicationClickAction}
    */
   static #onNextStep(event, target) {
+    this.activity.resolveStep(this.currentStep);
     this.currentIdx++;
 
     this.render();

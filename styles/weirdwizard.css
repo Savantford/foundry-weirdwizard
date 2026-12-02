@@ -5436,6 +5436,20 @@ details.document-card .card-header:hover::after {
     .step-button {
       margin: 0;
       padding: 8px 4px;
+
+      > i {
+        position: relative;
+
+        i.resolved {
+          --resolved-font-size: 12px;
+          position: absolute;
+          right: calc(-0.25 * var(--resolved-font-size));
+          bottom: calc(-0.25 * var(--resolved-font-size));
+          font-size: var(--resolved-font-size);
+          color: #006920;
+          filter: drop-shadow(0 0 1px var(--pink)) drop-shadow(0 0 1px var(--pink)) drop-shadow(0 0 1px var(--pink));
+        }
+      }
     }
 
     .step-button.current {
