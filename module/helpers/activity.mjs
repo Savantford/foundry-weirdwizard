@@ -127,11 +127,11 @@ export class Activity {
 
   async resolveStep(step) {
     switch (step.operation) {
-      case 'targeting': await this.setLastTargets(step); break;
+      case 'target': await this.setLastTargets(step); break;
       case 'roll': await this.rollDice(step); break;
       default: break;
     }
-
+    
     step.resolved = true;
   }
 
@@ -149,7 +149,6 @@ export class Activity {
    * @returns {ActivityConfig}
    */
   async rollDice(step) {
-    const system = this.system;
     const { actor, item } = this;
     const { attribute, against } = step.roll;
     const { attribute: attributeB, boons: boonsB, flatMod } = step.rollBreakdown;
@@ -179,7 +178,6 @@ export class Activity {
     step.rollBreakdown.boons.final = boonsFinal;
 
     // Check if user has valid targets
-    console.log(this.lastTargets)
     const validTargets = this.lastTargets.valid;
 
     if (!!validTargets.length && against) { // If Action is Targeted and Against is filled: perform one separate roll for each target
@@ -261,8 +259,10 @@ export class Activity {
 
     // Add rolls array to system
     step.rollsArray = rollsArray;
-    
-    return system;
+
+    this.lastRollsArray = rollsArray;
+
+    await this.sendMessage();
   }
 
   /* -------------------------------------------- */
@@ -272,7 +272,8 @@ export class Activity {
    * @param {ActivityConfig} system
    */
   async sendMessage() {
-    const { actor, item, message, rollsArray=[] } = this.system;
+    const { actor, item, lastRollsArray: rollsArray=[] } = this;
+    const message = this.system.message;
     
     const messageData = {
       ...message,

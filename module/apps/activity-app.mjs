@@ -293,15 +293,21 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   /*  General actions                             */
   /* -------------------------------------------- */
 
+  async nextStep() {
+    await this.activity.resolveStep(this.currentStep);
+    this.currentIdx++;
+
+    this.render();
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * Handle next step transition.
    * @type {ApplicationClickAction}
    */
-  static #onNextStep(event, target) {
-    this.activity.resolveStep(this.currentStep);
-    this.currentIdx++;
-
-    this.render();
+  static async #onNextStep(event, target) {
+    this.nextStep();
   }
 
   /* -------------------------------------------- */
@@ -323,7 +329,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   /**
    * Prompt target selection.
    */
-  static #selectTargets() {
+  static async #selectTargets() {
     const context = {
       originApp: this,
       actor: this.actor,
@@ -332,9 +338,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     }
 
     // Activate TargetingHelper app
-    const targetingHelper = new TargetingHelper(context);
-    targetingHelper.render(true);
+    const targetingHelper = await TargetingHelper.wait(context);
+
     this.targetingHelper = targetingHelper;
+    this.nextStep();
   }
 
   /* -------------------------------------------- */
@@ -342,11 +349,15 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   /**
    * Scene region selection.
    */
-  static #placeArea(event, button) {
-    this.item.placeArea({
+  static async #placeArea(event, button) {
+    const step = this.currentStep
+    
+    await this.item.placeArea({
       originApp: this,
-      step: this.currentStep
+      step
     });
+
+    this.nextStep();
   }
 
   /* -------------------------------------------- */
