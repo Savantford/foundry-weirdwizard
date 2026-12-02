@@ -169,7 +169,7 @@ export default class WWItem extends WWDocumentMixin(foundry.documents.Item) {
     const yard = canvas.dimensions.distancePixels;
     const baseShape = grid.isSquare ? CONST.TOKEN_SHAPES.RECTANGLE_1 : CONST.TOKEN_SHAPES.ELLIPSE_1;
     const targeting = step.targeting;
-    const range = targeting.restriction === 'self' ? 0 : targeting.range; // Treat as 0 if self targeted
+    const range = step.restriction === 'self' ? 0 : targeting.range; // Treat as 0 if self targeted
     
     // Return earlier if range is null
     if (!range) return null;

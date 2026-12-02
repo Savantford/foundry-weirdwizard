@@ -117,7 +117,7 @@ export function getAutomationStepSummary(step) {
       title: _loc(CONFIG.WW.TARGETING_METHODS[step.targeting.method]),
       subtitle: step.targeting.method === 'area'
         ? areaInfo
-        : `${_loc('WW.Targeting.Range')} ${step.targeting.range}, ${_loc(CONFIG.WW.TARGETING_RESTRICTIONS[step.targeting.restriction])}`
+        : `${_loc('WW.Targeting.Range')} ${step.targeting.range}, ${_loc(CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS[step.restriction])}`
     };
 
     case 'roll': {

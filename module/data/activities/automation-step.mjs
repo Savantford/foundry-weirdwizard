@@ -16,6 +16,11 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         choices: CONFIG.WW.AUTOMATION_STEP_CONDITIONS
       }),
 
+      restriction: makeRequiredStrField({
+        initial: 'any',
+        choices: CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS
+      }),
+
       // Targeting
       targeting: new fields.SchemaField({
         range: makeIntField({ initial: 0 }),
@@ -23,10 +28,6 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         method: makeRequiredStrField({
           initial: 'manual',
           choices: CONFIG.WW.TARGETING_METHODS
-        }),
-        restriction: makeRequiredStrField({
-          initial: 'any',
-          choices: CONFIG.WW.TARGETING_RESTRICTIONS
         })
       }),
 
@@ -79,12 +80,7 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         value: makeRequiredStrField({
           placeholder: '1d6',
           initial: '1d6'
-        }),
-
-        restriction: makeRequiredStrField({
-          initial: 'any',
-          choices: CONFIG.WW.TARGETING_RESTRICTIONS
-        }),
+        })
       }),
 
       // Affliction
@@ -97,10 +93,6 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         trigger: makeRequiredStrField({
           initial: 'onUse',
           choices: CONFIG.WW.INSTANT_TRIGGERS
-        }),
-        restriction: makeRequiredStrField({
-          initial: 'any',
-          choices: CONFIG.WW.TARGETING_RESTRICTIONS
         })
       })
     }

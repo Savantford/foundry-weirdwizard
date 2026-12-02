@@ -36,7 +36,6 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       // General actions
       messageMode: ActivityApp.#onChangeMessageMode,
       nextStep: ActivityApp.#onNextStep,
-      confirm: ActivityApp.#confirm,
 
       // Targeting & Area
       selectTargets: ActivityApp.#selectTargets,
@@ -209,9 +208,9 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         step.rollBreakdown.expression = makeRollStepExpression(step)/*attDisplay + boonsDisplay + againstDisplay*/;
 
       } else if (step.operation === 'target') { // Targeting Bar
-        const targetingRestriction = step.targeting.restriction;
+        const targetingRestriction = step.restriction;
 
-        step.targetingRestrictions = Object.entries(CONFIG.WW.TARGETING_RESTRICTIONS).map(([action, label]) => {
+        step.targetingRestrictions = Object.entries(CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS).map(([action, label]) => {
           return {label, action, active: action === targetingRestriction};
         });
       }
@@ -373,8 +372,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
    */
   static #onChangeTargetingRestriction(event, button) {
     const restriction = button.dataset.restriction;
-    
-    this.activity.system.steps[this.currentIdx].restriction = restriction;
+    this.currentStep.restriction = restriction;
     this.render();
   }
 
@@ -448,10 +446,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
    * @param {HTMLElement} target - the capturing HTML element which defined a [data-action]
    * @this {ActivityApp}
    */
-  static async #confirm(event, target) {
+  /*static async #confirm(event, target) {
     this.#resolvers.resolve(this.activity.system);
     this.close();
-  }
+  }*/
 
   /* -------------------------------------------- */
 

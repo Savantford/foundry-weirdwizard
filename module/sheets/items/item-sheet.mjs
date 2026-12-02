@@ -302,7 +302,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
             const system = effect.system;
             effect.triggerLoc = CONFIG.WW.INSTANT_TRIGGERS[system.trigger];
             effect.triggerIcon = CONFIG.WW.EFFECT_TRIGGER_ICONS[system.trigger];
-            effect.targetLoc = CONFIG.WW.TARGETING_RESTRICTIONS[system.target];
+            effect.targetLoc = CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS[system.target];
             effect.targetIcon = CONFIG.WW.EFFECT_TARGET_ICONS[system.target];
           }
         }

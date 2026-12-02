@@ -365,6 +365,13 @@ WW.AUTOMATION_STEP_CONDITIONS = {
   'rollCriticalFailure': 'WW.Automation.Condition.RollCriticalFailure',
 }
 
+WW.AUTOMATION_STEP_RESTRICTIONS = {
+  'any': 'WW.Targeting.Restrictions.Any',
+  'enemies': 'WW.Targeting.Restrictions.Enemies',
+  'allies': 'WW.Targeting.Restrictions.Allies',
+  'self': 'WW.Targeting.Restrictions.Self',
+}
+
 WW.ROLL_ATTRIBUTES = {
   'str': 'WW.Attributes.Strength',
   'agi': 'WW.Attributes.Agility',
@@ -393,13 +400,6 @@ WW.TARGETING_OPERATIONS = {
 WW.TARGETING_METHODS = {
   'manual': 'WW.Targeting.Methods.Manual',
   'area': 'WW.Targeting.Methods.Area'
-}
-
-WW.TARGETING_RESTRICTIONS = {
-  'any': 'WW.Targeting.Restrictions.Any',
-  'enemies': 'WW.Targeting.Restrictions.Enemies',
-  'allies': 'WW.Targeting.Restrictions.Allies',
-  'self': 'WW.Targeting.Restrictions.Self',
 }
 
 WW.ITEM_AREA_SHAPES = {
