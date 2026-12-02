@@ -335,6 +335,17 @@ WW.AUTOMATION_STEP_ICONS = {
   'activeEffect': 'fa-solid fa-wand-sparkles'
 }
 
+WW.AUTOMATION_STEP_NEXT_LABELS = {
+  'roll': 'WW.Roll.Label',
+  'rollRequest': 'WW.Automation.Operations.RequestRoll',
+  'damage': 'WW.Automation.Operations.Damage',
+  'heal': 'WW.Automation.Operations.Heal',
+  'healthLose': 'WW.Automation.Operations.HealthLose',
+  'healthRegain': 'WW.Automation.Operations.HealthRegain',
+  'affliction': 'WW.Automation.Operations.Affliction',
+  'activeEffect': 'WW.Automation.Operations.ApplyEffect'
+}
+
 WW.AUTOMATION_STEP_CONDITIONS = {
   'none': 'WW.Automation.Condition.None',
   'rollSuccess': 'WW.Automation.Condition.RollSuccess',

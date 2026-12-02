@@ -1,19 +1,4 @@
 <section class="targeting">
-  {{!-- Targeting Buttons --}}
-  <div class="buttons">
-    {{!-- Place template --}}
-    {{#if (eq targeting.method "area")}}
-    <button data-action="placeArea">
-      <i class="fa-solid fa-users-viewfinder"></i> {{localize "WW.Targeting.Methods.Area"}}
-    </button>
-    {{/if}}
-
-    {{!-- Toggle Targeting Helper --}}
-    <button data-action="selectTargets">
-      <i class="fa-solid fa-arrows-down-to-people"></i> {{localize "WW.Targeting.Methods.Manual"}}
-    </button>
-  </div>
-
   {{!-- Targeting Restriction --}}
   <div class="split-button targeting-restriction mt-1">
     {{#each targetingRestrictions as |restriction|}}

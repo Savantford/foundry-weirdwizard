@@ -1,14 +1,43 @@
 <footer class="form-footer flex-flow">
-  {{!-- Message Mode --}}
-  <div class="message-modes split-button">
-    {{#each messageModes as |mode|}}
-    <button type="button" class="ui-control icon {{mode.icon}}" data-action="messageMode" data-mode="{{mode.action}}"
-      aria-pressed="{{mode.active}}" data-tooltip aria-label="{{localize mode.label}}"></button>
-    {{/each}}
+  {{#if currentStep.needMessage}}
+    {{!-- Message Mode --}}
+    <div class="message-modes split-button">
+      {{#each messageModes as |mode|}}
+      <button type="button" class="ui-control icon {{mode.icon}}" data-action="messageMode" data-mode="{{mode.action}}"
+        aria-pressed="{{mode.active}}" data-tooltip aria-label="{{localize mode.label}}"></button>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{!-- Buttons --}}
+  <div class="buttons">  
+    {{#if (eq currentStep.operation "target")}}
+      {{!-- Targeting: Place Area--}}
+      {{#if (eq currentStep.targeting.method "area")}}
+      <button data-action="placeArea">
+        <i class="fa-solid fa-users-viewfinder"></i> {{localize "WW.Targeting.Methods.Area"}}
+      </button>
+      {{/if}}
+
+      {{!-- Open Targeting Helper --}}
+      <button data-action="selectTargets">
+        <i class="fa-solid fa-arrows-down-to-people"></i> {{localize "WW.Targeting.Methods.Manual"}}
+      </button>
+
+    {{else if (eq currentStep.operation "placeArea")}}      
+      {{!-- Place Template --}}
+      <button data-action="placeArea">
+        <i class="fa-regular fa-square-full"></i> {{localize "WW.Activity.Target.PlaceArea"}}
+      </button>
+
+    {{else}}
+      {{!-- Next Button --}}
+      <button data-action="nextStep">{{localize currentStep.nextLabel}}</button>
+    {{/if}}
   </div>
 
   {{!-- Confirm button --}}
-  <button type="submit" id="boons-submit" data-action="confirm" {{#if (and needTargets (not validTargets.length))}}class="red" data-tooltip="WW.Activity.Target.ExpectHint"{{/if}}>
+  {{!--<button type="submit" id="boons-submit" data-action="confirm" {{#if (and needTargets (not validTargets.length))}}class="red" data-tooltip="WW.Activity.Target.ExpectHint"{{/if}}>
     <i class="fa-solid fa-dice"></i> {{localize "WW.Activity.Confirm"}}
-  </button>
+  </button>--}}
 </footer>

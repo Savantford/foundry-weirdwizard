@@ -216,9 +216,13 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         });
       }
 
-      // Get summary and icon
+      // Does it need a message to be resolved?
+      step.needMessage = !['target', 'placeArea'].includes(step.operation);
+
+      // Set render variables
       step.summary = getAutomationStepSummary(step);
       step.icon = CONFIG.WW.AUTOMATION_STEP_ICONS[step.operation];
+      step.nextLabel = CONFIG.WW.AUTOMATION_STEP_NEXT_LABELS[step.operation] ?? null;
     }
 
     context.currentIdx = this.currentIdx;
@@ -296,8 +300,9 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   async nextStep() {
     await this.activity.resolveStep(this.currentStep);
     this.currentIdx++;
-
-    this.render();
+    
+    if (this.currentIdx > this.activity.system.steps.length - 1) this.close();
+    else this.render();
   }
 
   /* -------------------------------------------- */
@@ -338,9 +343,8 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     }
 
     // Activate TargetingHelper app
-    const targetingHelper = await TargetingHelper.wait(context);
+    await TargetingHelper.wait(context);
 
-    this.targetingHelper = targetingHelper;
     this.nextStep();
   }
 

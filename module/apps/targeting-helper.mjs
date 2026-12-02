@@ -87,6 +87,8 @@ export default class TargetingHelper extends HandlebarsApplicationMixin(Applicat
   static async wait(options) {
     const app = new this(options);
     app.render(true);
+    if (options.originApp) options.originApp.targetingHelper = app;
+
     return app.promise;
   }
 
