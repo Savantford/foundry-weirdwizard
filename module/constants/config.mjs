@@ -336,7 +336,7 @@ WW.AUTOMATION_STEP_ICONS = {
 }
 
 WW.AUTOMATION_STEP_NEXT_LABELS = {
-  'roll': 'WW.Roll.Label',
+  'roll': 'WW.Roll.InChat',
   'rollRequest': 'WW.Automation.Operations.RequestRoll',
   'damage': 'WW.Automation.Operations.Damage',
   'heal': 'WW.Automation.Operations.Heal',
@@ -344,6 +344,17 @@ WW.AUTOMATION_STEP_NEXT_LABELS = {
   'healthRegain': 'WW.Automation.Operations.HealthRegain',
   'affliction': 'WW.Automation.Operations.Affliction',
   'activeEffect': 'WW.Automation.Operations.ApplyEffect'
+}
+
+WW.AUTOMATION_STEP_NEXT_ICONS = {
+  'roll': 'fa-solid fa-dice',
+  'rollRequest': 'fa-solid fa-bell',
+  'damage': 'fa-solid fa-burst',
+  'heal': 'fa-solid fa-staff-snake',
+  'healthLose': 'fa-solid fa-heart-circle-minus',
+  'healthRegain': 'fa-solid fa-heart-circle-plus',
+  'affliction': 'fa-solid fa-skull-crossbones',
+  'activeEffect': 'fa-solid fa-wand-sparkles'
 }
 
 WW.AUTOMATION_STEP_CONDITIONS = {

@@ -223,6 +223,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       step.summary = getAutomationStepSummary(step);
       step.icon = CONFIG.WW.AUTOMATION_STEP_ICONS[step.operation];
       step.nextLabel = CONFIG.WW.AUTOMATION_STEP_NEXT_LABELS[step.operation] ?? null;
+      step.nextIcon = CONFIG.WW.AUTOMATION_STEP_NEXT_ICONS[step.operation] ?? null;
     }
 
     context.currentIdx = this.currentIdx;

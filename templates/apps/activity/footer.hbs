@@ -32,7 +32,9 @@
 
     {{else}}
       {{!-- Next Button --}}
-      <button data-action="nextStep">{{localize currentStep.nextLabel}}</button>
+      <button data-action="nextStep">
+        <i class="{{ currentStep.nextIcon }}"></i> {{localize currentStep.nextLabel}}
+      </button>
     {{/if}}
   </div>
 

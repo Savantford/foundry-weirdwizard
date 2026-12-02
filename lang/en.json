@@ -367,6 +367,7 @@
 "WW.Targeting.Helper.Cancel": "Cancel Activity",
 
 "WW.Roll.Label": "Roll",
+"WW.Roll.InChat": "Roll in Chat",
 "WW.Roll.Settings": "Roll Settings",
 "WW.Roll.SeeDetails": "See Roll Details",
 "WW.Roll.ForEach": "Roll separately for each target",
