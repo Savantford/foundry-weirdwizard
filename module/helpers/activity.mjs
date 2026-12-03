@@ -64,6 +64,52 @@ export class Activity {
             situational: 0
           }
         }
+      } else if (step.operation === 'damage') {
+        const inst = step.instant;
+
+        // Item variables
+        if (item) foundry.utils.mergeObject(step.instant, {
+          label: item.name,
+          brutal: item.system.traits?.has("brutal"),
+          versatile: item.system.traits?.has("versatile"),
+          isAttack: this.itemProperties.isAttack
+        })
+
+        // Actor Variables
+        if (actor) foundry.utils.mergeObject(step.instant, {
+          bonusDamage: actor.system.stats.bonusdamage,
+          attackDice: actor.system.extraDamage?.attacks?.dice,
+          attackMod: actor.system.extraDamage?.attacks?.mod,
+        })
+
+        // Count extra damage dice
+        let diceCount = 0;
+
+        if (inst.applyBothHands) diceCount += 1;
+        if (inst.applyAttackDice) diceCount += this.actor ? this.actor.system.extraDamage.attacks.dice : 0;
+        if (inst.otherDice) diceCount += inst.otherDice;
+        
+        // Count extra damage modifier
+        let modCount = 0;
+
+        if (inst.applyAttackMod) modCount += this.actor ? this.actor.system.extraDamage.attacks.mod : 0;
+        if (inst.otherMod) modCount += inst.otherMod;
+
+        // Create final dice expression
+        const addDice = function(value, exp) {
+          const prefix = exp ? ' + ' : '';
+          return prefix + value + 'd6';
+        }
+
+        let exp = inst.value;
+        if (inst.isAttack && inst.usedBonusDamage) exp += addDice(inst.usedBonusDamage, exp);
+        if (diceCount) exp += addDice(diceCount, exp);
+        if (modCount) exp += (exp ? ' + ' : '') + modCount;
+        if (this.item?.system?.traits?.has("brutal")) exp = exp.replaceAll('d6', 'd6r1');
+        
+        // Display final expression
+        inst.expression = exp;
+        //parent.querySelector('.roll-expression').innerHTML = this.finalExp;
       }
     }
   }
@@ -133,7 +179,7 @@ export class Activity {
     switch (step.operation) {
       case 'target': await this.setLastTargets(step); break;
       case 'roll': await this.rollDice(step); break;
-      //case 'damage': await this.resolveDamage(step); break;
+      case 'damage': await this.resolveDamage(step); break;
       case 'heal':
       case 'healthLose':
       case 'healthRegain': await this.resolveInstantEffect(step); break;
@@ -197,7 +243,7 @@ export class Activity {
         if (tar.boonsAgainst) boonsAgainst += tar.boonsAgainst[against];
         if (this.itemProperties.isAttack) boonsAgainst += tar.boonsAgainst.fromAttacks;
         if (this.itemProperties.isSpell) boonsAgainst += tar.boonsAgainst.fromSpells;
-        if (this.itemProperties.isMagical) boonsAgainst += tar.boonsAgainst.fromMagical;
+        if (this.itemProperties.magical) boonsAgainst += tar.boonsAgainst.fromMagical;
 
         const boonsNo = parseInt(boonsB.final) + boonsAgainst;
 
@@ -273,6 +319,12 @@ export class Activity {
     this.lastRollsArray = rollsArray;
 
     await this.sendMessage();
+  }
+
+  /* -------------------------------------------- */
+
+  async resolveInstantEffect(step) {
+    console.log(step)
   }
 
   /* -------------------------------------------- */

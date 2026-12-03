@@ -1,11 +1,13 @@
 <div class="instant-effect">
   <div class="stat-row">
     {{!-- Value --}}
+    {{#unless (eq operation "damage")}}
     <span class="stat-inline">
       <label>{{localize "WW.InstantEffect.Value"}}:</label>
 
       {{formInput @root.fields.instant.fields.value name=(concat "steps." index ".instant.value") value=instant.value}}
     </span>
+    {{/unless}}
     
     {{!-- Condition --}}
     <span class="stat-inline">
@@ -24,4 +26,9 @@
       {{/each}}
     </div>
   </div>
+
+  {{!-- Damage Fields --}}
+  {{#if (eq operation "damage")}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/damage-details.hbs"}}
+  {{/if}}
 </div>

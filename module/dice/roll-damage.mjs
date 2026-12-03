@@ -144,8 +144,8 @@ export default class RollDamage extends FormApplication {
       applyAttackMod = parent.querySelector('input[name=attackMod]:checked'),
 
     // Get other field variables
-      otherDice = parseInt(parent.querySelector('input[name=otherdice]').value),
-      otherMod = parseInt(parent.querySelector('input[name=othermod]').value);
+      otherDice = parseInt(parent.querySelector('input[name=otherDice]').value),
+      otherMod = parseInt(parent.querySelector('input[name=otherMod]').value);
 
     // Update Bonus Damage
     this.usedBonusDamage = Math.min(Math.max(0, this.usedBonusDamage), this.bonusDamage)
@@ -181,7 +181,6 @@ export default class RollDamage extends FormApplication {
     // Display final expression
     this.finalExp = exp;
     parent.querySelector('.roll-expression').innerHTML = this.finalExp;
-    
   }
 
   /* -------------------------------------------- */

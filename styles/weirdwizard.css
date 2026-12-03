@@ -5418,6 +5418,13 @@ details.document-card .card-header:hover::after {
       h2 {
         margin: 0;
       }
+
+      .damage-details {
+        margin-top: 1em;
+        display: flex;
+        flex-flow: column;
+        gap: 5px;
+      }
     }
   }
 

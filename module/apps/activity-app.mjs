@@ -1,4 +1,5 @@
 import AutomationStepModel from '../data/activities/automation-step.mjs';
+import { makeIntField } from '../data/field-presets.mjs';
 import { getAutomationStepSummary, makeRollStepExpression, plusify } from '../helpers/utils.mjs';
 import TargetingHelper from './targeting-helper.mjs';
 
@@ -81,6 +82,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         'systems/weirdwizard/templates/apps/activity/steps/area.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/area-info.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/instant-effect.hbs',
+        'systems/weirdwizard/templates/apps/activity/steps/parts/damage-details.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/affliction.hbs',
       ]
     },
@@ -108,8 +110,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     const context = {
       ...await super._prepareContext(options),
       ...this.activity,
-      fields
+      fields,
+      intField: makeIntField()
     };
+    console.log(context.intField)
     const item = context.item;
     const sys = context.actor.system;
     const steps = context.system.steps;
@@ -206,6 +210,9 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         step.rollBreakdown.expression = makeRollStepExpression(step)/*attDisplay + boonsDisplay + againstDisplay*/;
 
       }
+      /*else if (step.operation === 'damage') {
+        //
+      }*/
 
       // Restrictions
       step.restrictions = Object.entries(CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS).map(([action, label]) => {

@@ -1,0 +1,95 @@
+<div class="damage-details">
+  {{!-- Roll Expression --}}
+  <div class="roll-expression flex-group-center">{{ instant.expression }}</div>
+  
+  {{#if instant.brutal}}
+    <div class="brutal-hint">{{{localize "WW.RollDamage.BrutalHint"}}}</div>
+  {{/if}}
+
+  {{!-- Weapon/Attack Header --}}
+  <div>
+    <h4 class="rounded">{{instant.label}}</h4>
+  
+    <div class="h4-box">
+      <div class="stat-stretch flex-group-left">
+        <label class="resource-label">{{localize "WW.RollDamage.Base"}}</label>
+        {{formInput @root.fields.instant.fields.value name=(concat "steps." index ".instant.value") value=instant.value}}
+      </div>
+  
+      {{#if instant.versatile}}
+      <div class="stat-stretch flex-group-left">
+        <label class="resource-label">{{localize "WW.RollDamage.BothHands"}}</label>
+        <input name="bothHands" class="damage-checkbox bothHands" type="checkbox" data-tooltip="WW.RollDamage.BothHandsApply">
+        +1d6
+      </div>
+      {{/if}}
+    </div>
+  </div>
+  
+  {{#if (and @root.itemProperties.isAttack instant.bonusDamage)}}
+    {{!-- Bonus Damage Container --}}
+    <div>
+      <h4 class="rounded">{{localize "WW.Damage.Bonus"}}</h4>
+    
+      <div class="h4-box">
+        {{!-- Bonus Damage Widget --}}
+        <div class="adjustment-widget">
+          {{!-- Bonus Damage Up --}}
+          <a data-action="down" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Reduce"}}</p>
+            <p>{{localize "WW.RollDamage.Bonus.ReduceShift"}}</p>"><i class="fa-solid fa-square-minus"></i>
+          </a>
+
+          <span class="mx-1"><input class="bonus-damage" name="bonusDamage" type="number" value="{{ instant.bonusDamage }}" data-tooltip="WW.RollDamage.Bonus.Hint" />d6</span>
+          
+          {{!-- Bonus Damage Down --}}
+          <a data-action="up" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Increase"}}</p>
+            <p>{{localize "WW.RollDamage.Bonus.IncreaseShift"}}</p>"><i class="fa-solid fa-square-plus"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  {{/if}}
+
+  {{!-- Extra Damage --}}
+  <div>
+    <h4 class="rounded">{{localize "WW.RollDamage.Extra.Label"}}</h4>
+  
+    <div class="h4-box">
+  
+      {{!-- Attack Dice --}}
+      {{#if instant.attackDice}}
+      <div class="stat-stretch flex-group-left">
+        <label class="resource-label">{{localize "WW.RollDamage.Extra.AttackDice"}}</label>
+        <input name="attackDice" class="damage-checkbox attackDice" type="checkbox" data-tooltip="WW.RollDamage.Extra.AttackDiceApply" checked="true">
+        <input type="checkbox" class="damage-checkbox attackDice" name="steps.{{index}}.instant.attackDice"
+          data-tooltip="WW.RollDamage.Extra.AttackDiceApply" {{#if instant.applyAttack}}checked{{/if}}>
+        +{{ instant.attackDice }}d6
+      </div>
+      {{/if}}
+  
+      {{!-- Attack Modifier --}}
+      {{#if instant.attackMod}}
+      <div class="stat-stretch flex-group-left">
+        <label class="resource-label">{{localize "WW.RollDamage.Extra.AttackMod"}}</label>
+        <input name="attackMod" class="damage-checkbox attackMod" type="checkbox" data-tooltip="WW.RollDamage.Extra.AttackModApply" checked="true">
+        +{{ instant.attackMod }}
+      </div>
+      {{/if}}
+  
+      {{!-- Other Dice --}}
+      <div class="stat-stretch flex-group-left" data-tooltip="WW.RollDamage.Extra.OtherDiceHint">
+        <label class="resource-label">{{localize "WW.RollDamage.Extra.OtherDice"}}</label>
+        +
+        {{formInput @root.intField name=(concat "steps." index ".instant.otherDice") value=instant.otherDice}}
+        d6
+      </div>
+  
+      {{!-- Other Modifier --}}
+      <div class="stat-stretch flex-group-left" data-tooltip="WW.RollDamage.Extra.OtherModHint">
+        <label class="resource-label">{{localize "WW.RollDamage.Extra.OtherMod"}}</label>
+        +
+        {{formInput @root.intField name=(concat "steps." index ".instant.otherMod") value=instant.otherMod}}
+      </div>
+    </div>
+  </div>
+</div>
