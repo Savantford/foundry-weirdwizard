@@ -182,13 +182,13 @@ export function makeRollStepExpression(step, options={}) {
 
   // Prepare Against
   const customTn = rollBreakdown?.against?.customTn;
-  const against = customTn ?? (roll.against !== "default" ? _loc(CONFIG.WW.ROLL_AGAINST[roll.against]) : null);
-
+  const against = customTn ?? (!!roll.against ? _loc(CONFIG.WW.ROLL_AGAINST[roll.against]) : null);
+  
   // Prepare Expression
   if (attribute && boons && against) return _loc("WW.Roll.Expression.Complete", { attribute, boons, against });
   if (attribute && boons) return _loc("WW.Roll.Expression.NoAgainst", { attribute, boons });
   if (attribute && against) return _loc("WW.Roll.Expression.NoBoons", { attribute, against });
-  return _loc("WW.Roll.Expression.Minimal", {attribute: CONFIG.WW.ROLL_ATTRIBUTES[attribute]});
+  return _loc("WW.Roll.Expression.Minimal", { attribute });
 }
 
 /**
