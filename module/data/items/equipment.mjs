@@ -171,19 +171,22 @@ export default class EquipmentModel extends BaseItemModel {
     // Convert Attack block
     if ('damage' in source) {
       const { attribute, against, boons, boonsAlt } = source;
-
-      source.attack = {
+      
+      const attackData = {
+        ...source.attack,
         damage: source.damage,
         damageAlt: source.damageAlt,
         range: source.range,
         roll: { attribute, against, boons, boonsAlt }
-      }
+      };
+
+      source.attack = attackData;
     }
 
     // Convert attackRider to attack.riders
-    if ('attackRider' in source) {
+    if ('attackRider' in source && !source.attack?.riders) {
       source.attack ??= {};
-      source.attack.riders = [source.attackRider];
+      if (source.attackRider.value || source.attackRider.name) source.attack.riders = [source.attackRider];
     }
     
     return super.migrateData(source);

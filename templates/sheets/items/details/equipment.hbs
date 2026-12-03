@@ -170,19 +170,40 @@
     {{/with}}
     </div>
     
-    {{!-- Attack Rider --}}
-    <div class="attack-rider">
-      <h3>{{localize "WW.Attack.Rider"}}</h3>
+    {{!-- Attack Riders --}}
+    <div class="attack-riders">
+      {{!-- Attack Rider Heading --}}
+      <h6>
+        {{localize "WW.Attack.Rider.Plural"}}
 
-      <input class="mb-1" type="text" name="system.attackRider.name" value="{{system.attackRider.name}}">
-      
-      {{!-- Attack Rider Text Editor --}}
-      <prose-mirror name="system.attackRider.value" data-document-u-u-i-d="{{item.uuid}}"
-        value="{{system.attackRider.value}}" toggled collaborate compact editable={{editable}}>
-        {{{system.attackRiderEnriched}}}
-      </prose-mirror>
+        <button class="mini float-right" data-action="attackRiderAdd" data-tooltip-text="{{localize "WW.Attack.Rider.Add"}}">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </h6>
+
+      {{!-- Attack Riders List --}}
+      <div class="attack-rider-list">
+        {{#each system.attack.riders as |rider idx|}}
+        <div class="attack-rider">
+          <div class="title">
+            {{!-- Attack Rider Name --}}
+            <input type="text" name="system.attack.riders.{{idx}}.name" value="{{ rider.name }}">
+
+            {{!-- Attack Rider Buttons --}}
+            <button class="mini float-right" data-action="attackRiderRemove" data-step-index="{{idx}}" data-tooltip="WW.Attack.Rider.Remove">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        
+          {{!-- Attack Rider Description --}}
+          <prose-mirror name="system.attack.riders.{{idx}}.value" data-document-u-u-i-d="{{@root.item.uuid}}"
+            value="{{ rider.value }}" toggled collaborate compact editable={{editable}}>
+            {{{ rider.enriched }}}
+          </prose-mirror>
+        </div>
+        {{/each}}
+      </div>
     </div>
-  
   </div>
   {{/if}}
 

@@ -45,6 +45,9 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       showItemArtwork: this.#onShowItemArtwork,
       traitsMenu: this.#onTraitsMenuOpen,
 
+      attackRiderRemove: this.#onAttackRiderRemove,
+      attackRiderAdd: this.#onAttackRiderAdd,
+
       stepAdd: this.#onStepAdd,
       stepRemove: this.#onStepRemove,
       stepToggle: this.#onStepToggle,
@@ -146,11 +149,6 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
 
     // Record if the item has an actor
     context.hasActor = this.document.actor ? true : false;
-    
-    // Prepare enriched Attack Riders
-    for (const rider of context.system.attack.riders) {
-      rider.enriched = await TextEditor.enrichHTML(rider.value, { secrets: isOwner, relativeTo: this.document });
-    }
 
     // Prepare attribute labels
     context.system.attributeLabel = CONFIG.WW.ATTRIBUTES[context.system.attribute];
@@ -216,6 +214,11 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
 
           context.hasTraits = context.system.traits.length ? true : false;
           context.hasRange = context.system.traits.has('range') || context.system.traits.has('thrown');
+
+          // Prepare enriched Attack Riders
+          for (const rider of context.system.attack.riders) {
+            rider.enriched = await TextEditor.enrichHTML(rider.value, { secrets: isOwner, relativeTo: this.document });
+          }
         }
 
       break;
@@ -496,6 +499,20 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       ]
     }).render(true);
 
+  }
+
+  static #onAttackRiderAdd(event, button) {
+    this.document.update({ 'system.attack.riders': [... foundry.utils.getProperty(this.document, 'system.attack.riders'), {}]});
+  }
+
+  /* -------------------------------------------- */
+
+  static #onAttackRiderRemove(event, button) {
+    const index = parseInt(button.dataset.stepIndex);
+    const arr = foundry.utils.getProperty(this.document, 'system.attack.riders');
+    arr.splice(index, 1);
+    
+    this.document.update({ 'system.attack.riders': arr });
   }
 
   /* -------------------------------------------- */

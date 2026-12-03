@@ -1944,16 +1944,36 @@ body.theme-dark.application.weirdwizard .window-content {
     }
   }
 
-  .attack-rider {
+  .attack-riders {
     width: 100%;
 
-    h3 {
-      font-size: var(--font-size-16);
+    h6 button {
+      margin: 2px 1px 0;
     }
 
-    input {
-      font-weight: 600;
-      color: var(--purple-dark);
+    .attack-rider-list {
+      display: flex;
+      flex-flow: column;
+      gap: 0.5em;
+    }
+
+    .attack-rider {
+      background: var(--background-color-shadow);
+      border: solid 1px var(--purple-dark);
+      border-radius: 5px;
+      padding: 5px;
+
+      .title {
+        display: flex;
+        gap: 0.5em;
+        align-items: center;
+        margin-bottom: 5px;
+        
+        input {
+          font-weight: 600;
+          color: var(--purple-dark);
+        }
+      }
     }
 
     prose-mirror p {

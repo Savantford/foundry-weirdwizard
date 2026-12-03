@@ -642,8 +642,12 @@
 "WW.Attack.Plural": "Attacks",
 "WW.Attack.Melee": "Melee Attack",
 "WW.Attack.Ranged": "Ranged Attack",
-"WW.Attack.Rider": "Attack Rider",
-"WW.Attack.RiderPH": "**20+:** The target takes an extra 1d6 damage.",
+
+"WW.Attack.Rider.Label": "Attack Rider",
+"WW.Attack.Rider.Plural": "Attack Riders",
+"WW.Attack.Rider.PH": "**20+:** The target takes an extra 1d6 damage.",
+"WW.Attack.Rider.Add": "Add Attack Rider",
+"WW.Attack.Rider.Remove": "Remove Attack Rider",
 
 "WW.Weapon.Label": "Weapon",
 "WW.Weapon.Details": "Weapon Details",
