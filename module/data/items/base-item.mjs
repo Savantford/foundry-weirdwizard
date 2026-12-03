@@ -91,7 +91,7 @@ export default class BaseItemModel extends foundry.abstract.TypeDataModel {
     if (!'autoSteps' in source || !source.autoSteps?.length) {
       source.autoSteps = [];
 
-      if ('targeting' in source) {
+      if ('targeting' in source && source.subtype !== 'weapon') {
         const { operation, range, method, restriction } = source.targeting;
         
         if (operation === 'target') source.autoSteps.push({

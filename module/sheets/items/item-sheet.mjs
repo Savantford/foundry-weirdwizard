@@ -147,9 +147,9 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     // Record if the item has an actor
     context.hasActor = this.document.actor ? true : false;
     
-    // Prepare character options
-    if (context.item.type == 'equipment' && context.item.system.subtype == 'weapon' && context.system.attackRider.value) {
-      context.system.attackRiderEnriched = await TextEditor.enrichHTML(context.system.attackRider.value, { secrets: isOwner, relativeTo: this.document });
+    // Prepare enriched Attack Riders
+    for (const rider of context.system.attack.riders) {
+      rider.enriched = await TextEditor.enrichHTML(rider.value, { secrets: isOwner, relativeTo: this.document });
     }
 
     // Prepare attribute labels
@@ -202,7 +202,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
               label: _loc(data.label),
               /*dataset: { tooltip: ['range', 'thrown'].includes(key) ? 'test' : ''}*/
             }
-            if (['range', 'thrown'].includes(key)) trait.label += ` ${context.system.targeting.range}`;
+            if (['range', 'thrown'].includes(key)) trait.label += ` ${context.system.attack.range}`;
 
             options.push(trait);
           }

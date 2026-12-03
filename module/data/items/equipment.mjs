@@ -38,13 +38,42 @@ export default class EquipmentModel extends BaseItemModel {
       traits: new fields.SetField(
         makeRequiredStrField()
       ),
-      attackRider: new fields.SchemaField({
-        name: makeStrField(),
-        value: makeHtmlField()
-      }),
-      
-      damage: makeStrField(),
-      damageAlt: makeStrField()
+
+      // Attack data for baseline Steps
+      attack: new fields.SchemaField({
+        damage: makeStrField(),
+        damageAlt: makeStrField(),
+        range: makeIntField({ initial: 0 }),
+
+        // Attack Riders
+        riders: new fields.ArrayField(
+          new fields.SchemaField({
+            name: makeStrField(),
+            value: makeHtmlField()
+          })
+        ),
+
+        // Attack roll
+        roll: new fields.SchemaField({
+          attribute: makeRequiredStrField({
+            initial: 'str',
+            choices: CONFIG.WW.ROLL_ATTRIBUTES
+          }),
+          against: makeStrField({
+            initial: 'def',
+            choices: CONFIG.WW.ROLL_AGAINST
+          }),
+          boons: new fields.NumberField({
+            required: true,
+            initial: 0,
+            placeholder: 0,
+            integer: true
+          }),
+          boonsAlt: makeStrField({
+            placeholder: _loc("WW.Item.Alt")
+          })
+        })
+      })
     })
 
     return schema;
@@ -56,7 +85,6 @@ export default class EquipmentModel extends BaseItemModel {
    * @inheritDoc
    */
   static migrateData(source) {
-    
     // Make sure Range is a number
     if ('range' in source && isNaN(source.range)) source.range = 0;
 
@@ -139,6 +167,24 @@ export default class EquipmentModel extends BaseItemModel {
 
     // Convert object traits to set
     if ('traits' in source && !Array.isArray(source.traits)) source.traits = Object.keys(source.traits).filter(key => source.traits[key] === true);
+
+    // Convert Attack block
+    if ('damage' in source) {
+      const { attribute, against, boons, boonsAlt } = source;
+
+      source.attack = {
+        damage: source.damage,
+        damageAlt: source.damageAlt,
+        range: source.range,
+        roll: { attribute, against, boons, boonsAlt }
+      }
+    }
+
+    // Convert attackRider to attack.riders
+    if ('attackRider' in source) {
+      source.attack ??= {};
+      source.attack.riders = [source.attackRider];
+    }
     
     return super.migrateData(source);
   }
