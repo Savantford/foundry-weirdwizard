@@ -3,46 +3,49 @@ import BaseItemModel from './base-item.mjs';
 import { makeStrField, makeBooField, makeIntField, makeRequiredStrField, makeFloField, makeHtmlField, makeIdStrField } from '../field-presets.mjs';
 
 export default class EquipmentModel extends BaseItemModel {
-
   static defineSchema() {
     const fields = foundry.data.fields;
-    const schema = super.defineSchema();
 
-    // Add common Equipment fields
-    schema.subtype = makeRequiredStrField({ initial: 'generic' });
-    schema.quantity = makeIntField({ initial: 1 });
-    schema.weightUnit = makeIntField({ initial: 1 });
-    schema.heldBy = makeIdStrField();
-    schema.availability = makeRequiredStrField({ initial: 'common' });
-    schema.quality = makeRequiredStrField({ initial: 'standard' });
-    schema.price = new fields.SchemaField({
-      value: makeFloField(),
-      coin: makeRequiredStrField({ initial: 'sp' })
-    });
+    const schema = {
+      ...super.defineSchema(),
+
+      // Add common Equipment fields
+      subtype: makeRequiredStrField({ initial: 'generic' }),
+      quantity: makeIntField({ initial: 1 }),
+      weightUnit: makeIntField({ initial: 1 }),
+      heldBy: makeIdStrField(),
+      availability: makeRequiredStrField({ initial: 'common' }),
+      quality: makeRequiredStrField({ initial: 'standard' }),
+      price: new fields.SchemaField({
+        value: makeFloField(),
+        coin: makeRequiredStrField({ initial: 'sp' })
+      }),
+      requirements: makeStrField()
+    };
+
+    schema.uses.fields.onRest = makeBooField();
     
     // Add subtype specific fields
     schema.armorType = makeRequiredStrField({ initial: 'light' });
     schema.capacity = makeIntField({ initial: 1 });
     //schema.consumableType = makeRequiredStrField({ initial: 'potion' });
-
-    // Adjust Equipment-specific initials
-    schema.uses.fields.onRest = makeBooField();
     //obj.uses.fields.autoDestroy = makeBooField();
 
     // Add Weapon fields
-    schema.requirements = makeStrField();
-    schema.damage = makeStrField();
-    schema.damageAlt = makeStrField();
-    schema.grip = makeRequiredStrField({ initial: 'one' });
-    schema.reloaded = makeBooField({ initial: true });
-    schema.traits = new fields.SetField(
-      makeRequiredStrField()
-    );
-
-    schema.attackRider = new fields.SchemaField({
-      name: makeStrField(),
-      value: makeHtmlField()
-    });
+    foundry.utils.mergeObject(schema, {
+      grip: makeRequiredStrField({ initial: 'one' }),
+      reloaded: makeBooField({ initial: true }),
+      traits: new fields.SetField(
+        makeRequiredStrField()
+      ),
+      attackRider: new fields.SchemaField({
+        name: makeStrField(),
+        value: makeHtmlField()
+      }),
+      
+      damage: makeStrField(),
+      damageAlt: makeStrField()
+    })
 
     return schema;
   }

@@ -202,7 +202,6 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
               label: _loc(data.label),
               /*dataset: { tooltip: ['range', 'thrown'].includes(key) ? 'test' : ''}*/
             }
-
             if (['range', 'thrown'].includes(key)) trait.label += ` ${context.system.targeting.range}`;
 
             options.push(trait);
@@ -300,7 +299,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
           for (const e in category.effects) {
             const effect = category.effects[e];
             const system = effect.system;
-            effect.triggerLoc = CONFIG.WW.INSTANT_TRIGGERS[system.trigger];
+            effect.triggerLoc = CONFIG.WW.EFFECT_TRIGGERS[system.trigger];
             effect.triggerIcon = CONFIG.WW.EFFECT_TRIGGER_ICONS[system.trigger];
             effect.targetLoc = CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS[system.target];
             effect.targetIcon = CONFIG.WW.EFFECT_TARGET_ICONS[system.target];

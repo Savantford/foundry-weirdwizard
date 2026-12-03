@@ -86,6 +86,59 @@ export default class BaseItemModel extends foundry.abstract.TypeDataModel {
         if (eff.value.includes('dmg.half')) eff.value = eff.value.replace('dmg.half', 'damageHalf');
       }
     }
+
+    // Migrate 7.0.0 data to Automation Steps
+    if (!'autoSteps' in source || !source.autoSteps?.length) {
+      source.autoSteps = [];
+
+      if ('targeting' in source) {
+        const { operation, range, method, restriction } = source.targeting;
+        
+        if (operation === 'target') source.autoSteps.push({
+          operation: operation,
+          restriction,
+          targeting: { method: method === 'self' ? 'manual' : method, range },
+          area: source.area ?? null
+        })
+
+        else if (operation === 'placeArea') source.autoSteps.push({
+          operation: 'placeArea',
+          targeting: { range: source.targeting.range },
+          area: source.area
+        })
+      }
+
+      if ('instant' in source) {
+        const triggerToCondition = {
+          'onUse': 'none',
+          'onSuccess': 'rollSuccess',
+          'onCritical': 'rollCriticalSuccess',
+          'onFailure': 'rollFailure'
+        }
+
+        const targetToRestriction = {
+          'none': 'any',
+          'tokens': 'any',
+          'allies': 'allies',
+          'enemies': 'enemies'
+        }
+
+        for (const instEff of source.instant) {
+          const { label, trigger, target, value } = instEff;
+
+          const instData = {
+            operation: label,
+            condition: triggerToCondition[trigger],
+            restriction: targetToRestriction[target]
+          }
+
+          if (instEff.label === 'affliction') instData.affliction = { key: value } ; else instData.instant = { value: value };
+
+          source.autoSteps.push(instData);
+        }
+      }
+    }
+    
     
     return source;
   }
