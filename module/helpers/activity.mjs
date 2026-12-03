@@ -26,15 +26,20 @@ export class Activity {
     })
 
     // Add document and data references
-    const { isAttack, isWeapon, isSpell, magical } = item.system;
+    
 
     foundry.utils.mergeObject(this, {
       actor, item,
-      itemProperties: { isAttack, isWeapon, isSpell, magical },
       token: item?.inferToken ?? actor?.inferToken,
       lastTargets: { all: [], valid: [], invalid: [] },
       skipApp: args.skipApp ?? !!(args.noRoll && args.noTargeting && args.noArea)
     })
+
+    // Add item properties
+    if (item) {
+      const { isAttack, isWeapon, isSpell, magical } = item?.system;
+      this.itemProperties = { isAttack, isWeapon, isSpell, magical };
+    }
     
     // Add more data to steps
     if (this.system.steps && this.system.steps.length) for (const [idx, step] of this.system.steps.entries()) {
