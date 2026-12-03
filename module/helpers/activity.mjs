@@ -26,8 +26,6 @@ export class Activity {
     })
 
     // Add document and data references
-    
-
     foundry.utils.mergeObject(this, {
       actor, item,
       token: item?.inferToken ?? actor?.inferToken,
@@ -80,13 +78,14 @@ export class Activity {
    * @returns {ActivityConfig}
    */
   async use() {
+    const { actor, item } = this;
     const system = this.system;
-    const { skipApp, actor, item, targeting } = system;
+    const { skipApp, targeting, steps } = system;
     
     // Open or skip ActivityApp app
     let cancel = false;
-
-    if (skipApp) { // Skip Activity app, but maybe open a helper
+    
+    if (skipApp || !steps.length) { // Skip Activity app, but maybe open a helper
       // Prompt Area placement
       if (targeting?.operation === 'placeArea' || (targeting?.operation === 'target' && targeting?.method === 'area')) {
         const area = await item.placeArea({ originApp: actor.sheet });
@@ -124,7 +123,7 @@ export class Activity {
 
   async resolveSteps() {
     for (const [idx, step] of this.system.steps) {
-      await this.resolveSteps(step);
+      await this.resolveStep(step);
     }
   }
 
@@ -361,7 +360,7 @@ export class Activity {
 
   getTargets(step) {
     const all = [], valid = [], invalid = [];
-    const restriction = step.targeting?.restriction ?? 'any';
+    const restriction = step.restriction ?? 'any';
 
     // Validate disposition
     function validateDispo(tokenDispo) {
