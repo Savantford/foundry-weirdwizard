@@ -147,22 +147,70 @@
   <h6 class="mb-0">{{localize "WW.Weapon.Details"}}</h6>
 
   <div class="weapon-fields">
-    {{!-- Range and Damage Row --}}
-    <div class="stat-inline flex-wrap flex-children"> 
+    {{!-- Attack Roll --}}
+    <div class="stat-inline gap-5">
+      {{!-- Attribute --}}
+      <label>{{localize "WW.Roll.Label"}}</label>
+    
+      {{formInput rollFields.attribute name=(concat "system.attack.roll.attribute")
+        value=system.attack.roll.attribute localize=true blank=false}}
+    
+      {{#if system.attack.roll.attribute}}
+      {{!-- Boons --}}
+      <span>{{localize "WW.Boons.With"}}</span>
+    
+      {{formInput rollFields.boons name=(concat "system.attack.roll.boons") value=system.attack.roll.boons}}
+    
+      <span>
+        {{#with system.attack.roll}}
+        {{#if (lt boons -1)}}{{localize "WW.Boons.Banes"}}
+        {{else if (lt boons 0)}}{{localize "WW.Boons.Bane"}}
+        {{else if (gt boons 1)}}{{localize "WW.Boons.Boons"}}
+        {{else}}{{localize "WW.Boons.Boon"}}
+        {{/if}}
+        {{/with}}
+      </span>
+    
+      {{!-- Against --}}
+      <span>{{localize "WW.Roll.Against.Lc"}}</span>
+    
+      {{formInput rollFields.against name=(concat "system.attack.roll.against")
+        value=system.attack.roll.against localize=true blank=false}}
+      {{/if}}
+      
+      {{!-- Boons Alt --}}
+      {{#if system.attack.roll.attribute}}
+        {{formInput rollFields.boonsAlt name=(concat "system.attack.roll.boonsAlt")
+          value=system.attack.roll.boonsAlt dataset=(object tooltip="WW.Item.AltTip")}}
+      {{/if}}
+    </div>
+
+    <hr>
+
+    {{!-- Attack Damage / Range --}}
+    <div class="stat-inline flex-wrap flex-children gap-5">
+      {{!-- Range --}}
+      <div>
+        <label>{{localize "WW.Targeting.Range"}}:</label>
+    
+        <input type="number" name="system.attack.range" value="{{ system.attack.range }}" min="0" placeholder="0">
+      </div>
+
       {{!-- Damage --}}
       <div>
         <label>{{localize "WW.Damage.Label"}}:</label>
-  
-        <input type="text" name="system.damage" value="{{system.damage}}" placeholder="1d6"
+    
+        <input type="text" name="system.attack.damage" value="{{ system.attack.damage }}" placeholder="1d6"
           style="width: 50px; text-align: left;" data-dtype="String" />
-  
-        {{!-- Alternative Text --}}
-        <input type="text" name="system.damageAlt" value="{{system.damageAlt}}" placeholder="{{localize "WW.Item.Alt"}}"
-          data-tooltip-text="{{localize "WW.Item.AltTip"}}" data-dtype="String" />
       </div>
-  
+    
+      {{!-- Alternative Text --}}
+      <input type="text" name="system.attack.damageAlt" value="{{ system.attack.damageAlt }}" placeholder="{{localize "WW.Item.Alt"}}"
+        data-tooltip-text="{{localize "WW.Item.AltTip"}}" data-dtype="String" />
     </div>
-  
+
+    <hr>
+
     {{!-- Weapon Traits --}}
     <div class="weapon-traits">
     {{#with traits}}

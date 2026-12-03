@@ -116,12 +116,15 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
    * @returns {Promise<ApplicationRenderContext>}   Context data for the render operation
    */
   async _prepareContext(options = {}) {
-    const context = await super._prepareContext(options);
-    
-    const itemData = this.item;
-    const sys = this.item.system;
-    const isOwner = this.item.isOwner;
-    const TextEditor = foundry.applications.ux.TextEditor.implementation;
+    const context = {
+      ...await super._prepareContext(options),
+
+      rollFields: new AutomationStepModel().schema.fields.roll.fields
+    }
+
+    const itemData = this.item, sys = this.item.system, isOwner = this.item.isOwner, TextEditor = foundry.applications.ux.TextEditor.implementation;
+
+    console.log(context.rollFields)
 
     // Ensure isEditMode has a value
     if (this.isEditMode === undefined) this.isEditMode = false;

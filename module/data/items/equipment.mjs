@@ -172,13 +172,12 @@ export default class EquipmentModel extends BaseItemModel {
     if ('damage' in source) {
       const { attribute, against, boons, boonsAlt } = source;
       
-      const attackData = {
-        ...source.attack,
-        damage: source.damage,
-        damageAlt: source.damageAlt,
-        range: source.range,
-        roll: { attribute, against, boons, boonsAlt }
-      };
+      const attackData = { ...source.attack };
+
+      attackData.damage ??= source.damage;
+      attackData.damageAlt ??= source.damageAlt;
+      attackData.range ??= source.range;
+      attackData.roll ??= { attribute, against, boons, boonsAlt };
 
       source.attack = attackData;
     }

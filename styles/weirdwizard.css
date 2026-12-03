@@ -1935,6 +1935,15 @@ body.theme-dark.application.weirdwizard .window-content {
 
 /* Equipment Sheet */
 .weirdwizard.equipment {
+  .weapon-fields {
+    input[type=number] {
+      max-width: 2.5ch;
+    }
+
+    input[type=text] {
+      flex: 1;
+    }
+  }
   .weapon-traits {
     width: 100%;
 
