@@ -5,7 +5,11 @@
     <h4 class="icon">
       <i class="{{icon}}"></i>
 
-      {{localize "WW.Automation.Step.Number"}}{{number}}: {{summary.title}}
+      {{#if (gt systemn.steps.length 1)}}
+        {{localize "WW.Automation.Step.Number"}}{{number}}:
+      {{/if}}
+      
+      {{summary.title}}
     </h4>
 
     {{#if summary.subtitle}}<h5>{{summary.subtitle}}</h5>{{/if}}

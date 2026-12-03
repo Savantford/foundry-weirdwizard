@@ -1,4 +1,4 @@
-<section class="form-header">
+<section class="form-header" {{#unless (gt systemn.steps.length 1)}}style="display: none;"{{/unless}}>
   {{!-- Rail --}}
   <ol class="steps-rail">
     {{#each system.steps as |step idx|}}
