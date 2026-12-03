@@ -358,11 +358,19 @@ WW.AUTOMATION_STEP_NEXT_ICONS = {
 }
 
 WW.AUTOMATION_STEP_CONDITIONS = {
-  'none': 'WW.Automation.Condition.None',
+  '': 'WW.Automation.Condition.None',
   'rollSuccess': 'WW.Automation.Condition.RollSuccess',
   'rollCriticalSuccess': 'WW.Automation.Condition.RollCriticalSuccess',
   'rollFailure': 'WW.Automation.Condition.RollFailure',
   'rollCriticalFailure': 'WW.Automation.Condition.RollCriticalFailure',
+  'none': 'test'
+}
+
+WW.AUTOMATION_STEP_CONDITION_ICONS = {
+  'rollSuccess': 'fa-solid fa-check color-green',
+  'rollCriticalSuccess': 'fa-solid fa-check-double color-green',
+  'rollFailure': 'fa-solid fa-x color-red',
+  'rollCriticalFailure': 'fa-solid fa-skull color-red'
 }
 
 WW.AUTOMATION_STEP_RESTRICTIONS = {

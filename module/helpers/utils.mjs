@@ -111,6 +111,9 @@ export function getAutomationStepSummary(step) {
   }
 
   const areaInfo = `${areaDetails[area.shape]} within ${targeting.range} yards`;
+  const conditionIcon = step.condition
+    ? escape(`<i class="${CONFIG.WW.AUTOMATION_STEP_CONDITION_ICONS[step.condition]} info" data-tooltip-text="${_loc(CONFIG.WW.AUTOMATION_STEP_CONDITIONS[step.condition])}"></i>`)
+    : '';
 
   switch (step.operation) {
     case 'target': return {
@@ -137,19 +140,19 @@ export function getAutomationStepSummary(step) {
     case 'heal':
     case 'healthLose':
     case 'healthRegain': return {
-      title: _loc(CONFIG.WW.INSTANT_EFFECT_EXPRESSIONS[step.operation], { number: step.instant.value }),
+      title: `${_loc(CONFIG.WW.INSTANT_EFFECT_EXPRESSIONS[step.operation], { number: step.instant.value })} ${conditionIcon}`,
       subtitle: null
     };
 
     // Affliction
     case 'affliction': return {
-      title: _loc("WW.Affliction.Bestow", { affliction: _loc(CONFIG.WW.AFFLICTIONS[step.affliction.key]) }),
+      title: `${_loc("WW.Affliction.Bestow", { affliction: _loc(CONFIG.WW.AFFLICTIONS[step.affliction.key]) })} ${conditionIcon}`,
       subtitle: null
     };
 
     // Default
     default: return {
-      title: _loc(CONFIG.WW.AUTOMATION_STEP_OPERATIONS[step.operation]),
+      title: `${_loc(CONFIG.WW.AUTOMATION_STEP_OPERATIONS[step.operation])} ${conditionIcon}`,
       subtitle: null
     };
   }

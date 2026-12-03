@@ -110,7 +110,7 @@ export default class BaseItemModel extends foundry.abstract.TypeDataModel {
 
       if ('instant' in source) {
         const triggerToCondition = {
-          'onUse': 'none',
+          'onUse': '',
           'onSuccess': 'rollSuccess',
           'onCritical': 'rollCriticalSuccess',
           'onFailure': 'rollFailure'
