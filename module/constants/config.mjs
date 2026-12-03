@@ -433,6 +433,14 @@ WW.INSTANT_APPLY_LABELS = {
   'affliction': "Bestow Affliction"
 }
 
+WW.INSTANT_EFFECT_MESSAGE_LABELS = {
+  'damage': "WW.InstantEffect.Damage",
+  'heal': "WW.InstantEffect.MessageLabel.Heal",
+  'healthLose': "WW.InstantEffect.MessageLabel.LoseHealth",
+  'healthRegain': "WW.InstantEffect.MessageLabel.HealthRegain",
+  'affliction': "WW.Affliction.Bestow"
+}
+
 /* Character Options */
 
 WW.CHARACTER_OPTIONS = {

@@ -424,9 +424,9 @@
 "WW.Boons.ExtraBoons": "Extra boon(s) against this target",
 "WW.Boons.ExtraBanes": "Extra bane(s) against this target",
 
-"WW.InstantEffect.HealOf": "Healing of",
-"WW.InstantEffect.HealthLoseOf": "Health Lost from",
-"WW.InstantEffect.HealthRegainedBy": "Health Regained by",
+"WW.InstantEffect.MessageLabel.Heal": "Healing of {origin}",
+"WW.InstantEffect.MessageLabel.LoseHealth": "Health Lost from {origin}",
+"WW.InstantEffect.MessageLabel.HealthRegain": "Health Regained by {origin}",
 "WW.InstantEffect.Value": "Value",
 
 "WW.InstantEffect.Expression.Damage": "Deal {number} damage",

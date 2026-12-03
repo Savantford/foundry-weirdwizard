@@ -25,27 +25,6 @@ export function initChatListeners(html, message, context) {
 
 /* -------------------------------------------- */
 
-/** 
- * Handle roll started from a chat button.
- */
-export function _onInstantEffectRoll(event) {
-  event.preventDefault()
-  const button = event.currentTarget;
-  const dataset = Object.assign({}, button.dataset);
-  
-  switch (dataset.action) {
-    // Instant Effect Rolls
-    case 'rollDamage': new RollDamage(dataset).render(true); break;
-    case 'rollHealing': _onChatRoll(dataset, 'WW.InstantEffect.HealOf', 'applyHealing'); break;
-    case 'rollHealthLoss': _onChatRoll(dataset, 'WW.InstantEffect.HealthLoseOf', 'applyHealthLoss'); break;
-    case 'rollHealthRegain': _onChatRoll(dataset, 'WW.InstantEffect.HealthRegainedBy', 'applyHealthRegain'); break;
-    default: _onChatRoll(dataset); break;
-  }
-  
-}
-
-/* -------------------------------------------- */
-
 /**
   * Handle opening of a context menu from a chat button.
   * @param {HTMLElement} element     The element the menu opens on.
@@ -212,11 +191,30 @@ function _onOpenSheet(event) {
 }
 
 /* -------------------------------------------- */
-/*  Chat Roll function                          */
+/*  Instant Effect functions                    */
+/* -------------------------------------------- */
+
+/** 
+ * Handle roll started from a chat button.
+ */
+export function _onInstantEffectRoll(event) {
+  event.preventDefault()
+  const button = event.currentTarget;
+  const dataset = Object.assign({}, button.dataset);
+  
+  switch (dataset.action) {
+    // Instant Effect Rolls
+    case 'rollDamage': new RollDamage(dataset).render(true); break;
+    case 'rollHealing': _onChatRoll(dataset, 'WW.InstantEffect.HealOf', 'applyHealing'); break;
+    case 'rollHealthLoss': _onChatRoll(dataset, 'WW.InstantEffect.HealthLoseOf', 'applyHealthLoss'); break;
+    case 'rollHealthRegain': _onChatRoll(dataset, 'WW.InstantEffect.HealthRegainedBy', 'applyHealthRegain'); break;
+    default: _onChatRoll(dataset); break;
+  }
+}
+
 /* -------------------------------------------- */
 
 async function _onChatRoll(dataset, label, nextAction) {
-  
   // Prepare following action
   dataset.action = nextAction;
 
@@ -262,7 +260,6 @@ async function _onChatRoll(dataset, label, nextAction) {
   
   // Send to chat
   await ChatMessage.create(messageData);
-
 }
 
 /* -------------------------------------------- */

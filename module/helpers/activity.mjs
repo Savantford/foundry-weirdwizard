@@ -133,6 +133,12 @@ export class Activity {
     switch (step.operation) {
       case 'target': await this.setLastTargets(step); break;
       case 'roll': await this.rollDice(step); break;
+      //case 'damage': await this.resolveDamage(step); break;
+      case 'heal':
+      case 'healthLose':
+      case 'healthRegain': await this.resolveInstantEffect(step); break;
+      //case 'affliction': 'fa-solid fa-skull-crossbones'; break;
+      //case 'activeEffect': 'fa-solid fa-wand-sparkles'; break;
       default: break;
     }
     
@@ -267,6 +273,57 @@ export class Activity {
     this.lastRollsArray = rollsArray;
 
     await this.sendMessage();
+  }
+
+  /* -------------------------------------------- */
+
+  async resolveInstantEffect(step) {
+    const { actor, item } = this;
+    const origin = item ?? actor;
+
+    const data = {
+      actor, item,
+      target: 'test',
+      value: step.instant.value,
+      originUuid: origin.uuid
+    }
+
+    // Prepare Flavor
+    const originLabel = `<span class="owner-only">${origin.name}</span><span class="non-owner-only">? ? ?</span>`;
+    const flavor = _loc(CONFIG.WW.INSTANT_EFFECT_MESSAGE_LABELS[step.operation], { origin: originLabel }) ?? originLabel;
+    
+    // Prepare rolls array
+    const rollsArray = [];
+    for (const target of this.lastTargets.valid) {
+      const roll = await new WWRoll(data.value, data.actor?.getRollData(), {
+        template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
+        originUuid: origin.uuid,
+        target,
+        dataset: data
+      }).evaluate();
+
+      //data.value = await r.total;
+      rollsArray.push(roll);
+    }
+    
+    // Prepare message data
+    const messageData = {
+      type: 'd6-roll',
+      rolls: rollsArray,
+      speaker: game.weirdwizard.utils.getSpeaker({ actor }),
+      flavor,
+      content: '',
+      sound: CONFIG.sounds.dice,
+      'flags.weirdwizard': {
+        icon: item?.img,
+        item: item?.uuid,
+        emptyContent: true
+      }
+    };
+    
+    // Send message
+    await ChatMessage.applyMode(messageData, game.settings.get('core', 'messageMode'));
+    await ChatMessage.create(messageData);
   }
 
   /* -------------------------------------------- */
