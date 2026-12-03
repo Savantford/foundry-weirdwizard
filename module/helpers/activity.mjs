@@ -281,11 +281,19 @@ export class Activity {
     const { actor, item } = this;
     const origin = item ?? actor;
 
+    const operationToAction = {
+      'damage': 'applyDamage',
+      'heal': 'applyHealing',
+      'healthLose': 'applyHealthLoss',
+      'healthRegain': 'applyHealthRegain'
+    }
+
     const data = {
       actor, item,
       target: 'test',
       value: step.instant.value,
-      originUuid: origin.uuid
+      originUuid: origin.uuid,
+      action: operationToAction[step.operation]
     }
 
     // Prepare Flavor
@@ -294,17 +302,22 @@ export class Activity {
     
     // Prepare rolls array
     const rollsArray = [];
-    for (const target of this.lastTargets.valid) {
-      const roll = await new WWRoll(data.value, data.actor?.getRollData(), {
-        template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
-        originUuid: origin.uuid,
-        target,
-        dataset: data
-      }).evaluate();
 
-      //data.value = await r.total;
-      rollsArray.push(roll);
+    const makeRoll = async target => await new WWRoll(data.value, actor.getRollData(), {
+      template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
+      originUuid: origin.uuid,
+      target,
+      dataset: data
+    }).evaluate();
+
+    for (const target of this.lastTargets.valid) {
+      rollsArray.push(await makeRoll(target));
     }
+
+    if (!rollsArray.length) rollsArray.push(await makeRoll());
+
+    // Record rolls array
+    step.rollsArray = rollsArray;
     
     // Prepare message data
     const messageData = {

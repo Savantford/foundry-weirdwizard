@@ -20,9 +20,7 @@ export default class WWRoll extends Roll {
 
     const { outcome, outcomeLabel, isOutcomePositive, isForcedOutcome } = this;
     const outcomeData = { outcome, outcomeLabel, isOutcomePositive, isForcedOutcome };
-    
-    const attribute = this.options.attribute;
-    const against = this.options.against;
+    const { attribute, against, target } = this.options;
     
     const chatData = {
       ...outcomeData,
@@ -30,7 +28,8 @@ export default class WWRoll extends Roll {
       formula: isPrivate ? "???" : this._formula,
       flavor: isPrivate ? null : flavor,
       user: game.user.id,
-      target: await this.options.target,
+      target,
+      targetIds: target?.id,
       tooltip: isPrivate ? "" : await this.getTooltip(),
       total: isPrivate ? "?" : Math.round(this.total * 100) / 100,
       targetNo: isPrivate ? "?" : this.options.targetNo,
@@ -49,7 +48,7 @@ export default class WWRoll extends Roll {
     if (this.options?.template) template = this.options.template;
     template = template.replace('sidebar/r', 'sidebar/chat/');
     template = template.replace('templates/chat/', 'templates/sidebar/chat/');
-
+    
     return foundry.applications.handlebars.renderTemplate(template, chatData);
   }
   
@@ -115,7 +114,7 @@ export default class WWRoll extends Roll {
       }; break;
 
       case 'applyHealing': {
-        const actions = ['applyHealing'];
+        const actions = ['applyHealing', 'applyDamage'];
 
         actions.forEach(a => {
           buttons.push({

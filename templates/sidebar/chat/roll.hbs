@@ -10,7 +10,6 @@
   {{!-- Target Container: Content --}}
   <div class="chat-target-content">
   {{/if}}
-  
     {{!-- Dice Roll --}}
     <div class="dice-roll">
       {{#if flavor}}
@@ -69,7 +68,6 @@
     {{!-- Chat Application Buttons --}}
     {{#if (or instEffs actEffs)}}
     <div class="chat-buttons">
-  
       {{!-- Instant Effect Buttons --}}
       {{#if instEffs}}
   
@@ -171,7 +169,7 @@
     <div class="chat-button-container">
       {{#each applyButtons as |button id|}}
       <div class="chat-button flexcol" data-action="{{action}}" data-value="{{value}}" data-effect-uuid="{{effectUuid}}"
-        data-origin-uuid="{{originUuid}}" data-target-ids="{{targetIds}}">
+        data-origin-uuid="{{originUuid}}" data-target-ids="{{@root.targetIds}}">
         <img src="{{img}}" />
         <div>{{localize loc}}</div>
       </div>
