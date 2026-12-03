@@ -4,7 +4,7 @@
     <span class="stat-inline">
       <label>{{localize "WW.Affliction.Label"}}:</label>
 
-      {{formInput @root.afflictionFields.key name=(concat "steps." index ".affliction.key") value=affliction.key localize=true blank=false}}
+      {{formInput @root.fields.affliction.fields.key name=(concat "steps." index ".affliction.key") value=affliction.key localize=true blank=false}}
     </span>
     
     {{!-- Condition --}}
@@ -15,11 +15,13 @@
     </span>
 
     {{!-- Restriction --}}
-    <span class="stat-inline">
-      <label>{{localize "WW.Targeting.Restrictions.Label"}}:</label>
-
-      {{formInput @root.afflictionFields.restriction name=(concat "steps." index ".affliction.restriction")
-        value=affliction.restriction localize=true blank=false}}
-    </span>
+    <div class="split-button targeting-restriction mt-1">
+      {{#each restrictions as |restriction|}}
+      <button type="button" class="ui-control" data-action="targetingRestriction"
+        data-restriction="{{ restriction.action }}" aria-pressed="{{ restriction.active }}">
+        {{localize restriction.label}}
+      </button>
+      {{/each}}
+    </div>
   </div>
 </div>

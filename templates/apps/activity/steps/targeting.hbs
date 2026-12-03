@@ -1,7 +1,7 @@
 <section class="targeting">
-  {{!-- Targeting Restriction --}}
+  {{!-- Restriction --}}
   <div class="split-button targeting-restriction mt-1">
-    {{#each targetingRestrictions as |restriction|}}
+    {{#each restrictions as |restriction|}}
     <button type="button" class="ui-control" data-action="targetingRestriction"
       data-restriction="{{ restriction.action }}" aria-pressed="{{ restriction.active }}">
       {{localize restriction.label}}

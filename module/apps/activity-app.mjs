@@ -108,9 +108,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     const context = {
       ...await super._prepareContext(options),
       ...this.activity,
-      fields,
-      instantFields: fields.instant.fields,
-      afflictionFields: fields.affliction.fields
+      fields
     };
     const item = context.item;
     const sys = context.actor.system;
@@ -207,13 +205,12 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         // Prepare expression
         step.rollBreakdown.expression = makeRollStepExpression(step)/*attDisplay + boonsDisplay + againstDisplay*/;
 
-      } else if (step.operation === 'target') { // Targeting Bar
-        const targetingRestriction = step.restriction;
-
-        step.targetingRestrictions = Object.entries(CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS).map(([action, label]) => {
-          return {label, action, active: action === targetingRestriction};
-        });
       }
+
+      // Restrictions
+      step.restrictions = Object.entries(CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS).map(([action, label]) => {
+        return {label, action, active: action === step.restriction};
+      });
 
       // Does it need a message to be resolved?
       step.needMessage = !['target', 'placeArea'].includes(step.operation);

@@ -4,7 +4,7 @@
     <span class="stat-inline">
       <label>{{localize "WW.InstantEffect.Value"}}:</label>
 
-      {{formInput @root.instantFields.value name=(concat "steps." index ".instant.value") value=instant.value}}
+      {{formInput @root.fields.instant.fields.value name=(concat "steps." index ".instant.value") value=instant.value}}
     </span>
     
     {{!-- Condition --}}
@@ -15,11 +15,13 @@
     </span>
 
     {{!-- Restriction --}}
-    <span class="stat-inline">
-      <label>{{localize "WW.Targeting.Restrictions.Label"}}:</label>
-
-      {{formInput @root.instantFields.restriction name=(concat "steps." index ".instant.restriction")
-        value=instant.restriction localize=true blank=false}}
-    </span>
+    <div class="split-button targeting-restriction mt-1">
+      {{#each restrictions as |restriction|}}
+      <button type="button" class="ui-control" data-action="targetingRestriction"
+        data-restriction="{{ restriction.action }}" aria-pressed="{{ restriction.active }}">
+        {{localize restriction.label}}
+      </button>
+      {{/each}}
+    </div>
   </div>
 </div>
