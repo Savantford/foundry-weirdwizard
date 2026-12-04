@@ -601,13 +601,14 @@ export default class WWCharOptionSheet extends WWSheetMixin(JournalEntryPageHand
     if (this.isTradition) {
       const spells = this.document.system.spells;
       const talents = this.document.system.talents;
-
+      console.log(spells)
+      console.log(talents)
       if (doc.type === 'spell' && !spells[doc.system.tier].filter(x => x === doc.uuid).length) {
-        spells[doc.system.tier].push(doc.uuid);
+        spells[doc.system.tier].add(doc.uuid);
         await this.document.update({ 'system.spells': spells });
 
       } else if (doc.type === 'talent' && !talents.filter(x => x === doc.uuid).length) {
-        talents.push(doc.uuid);
+        talents.add(doc.uuid);
         await this.document.update({ 'system.talents': talents });
 
       } else if (doc.type === 'equipment') {
