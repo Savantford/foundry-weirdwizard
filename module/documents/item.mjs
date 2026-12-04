@@ -400,7 +400,7 @@ export default class WWItem extends WWDocumentMixin(foundry.documents.Item) {
       switch (shape.type) {
         case "line":
           const lineReg = isGridless ? 5 : (isHex ? 30 : 90); // Regular: 5° gridless, 30° hex, 90° square
-          const linePre = isGridless ? 1 : (isHex ? 15 : 45); // Precise: 1° gridless, 15° hex, 45° square
+          const linePre = isGridless ? 1 : (isHex ? 15 : 22.5); // Precise: 1° gridless, 15° hex, 22.5° square
           interval = precise ? linePre : lineReg; 
           break;
         default:
