@@ -6,9 +6,40 @@ import WWRoll from "../dice/roll.mjs";
 
 export class Activity {
   constructor(options) {
+    // Handle steps
+    const realSteps = options.steps.map(step => step instanceof AutomationStepModel ? step.toObject() : step);
+    let artificialSteps = [];
+
+    // Add Weapon artificial steps
+    if (foundry.utils.getProperty(options.item, 'system.subtype') === 'weapon') {
+      const attack = options.item.system.attack;
+
+      // Step 1: Target
+      artificialSteps.push({
+        operation: 'target',
+        targeting: {
+          range: attack.range
+        }
+      })
+
+      // Step 2: Roll
+      artificialSteps.push({
+        operation: 'roll',
+        roll: attack.roll
+      })
+      
+      // Step 3: Damage
+      artificialSteps.push({
+        operation: 'damage',
+        instant: {
+          value: attack.damage
+        }
+      })
+    }
+
     const system = {
       ...options,
-      steps: options.steps.map(step => step instanceof AutomationStepModel ? step.toObject() : step)
+      steps: [...artificialSteps, ...realSteps]
     };
     
     const { args = {}, actor, item = null, steps, message = {}, title } = system;
@@ -19,7 +50,6 @@ export class Activity {
     args.noTargeting ??= targeting?.operation === 'target' ? false : true;
     args.noArea ??= targeting?.operation === 'placeArea' ? false : true;*/
     
-
     // Create system object
     this.system = new ActivityModel({
       steps, title, message,
