@@ -232,7 +232,7 @@
 "WW.Item.Unequip": "Remove equipment",
 "WW.Item.UsedBy": "Used by",
 "WW.Item.Alt": "Alternative text to display.",
-"WW.Item.AltTip": "Optional: If this field is filled, the sheet will display it in place of the associated the value.",
+"WW.Item.AltTip": "Optional: If this field is filled, the sheet will display it in place of the associated value.",
 
 "WW.Item.Perform.Attack": "Attack",
 "WW.Item.Perform.AttackQuick": "Quick attack (Skip app)",
