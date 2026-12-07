@@ -442,7 +442,7 @@ WW.INSTANT_APPLY_LABELS = {
 }
 
 WW.INSTANT_EFFECT_MESSAGE_LABELS = {
-  'damage': "WW.InstantEffect.Damage",
+  'damage': "WW.InstantEffect.MessageLabel.Damage",
   'heal': "WW.InstantEffect.MessageLabel.Heal",
   'healthLose': "WW.InstantEffect.MessageLabel.LoseHealth",
   'healthRegain': "WW.InstantEffect.MessageLabel.HealthRegain",

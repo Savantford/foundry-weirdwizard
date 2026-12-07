@@ -111,6 +111,8 @@ export class Activity {
           usedBonusDamage: actor.system.stats.bonusdamage,
           attackDice: actor.system.extraDamage?.attacks?.dice ?? 0,
           attackMod: actor.system.extraDamage?.attacks?.mod ?? 0,
+          applyAttackDice: true,
+          applyAttackMod: true
         })
 
         // Count extra damage dice

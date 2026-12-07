@@ -18,9 +18,11 @@
   
       {{#if @root.itemProperties.isVersatile}}
       <div class="stat-stretch flex-group-left">
-        <label class="resource-label">{{localize "WW.RollDamage.BothHands"}}</label>
         {{formInput @root.booField name=(concat "steps." index ".instant.applyVersatileBonus") value=instant.applyVersatileBonus}}
-        +1d6
+
+        <label class="resource-label">{{localize "WW.RollDamage.BothHands"}}</label>
+
+        <span>+1d6</span>
       </div>
       {{/if}}
     </div>
@@ -35,14 +37,16 @@
         {{!-- Bonus Damage Widget --}}
         <div class="adjustment-widget">
           {{!-- Bonus Damage Up --}}
-          <a data-action="bonusDamageDown" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Reduce"}}</p>
+          <a class="color-minus" data-action="bonusDamageDown" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Reduce"}}</p>
             <p>{{localize "WW.RollDamage.Bonus.ReduceShift"}}</p>"><i class="fa-solid fa-square-minus"></i>
           </a>
 
-          <span class="mx-1"><input class="bonus-damage" name="steps.{{index}}.instant.usedBonusDamage" type="number" value="{{ instant.usedBonusDamage }}" data-tooltip="WW.RollDamage.Bonus.Hint" />d6</span>
+          <span class="mx-1">
+            {{formInput @root.intField name=(concat "steps." index ".instant.usedBonusDamage") value=instant.usedBonusDamage}}d6
+          </span>
           
           {{!-- Bonus Damage Down --}}
-          <a data-action="bonusDamageUp" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Increase"}}</p>
+          <a class="color-plus" data-action="bonusDamageUp" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Increase"}}</p>
             <p>{{localize "WW.RollDamage.Bonus.IncreaseShift"}}</p>"><i class="fa-solid fa-square-plus"></i>
           </a>
         </div>
@@ -59,20 +63,22 @@
       {{!-- Attack Dice --}}
       {{#if instant.attackDice}}
       <div class="stat-stretch flex-group-left">
+        {{formInput @root.booField name=(concat "steps." index ".instant.applyAttackDice") value=instant.applyAttackDice}}
+
         <label class="resource-label">{{localize "WW.RollDamage.Extra.AttackDice"}}</label>
-        <input name="attackDice" class="damage-checkbox attackDice" type="checkbox" data-tooltip="WW.RollDamage.Extra.AttackDiceApply" checked="true">
-        <input type="checkbox" class="damage-checkbox attackDice" name="steps.{{index}}.instant.attackDice"
-          data-tooltip="WW.RollDamage.Extra.AttackDiceApply" {{#if instant.applyAttack}}checked{{/if}}>
-        +{{ instant.attackDice }}d6
+        
+        <span>+{{ instant.attackDice }}d6</span>
       </div>
       {{/if}}
   
       {{!-- Attack Modifier --}}
       {{#if instant.attackMod}}
       <div class="stat-stretch flex-group-left">
+        {{formInput @root.booField name=(concat "steps." index ".instant.applyAttackMod") value=instant.applyAttackMod}}
+
         <label class="resource-label">{{localize "WW.RollDamage.Extra.AttackMod"}}</label>
-        <input name="attackMod" class="damage-checkbox attackMod" type="checkbox" data-tooltip="WW.RollDamage.Extra.AttackModApply" checked="true">
-        +{{ instant.attackMod }}
+
+        <span>+{{ instant.attackMod }}</span>
       </div>
       {{/if}}
   

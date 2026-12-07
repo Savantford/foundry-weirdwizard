@@ -112,7 +112,6 @@
 
 "WW.Damage.Label": "Damage",
 "WW.Damage.Details": "Damage Details",
-"WW.Damage.Of": "Damage of {name}",
 "WW.Damage.Bonus": "Bonus Damage",
 
 "WW.Rest.Label": "Rest",
@@ -424,6 +423,7 @@
 "WW.Boons.ExtraBoons": "Extra boon(s) against this target",
 "WW.Boons.ExtraBanes": "Extra bane(s) against this target",
 
+"WW.InstantEffect.MessageLabel.Damage": "Damage of {origin}",
 "WW.InstantEffect.MessageLabel.Heal": "Healing of {origin}",
 "WW.InstantEffect.MessageLabel.LoseHealth": "Health Lost from {origin}",
 "WW.InstantEffect.MessageLabel.HealthRegain": "Health Regained by {origin}",
@@ -515,9 +515,7 @@
 
 "WW.RollDamage.Extra.Label": "Extra Damage",
 "WW.RollDamage.Extra.AttackDice": "Extra Damage dice for all attacks",
-"WW.RollDamage.Extra.AttackDiceApply": "Apply the extra damage dice",
 "WW.RollDamage.Extra.AttackMod": "Extra Damage modifier for all attacks",
-"WW.RollDamage.Extra.AttackModApply": "Apply the extra damage modifier",
 "WW.RollDamage.Extra.OtherDice": "Situational damage dice",
 "WW.RollDamage.Extra.OtherDiceHint": "Add a custom amount of dice from any other sources as Extra Damage.",
 "WW.RollDamage.Extra.OtherMod": "Situational damage modifier",

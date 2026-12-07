@@ -538,6 +538,14 @@ body.theme-dark,
   color: red;
 }
 
+.weirdwizard .color-minus {
+  color: #7E0013;
+}
+
+.weirdwizard .color-plus {
+  color: #3B40B4;
+}
+
 .float-left {
   float: left;
 }
@@ -5453,6 +5461,15 @@ details.document-card .card-header:hover::after {
         display: flex;
         flex-flow: column;
         gap: 5px;
+
+        .stat-stretch {
+          align-items: self-end;
+
+          input[type=checkbox] {
+            height: var(--checkbox-size);
+            margin: 0 5px 0 0;
+          }
+        }
       }
     }
   }
