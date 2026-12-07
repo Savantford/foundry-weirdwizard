@@ -505,7 +505,6 @@
 "WW.RollDamage.Base": "Base Damage",
 "WW.RollDamage.BaseApply": "Apply the base damage",
 "WW.RollDamage.BothHands": "In Both Hands (Versatile)",
-"WW.RollDamage.BothHandsApply": "Apply the extra damage die",
 "WW.RollDamage.BrutalHint": "This weapon has the <b>Brutal</b> trait, so every result of 1 is rerolled, as represented by the <b>r1</b> in the formula next to each pool of dice.",
 
 "WW.RollDamage.Bonus.Hint": "The amount of Bonus Damage dice to be applied to the attack.",

@@ -2,7 +2,7 @@
   {{!-- Roll Expression --}}
   <div class="roll-expression flex-group-center">{{ instant.expression }}</div>
   
-  {{#if instant.isBrutal}}
+  {{#if @root.itemProperties.isBrutal}}
     <div class="brutal-hint">{{{localize "WW.RollDamage.BrutalHint"}}}</div>
   {{/if}}
 
@@ -16,10 +16,10 @@
         {{formInput @root.fields.instant.fields.value name=(concat "steps." index ".instant.value") value=instant.value}}
       </div>
   
-      {{#if instant.isVersatile}}
+      {{#if @root.itemProperties.isVersatile}}
       <div class="stat-stretch flex-group-left">
         <label class="resource-label">{{localize "WW.RollDamage.BothHands"}}</label>
-        <input name="steps.{{index}}.instant.applyBothHands" class="damage-checkbox bothHands" type="checkbox" data-tooltip="WW.RollDamage.BothHandsApply" checked="true">
+        {{formInput @root.booField name=(concat "steps." index ".instant.applyVersatileBonus") value=instant.applyVersatileBonus}}
         +1d6
       </div>
       {{/if}}

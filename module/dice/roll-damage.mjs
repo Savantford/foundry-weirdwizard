@@ -139,7 +139,7 @@ export default class RollDamage extends FormApplication {
 
     // Get checkbox values
     const applyBase = parent.querySelector('input[name=applyBase]:checked'),
-      applyBothHands = parent.querySelector('input[name=bothHands]:checked'),
+      applyVersatileBonus = parent.querySelector('input[name=bothHands]:checked'),
       applyAttackDice = parent.querySelector('input[name=attackDice]:checked'),
       applyAttackMod = parent.querySelector('input[name=attackMod]:checked'),
 
@@ -154,7 +154,7 @@ export default class RollDamage extends FormApplication {
     // Count extra damage dice
     let diceCount = 0;
 
-    if (applyBothHands) diceCount += 1;
+    if (applyVersatileBonus) diceCount += 1;
     if (applyAttackDice) diceCount += this.actor ? this.actor.system.extraDamage.attacks.dice : 0;
     if (otherDice) diceCount += otherDice;
     

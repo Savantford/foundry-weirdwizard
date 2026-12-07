@@ -15,7 +15,7 @@ export class Activity {
       const attack = options.item.system.attack;
 
       // Step 1: Target
-      artificialSteps.push({
+      /*artificialSteps.push({
         operation: 'target',
         targeting: {
           range: attack.range
@@ -26,7 +26,7 @@ export class Activity {
       artificialSteps.push({
         operation: 'roll',
         roll: attack.roll
-      })
+      })*/
       
       // Step 3: Damage
       artificialSteps.push({
@@ -102,16 +102,15 @@ export class Activity {
       } else if (step.operation === 'damage') {
         // Item variables
         if (item) foundry.utils.mergeObject(step.instant, {
-          label: item.name,
-          isAttack: this.itemProperties.isAttack,
-          
+          label: item.name
         })
-
+        
         // Actor Variables
         if (actor) foundry.utils.mergeObject(step.instant, {
           bonusDamage: actor.system.stats.bonusdamage,
-          attackDice: actor.system.extraDamage?.attacks?.dice,
-          attackMod: actor.system.extraDamage?.attacks?.mod,
+          usedBonusDamage: actor.system.stats.bonusdamage,
+          attackDice: actor.system.extraDamage?.attacks?.dice ?? 0,
+          attackMod: actor.system.extraDamage?.attacks?.mod ?? 0,
         })
 
         // Count extra damage dice
@@ -204,11 +203,11 @@ export class Activity {
   }
 
   updateDamageExpression(step) {
-    const { isAttack, isBrutal, isVersatile, applyBothHands, applyAttackDice, applyAttackMod, otherDice, otherMod, usedBonusDamage } = step.instant;
+    const { applyVersatileBonus, applyAttackDice, applyAttackMod, otherDice, otherMod, usedBonusDamage } = step.instant;
+    const { isAttack, isBrutal, isVersatile } = this.itemProperties;
     let diceCount = 0;
     console.log(step.instant)
-
-    if (applyBothHands) diceCount += 1;
+    if (applyVersatileBonus) diceCount += 1;
     if (applyAttackDice) diceCount += this.actor ? this.actor.system.extraDamage.attacks.dice : 0;
     if (otherDice) diceCount += otherDice;
 
@@ -381,9 +380,6 @@ export class Activity {
       originUuid: origin.uuid,
       action: operationToAction[step.operation]
     }
-
-    console.log(step.instant.expression)
-    console.log(step.instant.value)
 
     // Prepare Flavor
     const originLabel = `<span class="owner-only">${origin.name}</span><span class="non-owner-only">? ? ?</span>`;

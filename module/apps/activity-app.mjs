@@ -1,5 +1,5 @@
 import AutomationStepModel from '../data/activities/automation-step.mjs';
-import { makeIntField } from '../data/field-presets.mjs';
+import { makeBooField, makeIntField } from '../data/field-presets.mjs';
 import { getAutomationStepSummary, makeRollStepExpression, plusify } from '../helpers/utils.mjs';
 import TargetingHelper from './targeting-helper.mjs';
 
@@ -115,7 +115,8 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       ...await super._prepareContext(options),
       ...this.activity,
       fields,
-      intField: makeIntField()
+      intField: makeIntField(),
+      booField: makeBooField()
     };
     
     const item = context.item;
@@ -410,33 +411,30 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   /* -------------------------------------------- */
 
   static #onBonusDamageChanged(event, button) {
-    console.log(event)
-    console.log(button)
-    const a = ev.currentTarget;
-    const parent = a.closest('.adjustment-widget');
-    const action = a.dataset.action;
+    const parent = button.closest('.adjustment-widget');
+    const action = button.dataset.action;
+    const instant = this.currentStep.instant;
     
-    this.usedBonusDamage = parseInt(parent.querySelector('input[type=number].bonus-damage').value);
-
     switch (action) {
-      case 'up': {
-        if (ev.shiftKey) {
-          this.usedBonusDamage = this.bonusDamage; break;
+      case 'bonusDamageUp': {
+        if (event.shiftKey) {
+          instant.usedBonusDamage = instant.bonusDamage; break;
         } else {
-          this.usedBonusDamage++; break;
+          instant.usedBonusDamage++; break;
         }
       }
 
-      case 'down': {
-        if (ev.shiftKey) {
-          this.usedBonusDamage = 0; break;
+      case 'bonusDamageDown': {
+        if (event.shiftKey) {
+          instant.usedBonusDamage = 0; break;
         } else {
-          this.usedBonusDamage--; break;
+          instant.usedBonusDamage--; break;
         }
       }
     }
     
-    this._updateFields(ev, this);
+    this.activity.updateDamageExpression(this.currentStep);
+    this.render();
   }
 
   /* -------------------------------------------- */
