@@ -2,7 +2,7 @@
   {{!-- Roll Expression --}}
   <div class="roll-expression flex-group-center">{{ instant.expression }}</div>
   
-  {{#if instant.brutal}}
+  {{#if instant.isBrutal}}
     <div class="brutal-hint">{{{localize "WW.RollDamage.BrutalHint"}}}</div>
   {{/if}}
 
@@ -16,10 +16,10 @@
         {{formInput @root.fields.instant.fields.value name=(concat "steps." index ".instant.value") value=instant.value}}
       </div>
   
-      {{#if instant.versatile}}
+      {{#if instant.isVersatile}}
       <div class="stat-stretch flex-group-left">
         <label class="resource-label">{{localize "WW.RollDamage.BothHands"}}</label>
-        <input name="bothHands" class="damage-checkbox bothHands" type="checkbox" data-tooltip="WW.RollDamage.BothHandsApply">
+        <input name="steps.{{index}}.instant.applyBothHands" class="damage-checkbox bothHands" type="checkbox" data-tooltip="WW.RollDamage.BothHandsApply" checked="true">
         +1d6
       </div>
       {{/if}}
@@ -35,14 +35,14 @@
         {{!-- Bonus Damage Widget --}}
         <div class="adjustment-widget">
           {{!-- Bonus Damage Up --}}
-          <a data-action="down" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Reduce"}}</p>
+          <a data-action="bonusDamageDown" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Reduce"}}</p>
             <p>{{localize "WW.RollDamage.Bonus.ReduceShift"}}</p>"><i class="fa-solid fa-square-minus"></i>
           </a>
 
-          <span class="mx-1"><input class="bonus-damage" name="bonusDamage" type="number" value="{{ instant.bonusDamage }}" data-tooltip="WW.RollDamage.Bonus.Hint" />d6</span>
+          <span class="mx-1"><input class="bonus-damage" name="steps.{{index}}.instant.usedBonusDamage" type="number" value="{{ instant.usedBonusDamage }}" data-tooltip="WW.RollDamage.Bonus.Hint" />d6</span>
           
           {{!-- Bonus Damage Down --}}
-          <a data-action="up" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Increase"}}</p>
+          <a data-action="bonusDamageUp" data-tooltip="<p>{{localize "WW.RollDamage.Bonus.Increase"}}</p>
             <p>{{localize "WW.RollDamage.Bonus.IncreaseShift"}}</p>"><i class="fa-solid fa-square-plus"></i>
           </a>
         </div>

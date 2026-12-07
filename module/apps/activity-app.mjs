@@ -45,7 +45,11 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
       // Roll
       situationalUp: ActivityApp.#changeSituationalBoons,
-      situationalDown: ActivityApp.#changeSituationalBoons
+      situationalDown: ActivityApp.#changeSituationalBoons,
+
+      // Instant Effects
+      bonusDamageDown: ActivityApp.#onBonusDamageChanged,
+      bonusDamageUp: ActivityApp.#onBonusDamageChanged
     },
     position: {
       width: 425,
@@ -113,7 +117,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       fields,
       intField: makeIntField()
     };
-    console.log(context.intField)
+    
     const item = context.item;
     const sys = context.actor.system;
     const steps = context.system.steps;
@@ -402,6 +406,40 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   }
 
   /* -------------------------------------------- */
+  /*  Instant Effect Actions                      */
+  /* -------------------------------------------- */
+
+  static #onBonusDamageChanged(event, button) {
+    console.log(event)
+    console.log(button)
+    const a = ev.currentTarget;
+    const parent = a.closest('.adjustment-widget');
+    const action = a.dataset.action;
+    
+    this.usedBonusDamage = parseInt(parent.querySelector('input[type=number].bonus-damage').value);
+
+    switch (action) {
+      case 'up': {
+        if (ev.shiftKey) {
+          this.usedBonusDamage = this.bonusDamage; break;
+        } else {
+          this.usedBonusDamage++; break;
+        }
+      }
+
+      case 'down': {
+        if (ev.shiftKey) {
+          this.usedBonusDamage = 0; break;
+        } else {
+          this.usedBonusDamage--; break;
+        }
+      }
+    }
+    
+    this._updateFields(ev, this);
+  }
+
+  /* -------------------------------------------- */
   /*  Lifecycle & Form handling                   */
   /* -------------------------------------------- */
 
@@ -438,6 +476,9 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
     // Merge system with formData
     this.activity.system.updateSource({ 'steps': activitySteps });
+
+    // Update damage expression
+    if (this.currentStep.operation === 'damage') this.activity.updateDamageExpression(this.currentStep);
 
     // Ensures the next input can be selected before re-rendering, maintaining focus while transitioning inputs.
     setTimeout(() => this.render(), 20);
