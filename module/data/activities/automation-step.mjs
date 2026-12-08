@@ -11,6 +11,8 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         choices: CONFIG.WW.AUTOMATION_STEP_OPERATIONS
       }),
 
+      label: makeStrField(),
+
       condition: makeStrField({
         initial: '',
         choices: CONFIG.WW.AUTOMATION_STEP_CONDITIONS

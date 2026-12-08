@@ -1914,6 +1914,11 @@ body.theme-dark.application.weirdwizard .window-content {
         gap: 5px;
       }
 
+      > div.label {
+        flex-flow: row;
+        gap: 0;
+      }
+
       input[type=number] {
         max-width: 3ch;
       }

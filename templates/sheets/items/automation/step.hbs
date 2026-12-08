@@ -7,7 +7,7 @@
 
   {{!-- Summary --}}
   <summary data-action="stepToggle" data-artificial="{{artificial}}" data-step-index="{{idx}}">
-    <strong>{{localize "WW.Automation.Step.Number"}}{{number}}:</strong>
+    <strong>{{localize "WW.Automation.Step.Number"}}{{ number }}{{#if label}} ({{ label }}){{/if}}:</strong>
     
     {{{ summary.title }}}
 
@@ -21,6 +21,14 @@
       </button>
     {{/if}}
   </summary>
+
+  {{#unless artificial}}
+    <div class="stat-inline label">
+      <label>{{localize "WW.Automation.Step.LabelField"}}: </label>
+
+      {{formInput fields.label name=(ifThen artificial "" (concat "system.autoSteps." idx ".label")) value=label placeholder=(localize "WW.Automation.Step.LabelFieldPH")}}
+    </div>
+  {{/unless}}
 
   {{!-- Target --}}
   {{#if (eq operation "target")}}
