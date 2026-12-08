@@ -5,14 +5,15 @@
     <span class="stat-inline">
       <label>{{localize "WW.Automation.Operations.Label"}}:</label>
       
-      {{formInput fields.operation name=(concat "system.autoSteps." idx ".operation") value=operation blank=false localize=true}}
+      {{formInput fields.operation name=(ifThen artificial "" (concat "system.autoSteps." idx ".operation")) disabled=artificial
+      value=operation blank=false localize=true}}
     </span>
 
     {{!-- Range --}}
     <span class="stat-inline">
       <label>{{localize "WW.Targeting.Range"}}:</label>
       
-      {{formInput fields.targeting.fields.range name=(concat "system.autoSteps." idx ".targeting.range")
+      {{formInput fields.targeting.fields.range name=(ifThen artificial "" (concat "system.autoSteps." idx ".targeting.range")) disabled=artificial
         value=targeting.range dataset=(object tooltip="WW.System.YardsHint")}}
     </span>
   
@@ -20,7 +21,7 @@
     <span class="stat-inline">
       <label>{{localize "WW.Targeting.Methods.Label"}}:</label>
   
-      {{formInput fields.targeting.fields.method name=(concat "system.autoSteps." idx ".targeting.method")
+      {{formInput fields.targeting.fields.method name=(ifThen artificial "" (concat "system.autoSteps." idx ".targeting.method")) disabled=artificial
         value=targeting.method localize=true blank=false}}
     </span>
   
@@ -29,7 +30,7 @@
     <span class="stat-inline">
       <label>{{localize "WW.Targeting.Restrictions.Label"}}:</label>
   
-      {{formInput fields.restriction name=(concat "system.autoSteps." idx ".restriction" )
+      {{formInput fields.restriction name=(ifThen artificial "" (concat "system.autoSteps." idx ".restriction" )) disabled=artificial
         value=restriction localize=true blank=false}}
     </span>
     {{/if}}

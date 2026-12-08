@@ -123,9 +123,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     }
 
     const item = this.item, sys = this.item.system, isOwner = this.item.isOwner, TextEditor = foundry.applications.ux.TextEditor.implementation;
-
-    console.log(context.rollFields)
-
+    
     // Ensure isEditMode has a value
     if (this.isEditMode === undefined) this.isEditMode = false;
 
@@ -164,7 +162,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       const steps = [];
 
       for (const [idx, step] of rawSteps.map(step => step.toObject()).entries()) {
-        const adjusted = indexOffset + idx;
+        const adjusted = indexOffset ? indexOffset + idx : idx;
 
         steps.push({
           ...step,
@@ -556,7 +554,6 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
   /* -------------------------------------------- */
 
   static #onStepAdd(event, button) {
-    console.log('adding a step')
     this.document.update({ 'system.autoSteps': [... foundry.utils.getProperty(this.document, 'system.autoSteps'), {}]});
   }
 
@@ -614,6 +611,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     //formData.object['system.stats.damage.value'] = formData.object.damage;
     
     const submitData = this._prepareSubmitData(event, form, formData);
+    
     await this._processSubmitData(event, form, submitData);
   }
 

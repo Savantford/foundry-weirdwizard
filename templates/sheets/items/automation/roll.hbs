@@ -2,8 +2,9 @@
   {{!-- Operation --}}
   <div class="stat-inline">
     <label>{{localize "WW.Automation.Operations.Label"}}:</label>
-      
-    {{formInput fields.operation name=(concat "system.autoSteps." idx ".operation") value=operation blank=false localize=true}}
+    
+    {{formInput fields.operation name=(ifThen artificial "" (concat "system.autoSteps." idx ".operation")) disabled=artificial
+      value=operation blank=false localize=true}}
   </div>
 
   {{!-- Common Fields --}}
@@ -12,7 +13,7 @@
     <span class="stat-inline">
       {{localize "WW.Roll.Label"}}
 
-      {{formInput fields.roll.fields.attribute name=(concat "system.autoSteps." idx ".roll.attribute")
+      {{formInput fields.roll.fields.attribute name=(ifThen artificial "" (concat "system.autoSteps." idx ".roll.attribute")) disabled=artificial
         value=roll.attribute localize=true blank=false}}
     </span>
 
@@ -20,9 +21,10 @@
     {{!-- Boons --}}
     <span class="stat-inline">
       {{localize "WW.Boons.With"}}
-    
-      {{formInput fields.roll.fields.boons name=(concat "system.autoSteps." idx ".roll.boons") value=roll.boons}}
 
+      {{formInput fields.roll.fields.boons name=(ifThen artificial "" (concat "system.autoSteps." idx ".roll.boons")) disabled=artificial
+        value=roll.boons}}
+      
       {{#if (lt roll.boons -1)}}{{localize "WW.Boons.Banes"}}
       {{else if (lt roll.boons 0)}}{{localize "WW.Boons.Bane"}}
       {{else if (gt roll.boons 1)}}{{localize "WW.Boons.Boons"}}
@@ -34,7 +36,7 @@
     <span class="stat-inline">
       {{localize "WW.Roll.Against.Lc"}}
       
-      {{formInput fields.roll.fields.against name=(concat "system.autoSteps." idx ".roll.against")
+      {{formInput fields.roll.fields.against name=(ifThen artificial "" (concat "system.autoSteps." idx ".roll.against")) disabled=artificial
         value=roll.against localize=true blank=false}}
     </span>
     
@@ -42,8 +44,8 @@
   </div>
   
   {{#if roll.attribute}}
-  {{!-- Boons Alt --}}
-  {{formInput fields.roll.fields.boonsAlt name=(concat "system.autoSteps." idx ".roll.boonsAlt")
-    value=roll.boonsAlt dataset=(object tooltip="WW.Item.AltTip")}}
+    {{!-- Boons Alt --}}
+    {{formInput fields.roll.fields.boonsAlt name=(ifThen artificial "" (concat "system.autoSteps." idx ".roll.boonsAlt")) disabled=artificial
+      value=roll.boonsAlt dataset=(object tooltip="WW.Item.AltTip")}}
   {{/if}}
 </div>
