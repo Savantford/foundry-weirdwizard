@@ -156,8 +156,6 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     context.needTargets = this.document.needTargets;
 
     // Prepare Automation Steps
-    const attack = item.system.attack;
-
     const prepareSteps = (rawSteps, indexOffset) => {
       const steps = [];
 
@@ -176,7 +174,9 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     }
 
     // Prepare artificial steps
-    const artificialSteps = [
+    const attack = item.system.attack;
+
+    const artificialSteps = attack ? [
       // Step 1: Target
       new AutomationStepModel({
         operation: 'target',
@@ -201,7 +201,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
           value: attack.damage
         }
       })
-    ];
+    ] : [];
 
     // Prepare displayed steps
     context.artificialSteps = prepareSteps(artificialSteps);
@@ -658,11 +658,19 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     const target = event.currentTarget;
     if ( "link" in event.target.dataset ) return;
     let dragData;
-
+    
     // Active Effect
     if ( target.dataset.effectId ) {
       const effect = this.item.effects.get(target.dataset.effectId);
       dragData = effect.toDragData();
+    }
+    
+    // Automation Step
+    if ( target.dataset.stepIndex) {
+      const step = {...this.item.system.autoSteps[target.dataset.stepIndex]};
+      step.itemUuid = this.item.uuid;
+      step.index = target.dataset.stepIndex;
+      dragData = step;
     }
 
     // Set data transfer
@@ -699,6 +707,9 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       const document = await documentClass.fromDropData(data);
       await this._onDropDocument(event, document);
     }
+
+    // Automation Step
+    if ( data.operation && data.restriction ) this._onDropAutomationStep(event, data);
   }
 
   /* -------------------------------------------- */
@@ -731,5 +742,28 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
    */
   async _onDropJournalEntryPage(event, page) {
     if (this.item.type === 'spell' && page.type === 'tradition') await this.item.update({ 'system.tradition': page.uuid });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle a dropped automation step on the ItemSheet
+   * @param {DragEvent} event             The initiating drop event
+   * @param {AutomationStepModel} step       The resolved step
+   * @protected
+   */
+  async _onDropAutomationStep(event, step) {
+    const { index: originIdx, itemUuid, ...processedStep } = step;
+    const steps = this.item.system.autoSteps;
+    const targetIdx = event.target.dataset.stepIndex;
+
+    if (this.item.uuid === step.itemUuid) {
+      steps.splice(originIdx, 1);
+      steps.splice(targetIdx, 0, processedStep);
+    } else {
+      steps.push(processedStep);
+    };
+
+    await this.item.update({ 'system.autoSteps': steps });
   }
 }
