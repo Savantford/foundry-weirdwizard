@@ -1,5 +1,5 @@
 import AutomationStepModel from '../data/activities/automation-step.mjs';
-import { makeBooField, makeIntField } from '../data/field-presets.mjs';
+import { makeBooField, makeIntField, makeNullIntField } from '../data/field-presets.mjs';
 import { getAutomationStepSummary, makeRollStepExpression, plusify } from '../helpers/utils.mjs';
 import TargetingHelper from './targeting-helper.mjs';
 
@@ -116,6 +116,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       ...this.activity,
       fields,
       intField: makeIntField(),
+      nullIntField: makeNullIntField(),
       booField: makeBooField()
     };
     

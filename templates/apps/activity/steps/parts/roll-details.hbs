@@ -1,28 +1,11 @@
 
 <div class="roll-details mt-1">
-  {{!-- Modifiers Row --}}
-  <div class="override stat-inline align-center">
-  
-    <label>{{localize "WW.Roll.Modifiers"}}:</label>
-  
-    <select name="steps.{{index}}.roll.attribute">
-      {{selectOptions @root.attributeMods selected=roll.attribute localize=true}}
-    </select>
-  
-    <span class="mx-2">{{localize "WW.Roll.Against.AndOr"}}</span>
-  
-    <label>{{localize "WW.Roll.Flat"}}:</label>
-  
-    <input name="steps.{{index}}.rollBreakdown.flatMod" type="number" value="{{ rollBreakdown.flatMod }}" placeholder="—"
-      data-tooltip="WW.Roll.FlatHint" />
-  </div>
-  
   {{!-- Situational Boons Widget --}}
   <div class="adjustment-widget">
     <a class="down" data-action="situationalBoonsDown" data-tooltip="WW.Boons.AddBanes"></a>
-  
-    <input name="steps.{{index}}.rollBreakdown.boons.situational" class="boons-input situational mx-1" type="number"
-      value="{{ rollBreakdown.boons.situational }}" data-tooltip="WW.Boons.Situational" />
+
+    {{formInput @root.intField name=(concat "steps." index ".rollBreakdown.boons.situational") value=rollBreakdown.boons.situational
+      dataset=(object tooltip="WW.Boons.Situational")}}
   
     <a class="up" data-action="situationalBoonsUp" data-tooltip="WW.Boons.AddBoons"></a>
   </div>
@@ -46,13 +29,13 @@
       </div>
   
       {{!-- Attack Boons --}}
-      {{log this}}
       {{#if rollBreakdown.boons.forAttacks}}
       <div class="stat-stretch flex-group-left">
+        {{formInput @root.booField name=(concat "steps." index ".rollBreakdown.boons.applyAttack") value=rollBreakdown.boons.applyAttack
+          dataset=(object tooltip="WW.Boons.Apply")}}
+        
         <label>{{localize "WW.Boons.Attack"}}</label>
-        <input type="checkbox" class="attack" name="steps.{{index}}.rollBreakdown.boons.applyAttack"
-          data-tooltip="WW.Boons.Apply" {{#if rollBreakdown.boons.applyAttack}}checked{{/if}}>
-  
+
         <span class="boons-display attack">{{numberFormat rollBreakdown.boons.forAttacks sign=true}}</span>
       </div>
       {{/if}}
@@ -60,9 +43,11 @@
       {{!-- Spell Boons --}}
       {{#if rollBreakdown.boons.forSpells}}
       <div class="stat-stretch flex-group-left">
+        {{formInput @root.booField name=(concat "steps." index ".rollBreakdown.boons.applySpell") value=rollBreakdown.boons.applySpell
+          dataset=(object tooltip="WW.Boons.Apply")}}
+
         <label>{{localize "WW.Boons.Spell"}}</label>
-        <input type="checkbox" class="spell" name="steps.{{index}}.rollBreakdown.boons.applySpell"
-          data-tooltip="WW.Boons.Apply" {{#if rollBreakdown.boons.applySpell}}checked{{/if}}>
+
         <span class="boons-display attack">{{numberFormat rollBreakdown.boons.forSpells sign=true}}</span>
       </div>
       {{/if}}
@@ -76,8 +61,25 @@
       {{/if}}
     </div>
   </div>
+
+  {{!-- Modifiers Row --}}
+  <div class="override stat-inline align-center">
   
-  {{!-- Against --}}
+    <label>{{localize "WW.Roll.Modifiers"}}:</label>
+  
+    <select name="steps.{{index}}.roll.attribute">
+      {{selectOptions @root.attributeMods selected=roll.attribute localize=true}}
+    </select>
+  
+    <span class="mx-2">{{localize "WW.Roll.Against.AndOr"}}</span>
+  
+    <label>{{localize "WW.Roll.Flat"}}:</label>
+
+    {{formInput @root.nullIntField name=(concat "steps." index ".rollBreakdown.flatMod") value=rollBreakdown.flatMod
+      placeholder="—" dataset=(object tooltip="WW.Roll.FlatHint")}}
+  </div>
+  
+  {{!-- Against Row --}}
   <div class="override stat-inline align-center">
     <label>{{localize "WW.Roll.Against.Label"}}:</label>
   
@@ -88,9 +90,8 @@
     <span class="mx-2">{{localize "WW.Roll.Against.Or"}}</span>
   
     <label>{{localize "WW.Roll.Against.CustomTargetNumber"}}:</label>
-  
-    <input name="steps.{{index}}.rollBreakdown.against.customTn" type="number"
-      value="{{ rollBreakdown.against.customTn }}" placeholder="—"
-      data-tooltip="WW.Roll.Against.CustomTargetNumberHint" />
+
+    {{formInput @root.nullIntField name=(concat "steps." index ".rollBreakdown.against.customTn") value=rollBreakdown.against.customTn
+      placeholder="—" dataset=(object tooltip="WW.Roll.Against.CustomTargetNumberHint")}}
   </div>
 </details>

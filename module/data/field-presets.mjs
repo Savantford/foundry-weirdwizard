@@ -16,6 +16,17 @@ export const makeIntField = (options={}) => {
   }, options))
 }
 
+/* Nullable Integer */
+export const makeNullIntField = (options={}) => {
+  return new fields.NumberField(merge({
+    initial: null,
+    required: true,
+    nullable: true,
+    integer: true,
+    clean: true
+  }, options))
+}
+
 /* Positive Integer (Min 1) */
 export const makePosIntField = (options={}) => {
   return new fields.NumberField(merge({

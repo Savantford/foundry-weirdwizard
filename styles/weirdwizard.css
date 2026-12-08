@@ -5292,6 +5292,7 @@ details.document-card .card-header:hover::after {
   .adjustment-widget {
     display: flex;
     align-items: center;
+    gap: 5px;
     width: fit-content;
     margin: auto;
     padding: 8px;
@@ -5402,6 +5403,7 @@ details.document-card .card-header:hover::after {
 
   input[type=number] {
     --input-text-color: var(--body-text-color);
+    --input-placeholder-color: var(--placeholder-text-color);
     height: 1lh;
     background: var(--background-color-shadow);
     border: 1px solid transparent;
@@ -5456,6 +5458,7 @@ details.document-card .card-header:hover::after {
         margin: 0;
       }
 
+      .roll-details,
       .damage-details {
         margin-top: 1em;
         display: flex;
