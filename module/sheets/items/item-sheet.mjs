@@ -123,7 +123,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     }
 
     const item = this.item, sys = this.item.system, isOwner = this.item.isOwner, TextEditor = foundry.applications.ux.TextEditor.implementation;
-    
+
     // Ensure isEditMode has a value
     if (this.isEditMode === undefined) this.isEditMode = false;
 
@@ -205,8 +205,8 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     context.automationSteps = prepareSteps(this.item.system.autoSteps, artificialSteps.length);
     
     // Prepare collapsible open state for steps
-    const allSteps = [...context.artificialSteps, ...context.automationSteps];
-    context.stepsOpenState = this.stepsOpenState ??= Object.fromEntries(allSteps.map((_, index) => [index, false]));
+    context.stepsOpenState = this.stepsOpenState ??= Object.fromEntries(context.automationSteps.map((_, index) => [index, false]));
+    context.artificialStepsOpenState = this.artificialStepsOpenState ??= Object.fromEntries(context.artificialSteps.map((_, index) => [index, false]));
 
     // Prepare specific dropdown menu objects
     switch (context.item.type) {
@@ -567,8 +567,10 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
 
   static #onStepToggle(event, target) {
     const open = target.parentNode.hasAttribute('open');
+    const index = parseInt(target.dataset.stepIndex);
     
-    this.stepsOpenState[parseInt(target.dataset.stepIndex)] = !open;
+    if (target.dataset.artificial) this.artificialStepsOpenState[index] = !open;
+    else this.stepsOpenState[index] = !open;
   }
 
   /* -------------------------------------------- */
