@@ -112,7 +112,7 @@ export function getAutomationStepSummary(step) {
 
   const areaInfo = `${areaDetails[area.shape]} within ${targeting.range} yards`;
   const conditionIcon = step.condition
-    ? escape(`<i class="${CONFIG.WW.AUTOMATION_STEP_CONDITION_ICONS[step.condition]} info" data-tooltip-text="${_loc(CONFIG.WW.AUTOMATION_STEP_CONDITIONS[step.condition])}"></i>`)
+    ? `<i class="${CONFIG.WW.AUTOMATION_STEP_CONDITION_ICONS[step.condition]} info" data-tooltip-text="${_loc(CONFIG.WW.AUTOMATION_STEP_CONDITIONS[step.condition])}"></i>`
     : '';
 
   switch (step.operation) {
