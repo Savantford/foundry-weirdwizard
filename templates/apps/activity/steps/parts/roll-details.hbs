@@ -46,7 +46,8 @@
       </div>
   
       {{!-- Attack Boons --}}
-      {{#if forAttacks}}
+      {{log this}}
+      {{#if rollBreakdown.boons.forAttacks}}
       <div class="stat-stretch flex-group-left">
         <label>{{localize "WW.Boons.Attack"}}</label>
         <input type="checkbox" class="attack" name="steps.{{index}}.rollBreakdown.boons.applyAttack"
@@ -57,7 +58,7 @@
       {{/if}}
   
       {{!-- Spell Boons --}}
-      {{#if forSpells}}
+      {{#if rollBreakdown.boons.forSpells}}
       <div class="stat-stretch flex-group-left">
         <label>{{localize "WW.Boons.Spell"}}</label>
         <input type="checkbox" class="spell" name="steps.{{index}}.rollBreakdown.boons.applySpell"
@@ -67,7 +68,7 @@
       {{/if}}
   
       {{!-- Fixed Boons --}}
-      {{#if fixed}}
+      {{#if rollBreakdown.boons.fixed}}
       <div class="stat-stretch flex-group-left">
         <label>{{localize "WW.Boons.Fixed"}}</label>
         <span class="boons-display fixed">{{numberFormat rollBreakdown.boons.fixed sign=true}}</span>
