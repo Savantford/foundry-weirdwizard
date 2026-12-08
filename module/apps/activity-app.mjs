@@ -44,8 +44,8 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       placeArea: ActivityApp.#placeArea,
 
       // Roll
-      situationalUp: ActivityApp.#changeSituationalBoons,
-      situationalDown: ActivityApp.#changeSituationalBoons,
+      situationalUp: ActivityApp.#onChangeSituationalBoons,
+      situationalDown: ActivityApp.#onChangeSituationalBoons,
 
       // Instant Effects
       bonusDamageDown: ActivityApp.#onBonusDamageChanged,
@@ -393,14 +393,16 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
    * @param {PointerEvent} event - The originating click event
    * @param {HTMLElement} target - the capturing HTML element which defined a [data-action]
   */
-  static #changeSituationalBoons(event, target) {
+  static #onChangeSituationalBoons(event, target) {
     const parent = target.closest('.adjustment-widget');
     const action = target.dataset.action;
+    const boons = this.activity.system.steps[this.currentIdx].rollBreakdown.boons;
+    console.log(boons)
     
     if (action === 'situationalUp') {
-      this.activity.system.roll.boons.situational++;
+      boons.situational++;
     } else {
-      this.activity.system.roll.boons.situational--;
+      boons.situational--;
     }
     
     this.render();

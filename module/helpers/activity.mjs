@@ -20,13 +20,13 @@ export class Activity {
         targeting: {
           range: attack.range
         }
-      })
+      })*/
 
       // Step 2: Roll
       artificialSteps.push({
         operation: 'roll',
         roll: attack.roll
-      })*/
+      })
       
       // Step 3: Damage
       artificialSteps.push({
@@ -94,8 +94,8 @@ export class Activity {
             forAttacks: sys.boons.selfRoll.attacks,
             forSpells: sys.boons.selfRoll.spells,
             fixed: step.roll.boons ?? 0,
-            applyAttack: sys.isAttack,
-            applySpell: sys.isSpell,
+            applyAttack: this.itemProperties.isAttack,
+            applySpell: this.itemProperties.isSpell,
             situational: 0
           }
         }
@@ -204,11 +204,13 @@ export class Activity {
     this.lastTargets = this.getTargets(step);
   }
 
+  /* -------------------------------------------- */
+
   updateDamageExpression(step) {
     const { applyVersatileBonus, applyAttackDice, applyAttackMod, otherDice, otherMod, usedBonusDamage } = step.instant;
-    const { isAttack, isBrutal, isVersatile } = this.itemProperties;
+    const { isAttack, isBrutal } = this.itemProperties;
     let diceCount = 0;
-    console.log(step.instant)
+    
     if (applyVersatileBonus) diceCount += 1;
     if (applyAttackDice) diceCount += this.actor ? this.actor.system.extraDamage.attacks.dice : 0;
     if (otherDice) diceCount += otherDice;
@@ -242,8 +244,8 @@ export class Activity {
 
   /**
    * Make rolls for an Activity.
-   * @param {ActivityConfig} system
-   * @returns {ActivityConfig}
+   * @param {AutomationStepModel} system
+   * @returns {AutomationStepModel}
    */
   async rollDice(step) {
     const { actor, item } = this;
@@ -430,7 +432,6 @@ export class Activity {
   
   /**
    * Create a Chat Message for an Activity.
-   * @param {ActivityConfig} system
    */
   async sendMessage() {
     const { actor, item, lastRollsArray: rollsArray=[] } = this;
