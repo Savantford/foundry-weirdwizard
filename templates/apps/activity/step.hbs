@@ -4,9 +4,9 @@
   <div class="step-header">
     <h4 class="icon">
       <i class="{{icon}}"></i>
-
-      {{#if (gt systemn.steps.length 1)}}
-        {{localize "WW.Automation.Step.Number"}}{{ number }}{{#if label}} ({{ label }}){{/if}}:
+      
+      {{#if (gt @root.system.steps.length 1)}}
+        {{localize "WW.Automation.Step.Number"}}{{ number }}{{#if label}} ({{localize label}}){{/if}}:
       {{/if}}
       
       {{{ summary.title }}}

@@ -17,6 +17,7 @@ export class Activity {
       // Step 1: Target
       artificialSteps.push({
         operation: 'target',
+        label: "WW.Attack.Label",
         targeting: {
           range: attack.range
         }
@@ -25,12 +26,14 @@ export class Activity {
       // Step 2: Roll
       artificialSteps.push({
         operation: 'roll',
+        label: "WW.Attack.Label",
         roll: attack.roll
       })
       
       // Step 3: Damage
       artificialSteps.push({
         operation: 'damage',
+        label: "WW.Attack.Label",
         instant: {
           value: attack.damage
         }

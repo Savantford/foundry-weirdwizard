@@ -180,6 +180,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       // Step 1: Target
       new AutomationStepModel({
         operation: 'target',
+        label: "WW.Attack.Label",
         targeting: {
           range: attack.range
         }
@@ -188,12 +189,14 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       // Step 2: Roll
       new AutomationStepModel({
         operation: 'roll',
+        label: "WW.Attack.Label",
         roll: attack.roll
       }),
 
       // Step 3: Damage
       new AutomationStepModel({
         operation: 'damage',
+        label: "WW.Attack.Label",
         instant: {
           value: attack.damage
         }

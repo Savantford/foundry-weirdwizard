@@ -2,10 +2,10 @@
   {{!-- Rail --}}
   <ol class="steps-rail">
     {{#each system.steps as |step idx|}}
-      <li class="step-button info {{#if (eq @root.currentIdx idx)}}current{{/if}}" data-tooltip="{{{ step.summary.title }}}"
+      <li class="step-button info {{#if (eq @root.currentIdx idx)}}current{{/if}}" data-tooltip="{{#if label}}({{localize label}}){{/if}} {{{ summary.title }}}"
         data-action="skipToStep" data-step-index="{{idx}}">
-        <i class="{{step.icon}}">
-          {{#if step.resolved}}<i class="fa-solid fa-circle-check resolved"></i>{{/if}}
+        <i class="{{icon}}">
+          {{#if resolved}}<i class="fa-solid fa-circle-check resolved"></i>{{/if}}
         </i>
       </li>
     {{/each}}
