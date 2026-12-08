@@ -122,18 +122,18 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
       rollFields: new AutomationStepModel().schema.fields.roll.fields
     }
 
-    const itemData = this.item, sys = this.item.system, isOwner = this.item.isOwner, TextEditor = foundry.applications.ux.TextEditor.implementation;
+    const item = this.item, sys = this.item.system, isOwner = this.item.isOwner, TextEditor = foundry.applications.ux.TextEditor.implementation;
 
     console.log(context.rollFields)
 
     // Ensure isEditMode has a value
     if (this.isEditMode === undefined) this.isEditMode = false;
 
-    context.item = itemData; // Use a safe clone of the item data for further operations.
+    context.item = item; // Use a safe clone of the item data for further operations.
     
-    context.system = itemData.system; // Use a safe clone of the item data for further operations.
-    context.folder = await itemData.folder;
-    context.flags = itemData.flags;
+    context.system = item.system; // Use a safe clone of the item data for further operations.
+    context.folder = await item.folder;
+    context.flags = item.flags;
     context.dtypes = ['String', 'Number', 'Boolean'];
     context.isEditMode = this.isEditMode;
     
@@ -158,24 +158,57 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
     context.needTargets = this.document.needTargets;
 
     // Prepare Automation Steps
-    const autoSteps = [];
-    
-    for (const [idx, source] of this.item.system.autoSteps.entries()) {
-      const step = source.toObject();
+    const attack = item.system.attack;
 
-      // Tracking
-      step.number = idx + 1;
-      step.previous = idx -1 >= 0 ? idx -1 : null;
+    const prepareSteps = (rawSteps, indexOffset) => {
+      const steps = [];
 
-      step.summary = getAutomationStepSummary(step);
+      for (const [idx, step] of rawSteps.map(step => step.toObject()).entries()) {
+        const adjusted = indexOffset + idx;
 
-      autoSteps.push(step);
+        steps.push({
+          ...step,
+          number: adjusted + 1,
+          previous: adjusted -1 >= 0 ? adjusted -1 : null,
+          summary: getAutomationStepSummary(step)
+        })
+      }
+
+      return steps;
     }
 
-    context.automationSteps = autoSteps;
+    // Prepare artificial steps
+    const artificialSteps = [
+      // Step 1: Target
+      new AutomationStepModel({
+        operation: 'target',
+        targeting: {
+          range: attack.range
+        }
+      }),
+
+      // Step 2: Roll
+      new AutomationStepModel({
+        operation: 'roll',
+        roll: attack.roll
+      }),
+
+      // Step 3: Damage
+      new AutomationStepModel({
+        operation: 'damage',
+        instant: {
+          value: attack.damage
+        }
+      })
+    ];
+
+    // Prepare displayed steps
+    context.artificialSteps = prepareSteps(artificialSteps);
+    context.automationSteps = prepareSteps(this.item.system.autoSteps, artificialSteps.length);
     
     // Prepare collapsible open state for steps
-    context.stepsOpenState = this.stepsOpenState ??= Object.fromEntries(autoSteps.map((_, index) => [index, false]));
+    const allSteps = [...context.artificialSteps, ...context.automationSteps];
+    context.stepsOpenState = this.stepsOpenState ??= Object.fromEntries(allSteps.map((_, index) => [index, false]));
 
     // Prepare specific dropdown menu objects
     switch (context.item.type) {
@@ -523,6 +556,7 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
   /* -------------------------------------------- */
 
   static #onStepAdd(event, button) {
+    console.log('adding a step')
     this.document.update({ 'system.autoSteps': [... foundry.utils.getProperty(this.document, 'system.autoSteps'), {}]});
   }
 

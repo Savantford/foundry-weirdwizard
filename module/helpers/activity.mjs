@@ -8,19 +8,19 @@ export class Activity {
   constructor(options) {
     // Handle steps
     const realSteps = options.steps.map(step => step instanceof AutomationStepModel ? step.toObject() : step);
-    let artificialSteps = [];
+    const artificialSteps = [];
 
     // Add Weapon artificial steps
     if (foundry.utils.getProperty(options.item, 'system.subtype') === 'weapon') {
       const attack = options.item.system.attack;
 
       // Step 1: Target
-      /*artificialSteps.push({
+      artificialSteps.push({
         operation: 'target',
         targeting: {
           range: attack.range
         }
-      })*/
+      })
 
       // Step 2: Roll
       artificialSteps.push({

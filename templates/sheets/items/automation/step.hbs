@@ -7,9 +7,13 @@
 
     {{#if summary.subtitle}}({{summary.subtitle}}){{/if}}
     
-    <button class="mini float-right" data-action="stepRemove" data-step-index="{{idx}}" data-tooltip="WW.Automation.Step.Remove">
-      <i class="fa-solid fa-trash"></i>
-    </button>
+    {{#if artificial}}
+      <i class="fa-solid fa-lock info float-right" data-tooltip="WW.Automation.Step.Artificial"></i>
+    {{else}}
+      <button class="mini float-right" data-action="stepRemove" data-step-index="{{idx}}" data-tooltip="WW.Automation.Step.Remove">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    {{/if}}
   </summary>
 
   {{!-- Target --}}

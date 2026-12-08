@@ -7,6 +7,10 @@
 
   {{!-- Automation Steps --}}
   <div class="automation-steps">
+    {{#each artificialSteps as |step idx|}}
+      {{> "systems/weirdwizard/templates/sheets/items/automation/step.hbs" idx=idx fields=@root.stepFields artificial=true}}
+    {{/each}}
+
     {{#each automationSteps as |step idx|}}
       {{> "systems/weirdwizard/templates/sheets/items/automation/step.hbs" idx=idx fields=@root.stepFields}}
     {{/each}}
