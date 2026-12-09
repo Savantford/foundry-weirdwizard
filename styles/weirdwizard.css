@@ -5204,9 +5204,10 @@ details.document-card .card-header:hover::after {
 .weirdwizard.activity-app,
 #roll-damage {
   form {
-    display: flex;
+    display: grid;
+    /*display: flex;
     flex-flow: column nowrap;
-    gap: 0.5rem;
+    gap: 0.5rem;*/
   }
 
   h4.icon {

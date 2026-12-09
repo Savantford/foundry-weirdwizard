@@ -1,4 +1,4 @@
-import { addInstEffs, addActEffs, targetHeader } from '../sidebar/chat-html-templates.mjs';
+import ActivityApp from './activity-app.mjs';
 
 // Similar syntax to importing, but note that
 // this is object destructuring rather than an actual import
@@ -123,6 +123,6 @@ export default class TargetingHelper extends HandlebarsApplicationMixin(Applicat
     canvas.regions.clearPreviewContainer();
     
     // Maximize the origin app
-    this.options.originApp?.maximize();
+    if (this.options.originApp && !(this.options.originApp instanceof ActivityApp)) this.options.originApp?.maximize();
   }
 }

@@ -312,7 +312,11 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     this.currentIdx++;
     
     if (this.currentIdx > this.activity.system.steps.length - 1) this.close();
-    else this.render();
+    else {
+      await this.render(); // First re-render is need to update the displayed info
+      await this.maximize();
+      this.render(); // Second re-render is needed to ensure the app's height is reset to "auto"
+    }
   }
 
   /* -------------------------------------------- */
