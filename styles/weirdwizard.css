@@ -5290,6 +5290,51 @@ details.document-card .card-header:hover::after {
     border-radius: 0 0 5px 5px;
   }
 
+  .targets-box {
+    li {
+      display: flex;
+      gap: 5px;
+    }
+
+    li.invalid {
+      filter: grayscale(1) contrast(0.5);
+      opacity: 0.5;
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      margin-right: auto;
+    }
+
+    img.target-icon {
+      width: 30px;
+      height: auto;
+      border-radius: 50%;
+    }
+
+    .target-against,
+    .target-boons {
+      display: flex;
+      align-items: center;
+
+      img {
+        width: 24px;
+        height: auto;
+      }
+    }
+
+    .target-boons img {
+      filter: none;
+    }
+
+    .target-against img:not(.forced-icon) {
+      filter: var(--grey-filter);
+    }
+  }
+
   .damage-display {
     text-align: center;
     width: 30px;
@@ -5564,54 +5609,9 @@ details.document-card .card-header:hover::after {
       }
     }
   }
-  
-  .targets-box {
-    li {
-      display: flex;
-      gap: 5px;
-    }
-
-    li.invalid {
-      filter: grayscale(1) contrast(0.5);
-      opacity: 0.5;
-    }
-
-    label {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      margin-right: auto;
-    }
-  }
-
-  img.target-icon {
-    width: 30px;
-    height: auto;
-    border-radius: 50%;
-  }
-
-  .target-against,
-  .target-boons {
-    display: flex;
-    align-items: center;
-
-    img {
-      width: 24px;
-      height: auto;
-    }
-  }
-
-  .target-boons img {
-    filter: none;
-  }
-
-  .target-against img:not(.forced-icon) {
-    filter: var(--grey-filter);
-  }
 }
 
-/* Damage Roll App */
+/* Damage Roll App (Obsolete?) */
 #roll-damage {
   .damage-input {
     width: 25px;

@@ -83,6 +83,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         'systems/weirdwizard/templates/apps/activity/steps/roll.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/targeting.hbs',
+        'systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/area.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/area-info.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/instant-effect.hbs',
@@ -313,9 +314,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     
     if (this.currentIdx > this.activity.system.steps.length - 1) this.close();
     else {
-      await this.render(); // First re-render is need to update the displayed info
+      await this.render({ force: true }); // First re-render is need to update the displayed info
       await this.maximize();
-      this.render(); // Second re-render is needed to ensure the app's height is reset to "auto"
+      //this.render(); // Second re-render is needed to ensure the app's height is reset to "auto"
+      this.setPosition({ height: null });
     }
   }
 

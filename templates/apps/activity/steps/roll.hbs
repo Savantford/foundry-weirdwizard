@@ -60,4 +60,9 @@
 
   {{!-- Roll Details Collapsible --}}
   {{> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs"}}
+
+  {{!-- Targets Box --}}
+  {{#if roll.against}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
+  {{/if}}
 </section>

@@ -10,38 +10,5 @@
   </div>
 
   {{!-- Targets Box --}}
-  <div class="targets-box mt-1 mb-1" data-tooltip="WW.Activity.Target.TargetingInfo">
-    {{!-- Valid Targets --}}
-    {{#each @root.validTargets as |target id|}}
-    <li>
-      <label><img class="target-icon" src="{{ img }}"> {{ name }}</label>
-  
-      {{#if autoSuccess}}
-      <div class="target-against" data-tooltip="{{localize 'WW.Roll.AutoSuccess'}}">
-        <img class="forced-icon success" src="systems/weirdwizard/assets/icons/chained-d20.svg">
-      </div>
-  
-      {{else if againstNo}}
-      {{#if (ne boonsAgainst 0)}}
-      <div class="target-boons">({{ boonsAgainst }} <img src="{{ boonsIcon }}" data-tooltip="{{ boonsTip }}" />)</div>
-      {{/if}}
-
-      {{!-- Against --}}
-      <div class="target-against" data-tooltip="{{ @root.roll.against.label }}">
-        <span>{{ againstNo }}</span>
-        <img src="{{ @root.roll.against.icon }}">
-      </div>
-      {{/if}}
-    </li>
-    {{else}}
-      {{localize "WW.Activity.Target.None"}}
-    {{/each}}
-
-    {{!-- Invalid Targets --}}
-    {{#each @root.invalidTargets as |target id|}}
-    <li class="invalid">
-      <label><img class="target-icon" src="{{ img }}"> {{ name }}</label>
-    </li>
-    {{/each}}
-  </div>
+  {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
 </section>
