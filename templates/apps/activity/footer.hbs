@@ -25,7 +25,6 @@
       </button>
       
       {{!-- Next button --}}
-      {{log this}}
       <button data-action="nextStep" {{#if (and needTargets (not validTargets.length))}}class="red" data-tooltip="WW.Targeting.ExpectHint"{{/if}}>
         <i class="{{ currentStep.nextIcon }}"></i> {{localize currentStep.nextLabel}}
       </button>

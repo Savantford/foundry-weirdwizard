@@ -550,12 +550,9 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
     // Check automation steps
     const stepsNeeded = Object.keys(CONFIG.WW.AUTOMATION_STEP_OPERATIONS).filter(x => !['target', 'placeArea'].includes(x));
-    
     const nextSteps = this.activity.system.steps.slice(this.currentIdx + 1);
-    console.log(stepsNeeded)
-    console.log(nextSteps)
+    
     for (const step of nextSteps) {
-      console.log(step)
       if (stepsNeeded.includes(step.operation)) return true;
     }
     
