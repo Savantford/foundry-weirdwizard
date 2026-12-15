@@ -90,11 +90,6 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         key: makeRequiredStrField({
           initial: 'blinded',
           choices: CONFIG.WW.AFFLICTIONS
-        }),
-
-        trigger: makeRequiredStrField({
-          initial: 'onUse',
-          choices: CONFIG.WW.INSTANT_TRIGGERS
         })
       })
     }

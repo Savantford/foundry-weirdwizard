@@ -5,6 +5,9 @@
     {{#if isPrivate}}???{{else}}<a class="button" data-action="open-sheet" data-uuid="{{ target.uuid }}">
       <img src="{{ target.img }}"> {{ target.name }}
     </a>{{/if}}
+    
+    {{!-- Roll Outcome Indicator --}}
+    {{#if conditionRollOutcome}}<i class="{{ conditionRollIcon }} roll-outcome info" data-tooltip="{{localize "WW.Roll.Outcome"}}: {{localize conditionRollOutcome}}"></i>{{/if}}
   </div>
   
   {{!-- Target Container: Content --}}
@@ -72,7 +75,7 @@
       {{#if instEffs}}
   
       {{!-- On Critical --}}
-      {{#if (eq outcome "critSuccess")}}
+      {{#if (eq outcome "criticalSuccess")}}
       {{#each (lookup instEffs "onCritical") as |effect id|}}
       <div class="chat-button" data-action="{{action}}"
         data-value="{{#if (eq label 'affliction')}}{{affliction}}{{else}}{{value}}{{/if}}"

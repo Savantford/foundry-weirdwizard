@@ -17,10 +17,10 @@ export default class WWRoll extends Roll {
   
   async render({flavor, template=this.constructor.CHAT_TEMPLATE, isPrivate=false}={}) {
     if ( !this._evaluated ) await this.evaluate();
-
+    
     const { outcome, outcomeLabel, isOutcomePositive, isForcedOutcome } = this;
     const outcomeData = { outcome, outcomeLabel, isOutcomePositive, isForcedOutcome };
-    const { attribute, against, target } = this.options;
+    const { attribute, against, target, dataset } = this.options;
     
     const chatData = {
       ...outcomeData,
@@ -41,7 +41,12 @@ export default class WWRoll extends Roll {
       originUuid: isPrivate ? null : this.options.originUuid,
       instEffs: isPrivate ? null : await this.instEffs,
       actEffs: isPrivate ? null : await this.actEffs,
-      applyButtons: isPrivate ? null : this.applyButtons
+      applyButtons: isPrivate ? null : this.applyButtons,
+      
+      // Previous Roll Outcome
+      condition: dataset?.condition ?? null,
+      conditionRollOutcome: CONFIG.WW.ROLL_OUTCOME_LABELS[dataset?.conditionRollOutcome] ?? null,
+      conditionRollIcon: CONFIG.WW.ROLL_OUTCOME_ICONS[dataset?.conditionRollOutcome] ?? null
     }
 
     // Template with legacy support
@@ -174,8 +179,8 @@ export default class WWRoll extends Roll {
     // Determine outcome
     if (this.forcedOutcome) return this.forcedOutcome;
 
-    if (this.isCritSuccess) return 'critSuccess';
-    else if (this.isCritFailure) return 'critFailure';
+    if (this.isCriticalSuccess) return 'criticalSuccess';
+    else if (this.isCriticalFailure) return 'criticalFailure';
     else if (this.isSuccess) return 'success';
     else return 'failure';
   }
@@ -199,11 +204,11 @@ export default class WWRoll extends Roll {
 
   /* -------------------------------------------- */
 
-  get isCritSuccess() {
+  get isCriticalSuccess() {
     return this.total >= 20 && this.total >= this.targetNo + 5;
   }
 
-  get isCritFailure() {
+  get isCriticalFailure() {
     return this.total <= 0;
   }
 
@@ -222,7 +227,7 @@ export default class WWRoll extends Roll {
 
   /* -------------------------------------------- */
 
-  get instEffs() {
+  get instEffs() { // Obsolete with Automation Steps?
     const effCats = this.options.instEffs;
     
     if (!effCats || Object.values(effCats).flat().every(el => el.length === 0)) return null;

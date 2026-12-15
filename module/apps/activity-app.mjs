@@ -316,8 +316,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     else {
       await this.render({ force: true }); // First re-render is need to update the displayed info
       await this.maximize();
-      //this.render(); // Second re-render is needed to ensure the app's height is reset to "auto"
-      this.setPosition({ height: null });
+      this.render(); // Second re-render is needed to ensure the app's height is reset to "auto"
     }
   }
 

@@ -43,8 +43,15 @@ WW.ROLL_ATTRIBUTE_LABELS = {
 WW.ROLL_OUTCOME_LABELS = {
   'success': 'WW.Roll.Success',
   'failure': 'WW.Roll.Failure',
-  'critSuccess': 'WW.Roll.CriticalSuccess',
-  'critFailure': 'WW.Roll.CriticalFailure'
+  'criticalSuccess': 'WW.Roll.CriticalSuccess',
+  'criticalFailure': 'WW.Roll.CriticalFailure'
+}
+
+WW.ROLL_OUTCOME_ICONS = {
+  'success': 'fa-solid fa-check color-green',
+  'failure': 'fa-solid fa-x color-red',
+  'criticalSuccess': 'fa-solid fa-check-double color-green',
+  'criticalFailure': 'fa-solid fa-skull color-red'
 }
 
 /* Dropdown Menus */

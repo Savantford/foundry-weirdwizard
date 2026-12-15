@@ -7003,6 +7003,13 @@ p {
   border-radius: 5px 5px 0px 0px;
   font-family: var(--ww-font-serif);
   letter-spacing: 0.05em;
+
+  .roll-outcome {
+    background: var(--pink);
+    width: 1lh;
+    height: 1lh;
+    border-radius: 3px;
+  }
 }
 
 .weirdwizard.chat-message .chat-target:not(:first-child) {

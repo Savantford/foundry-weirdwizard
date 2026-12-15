@@ -33,6 +33,7 @@ export class Activity {
       // Step 3: Damage
       artificialSteps.push({
         operation: 'damage',
+        condition: 'rollSuccess',
         label: "WW.Attack.Label",
         instant: {
           value: attack.damage
@@ -63,6 +64,7 @@ export class Activity {
       actor, item,
       token: item?.inferToken ?? actor?.inferToken,
       lastTargets: { all: [], valid: [], invalid: [] },
+      lastRollsArray: [],
       skipApp: args.skipApp ?? !!(args.noRoll && args.noTargeting && args.noArea)
     })
 
@@ -188,7 +190,7 @@ export class Activity {
   async resolveStep(step) {
     switch (step.operation) {
       case 'target': await this.setLastTargets(step); break;
-      case 'roll': await this.rollDice(step); break;
+      case 'roll': await this.rollDice(step); break; // Needs to be awaited
       case 'damage':
       case 'heal':
       case 'healthLose':
@@ -359,9 +361,8 @@ export class Activity {
       rollsArray.push(roll);
     }
 
-    // Add rolls array to system
+    // Add rolls array to step and last rolls array
     step.rollsArray = rollsArray;
-
     this.lastRollsArray = rollsArray;
 
     await this.sendMessage();
@@ -382,7 +383,7 @@ export class Activity {
 
     const data = {
       actor, item,
-      target: 'test',
+      condition: step.condition,
       value: step.instant.expression ?? step.instant.value,
       originUuid: origin.uuid,
       action: operationToAction[step.operation]
@@ -394,16 +395,20 @@ export class Activity {
     
     // Prepare rolls array
     const rollsArray = [];
+    const rolls = this.lastRollsArray;
 
     const makeRoll = async target => await new WWRoll(data.value, actor.getRollData(), {
       template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
       originUuid: origin.uuid,
       target,
-      dataset: data
+      dataset: {
+        ... data,
+        conditionRollOutcome: target ? rolls.find(x => x.options.target.uuid === target.uuid)?.outcome : null
+      }
     }).evaluate();
 
     for (const target of this.lastTargets.valid) {
-      rollsArray.push(await makeRoll(target));
+      if (this.conditionValid(step, target)) rollsArray.push(await makeRoll(target));
     }
 
     if (!rollsArray.length) rollsArray.push(await makeRoll());
@@ -604,7 +609,7 @@ export class Activity {
 
   /* -------------------------------------------- */
 
-  getActivityInstantEffects() {
+  getInstantEffects() { // Obsolete?
     const effs = {
       onUse: [],
       onSuccess: [],
@@ -650,5 +655,22 @@ export class Activity {
     })
     
     return effs;
+  }
+
+  /* -------------------------------------------- */
+
+  conditionValid(step, target) {
+    const rolls = this.lastRollsArray;
+    
+    // Add Instant Effects
+    const roll = rolls.find(x => x.options.target.uuid === target.uuid);
+    
+    switch (step.condition) {
+      case 'rollSuccess': return roll.isSuccess;
+      case 'rollCriticalSuccess': return roll.isCriticalSuccess;
+      case 'rollFailure': return roll.isFailure;
+      case 'rollCriticalFailure': return roll.isCriticalFailure;
+      default: return true;
+    }
   }
 }
