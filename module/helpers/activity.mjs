@@ -660,10 +660,12 @@ export class Activity {
   /* -------------------------------------------- */
 
   conditionValid(step, target) {
+    console.log(target)
     const rolls = this.lastRollsArray;
     
     // Add Instant Effects
-    const roll = rolls.find(x => x.options.target.uuid === target.uuid);
+    const roll = rolls.find(x => x.options.target?.uuid === target.uuid);
+    if (!roll) return true;
     
     switch (step.condition) {
       case 'rollSuccess': return roll.isSuccess;
