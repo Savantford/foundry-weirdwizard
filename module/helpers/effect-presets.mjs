@@ -32,6 +32,14 @@ export const EFFECT_CHANGE_PRESET_DATA = {
         key: 'system.boons.selfRoll.attacks',
         label: 'WW.Effect.ChangePresets.Boons.Attacks'
       },
+      'boons.meleeAttacks': {
+        key: 'system.boons.selfRoll.meleeAttacks',
+        label: 'WW.Effect.ChangePresets.Boons.MeleeAttacks'
+      },
+      'boons.rangedAttacks': {
+        key: 'system.boons.selfRoll.rangedAttacks',
+        label: 'WW.Effect.ChangePresets.Boons.RangedAttacks'
+      },
       'boons.spells': {
         key: 'system.boons.selfRoll.spells',
         label: 'WW.Effect.ChangePresets.Boons.Spells'
@@ -68,6 +76,14 @@ export const EFFECT_CHANGE_PRESET_DATA = {
       'banes.attacks': {
         key: 'system.boons.selfRoll.attacks',
         label: 'WW.Effect.ChangePresets.Banes.Attacks'
+      },
+      'banes.meleeAttacks': {
+        key: 'system.boons.selfRoll.meleeAttacks',
+        label: 'WW.Effect.ChangePresets.Banes.MeleeAttacks'
+      },
+      'banes.rangedAttacks': {
+        key: 'system.boons.selfRoll.rangedAttacks',
+        label: 'WW.Effect.ChangePresets.Banes.RangedAttacks'
       },
       'banes.spells': {
         key: 'system.boons.selfRoll.spells',
@@ -127,6 +143,14 @@ export const EFFECT_CHANGE_PRESET_DATA = {
         key: 'system.boons.against.fromAttacks',
         label: 'WW.Effect.ChangePresets.BoonsAgainst.FromAttacks'
       },
+      'boonsAgainst.fromMeleeAttacks': {
+        key: 'system.boons.against.fromMeleeAttacks',
+        label: 'WW.Effect.ChangePresets.BoonsAgainst.FromMeleeAttacks'
+      },
+      'boonsAgainst.fromRangedAttacks': {
+        key: 'system.boons.against.fromRangedAttacks',
+        label: 'WW.Effect.ChangePresets.BoonsAgainst.FromRangedAttacks'
+      },
       'boonsAgainst.fromSpells': {
         key: 'system.boons.against.fromSpells',
         label: 'WW.Effect.ChangePresets.BoonsAgainst.FromSpells'
@@ -163,6 +187,14 @@ export const EFFECT_CHANGE_PRESET_DATA = {
       'banesAgainst.fromAttacks': {
         key: 'system.boons.against.fromAttacks',
         label: 'WW.Effect.ChangePresets.BanesAgainst.FromAttacks'
+      },
+      'banesAgainst.fromMeleeAttacks': {
+        key: 'system.boons.against.fromMeleeAttacks',
+        label: 'WW.Effect.ChangePresets.BanesAgainst.FromMeleeAttacks'
+      },
+      'banesAgainst.fromRangedAttacks': {
+        key: 'system.boons.against.fromRangedAttacks',
+        label: 'WW.Effect.ChangePresets.BanesAgainst.FromRangedAttacks'
       },
       'banesAgainst.fromSpells': {
         key: 'system.boons.against.fromSpells',

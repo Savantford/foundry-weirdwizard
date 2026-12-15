@@ -1,9 +1,13 @@
+import { initializeEffectLookups } from "../helpers/effect-presets.mjs";
+
 export class DefaultAfflictions {
   /**
    * Builds the Afflictions Active Effects for the token quick menu
    * @returns list of active effect data
   */
   static buildAll() {
+    initializeEffectLookups();
+    
     const buildAffliction = affliction => {
       const {changes = [], ...data} = affliction;
       
@@ -167,7 +171,14 @@ export class DefaultAfflictions {
       },
 
       // Prone
-      { id: 'prone', img: 'systems/weirdwizard/assets/icons/fallen.svg' },
+      {
+        id: 'prone',
+        img: 'systems/weirdwizard/assets/icons/fallen.svg',
+        changes: [
+          addChange('boonsAgainst.fromMeleeAttacks'),
+          subtractChange('banesAgainst.fromRangedAttacks')
+        ]
+      },
 
       // Slowed
       {
@@ -227,9 +238,10 @@ export class DefaultAfflictions {
   }
 }
 
-// Constants
+// Helper functions
 const keyFromPreset = preset => {
   const [groupKey] = preset ? preset.split('.') : [];
+  console.log(CONFIG.WW.EFFECT_CHANGE_PRESET_DATA?.[groupKey]?.options?.[preset].key)
   return CONFIG.WW.EFFECT_CHANGE_PRESET_DATA?.[groupKey]?.options?.[preset].key;
 };
 
@@ -238,7 +250,7 @@ const createChange = (preset, value, priority, type) => ({
   preset,
   value,
   priority,
-  phase: 'initial', //use initial so changes are considered during prepareDerivedData
+  phase: 'initial', // use initial so changes are considered during prepareDerivedData
   type
 });
 

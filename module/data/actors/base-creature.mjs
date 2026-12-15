@@ -61,6 +61,8 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
           ...makeAttributeIntFieldsObject(),
           luck: makeIntField({ persisted: false }),
           attacks: makeIntField({ persisted: false }),
+          meleeAttacks: makeIntField({ persisted: false }),
+          rangedAttacks: makeIntField({ persisted: false }),
           spells: makeIntField({ persisted: false }),
           resistMagical: makeIntField({ persisted: false })
         }),
@@ -69,12 +71,11 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
           ...makeAttributeIntFieldsObject(),
           def: makeIntField({ persisted: false }),
           fromAttacks: makeIntField({ persisted: false }),
+          fromMeleeAttacks: makeIntField({ persisted: false }),
+          fromRangedAttacks: makeIntField({ persisted: false }),
           fromSpells: makeIntField({ persisted: false }),
           fromMagical: makeIntField({ persisted: false })
-        }),
-
-        forMeleeAttack: makeIntField({ persisted: false }),
-        forRangedAttack: makeIntField({ persisted: false })
+        })
       }),
 
       // Automatic failure (Non-persisted)

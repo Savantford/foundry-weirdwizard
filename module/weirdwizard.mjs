@@ -82,7 +82,6 @@ Hooks.once('init', function () {
   // Add custom constants for configuration.
   CONFIG.WW = WW;
   CONFIG.WW.DEFAULT_ENTRIES = DEFAULT_ENTRIES;
-  CONFIG.WW.DEFAULT_AFFLICTIONS = DefaultAfflictions.buildAll();
 
   // Active Effect expiration
   CONFIG.ActiveEffect.expiryAction = 'delete'; // Delete when expired
@@ -230,8 +229,8 @@ Hooks.once('init', function () {
   // Define Compendium.index fields
   CompendiumIndex.defineCompendiumIndexFields();
 
-  // Set active effect keys-labels to be used in Active Effects Config app
-  initializeEffectLookups();
+  // Initialize Afflictions
+  CONFIG.WW.DEFAULT_AFFLICTIONS = DefaultAfflictions.buildAll();
 
   // Register system settings
   registerSystemSettings();
@@ -363,6 +362,7 @@ Hooks.once('ready', function (app, html) {
  */
 Hooks.once('setup', function () {
   // Get WW status effects (Afflictions)
+  
   const oldEffects = [... CONFIG.statusEffects];
   const afflictions = game.settings.get('weirdwizard', 'availableAfflictions');
   const statusEffects = [... Object.values(afflictions)];

@@ -854,6 +854,8 @@
 "WW.Effect.ChangePresets.Boons.Will": "Boons on Will rolls +",
 "WW.Effect.ChangePresets.Boons.Luck": "Boons on Luck rolls +",
 "WW.Effect.ChangePresets.Boons.Attacks": "Boons on attack rolls +",
+"WW.Effect.ChangePresets.Boons.MeleeAttacks": "Boons on melee attack rolls +",
+"WW.Effect.ChangePresets.Boons.RangedAttacks": "Boons on ranged attack rolls +",
 "WW.Effect.ChangePresets.Boons.Spells": "Boons on rolls for spells you cast +",
 "WW.Effect.ChangePresets.Boons.ResistMagical": "Boons on rolls to resist magical effects +",
 
@@ -863,8 +865,9 @@
 "WW.Effect.ChangePresets.Banes.Intellect": "Banes on Intellect rolls +",
 "WW.Effect.ChangePresets.Banes.Will": "Banes on Will rolls +",
 "WW.Effect.ChangePresets.Banes.Luck": "Banes on Luck rolls +",
-"WW.Effect.ChangePresets.Banes.Attack": "Banes on attack rolls +",
 "WW.Effect.ChangePresets.Banes.Attacks": "Banes on attack rolls +",
+"WW.Effect.ChangePresets.Banes.MeleeAttacks": "Banes on melee attack rolls +",
+"WW.Effect.ChangePresets.Banes.RangedAttacks": "Banes on ranged attack rolls +",
 "WW.Effect.ChangePresets.Banes.Spells": "Banes on rolls for spells you cast +",
 "WW.Effect.ChangePresets.Banes.ResistMagical": "Banes on rolls to resist magical effects +",
 
@@ -881,6 +884,8 @@
 "WW.Effect.ChangePresets.BoonsAgainst.Intellect": "Boons on rolls against your Intellect +",
 "WW.Effect.ChangePresets.BoonsAgainst.Will": "Boons on rolls against your Will +",
 "WW.Effect.ChangePresets.BoonsAgainst.FromAttacks": "Boons on rolls against you from attacks +",
+"WW.Effect.ChangePresets.BoonsAgainst.FromMeleeAttacks": "Boons on rolls against you from melee attacks +",
+"WW.Effect.ChangePresets.BoonsAgainst.FromRangedAttacks": "Boons on rolls against you from ranged attacks +",
 "WW.Effect.ChangePresets.BoonsAgainst.FromSpells": "Boons on rolls against you from spells +",
 "WW.Effect.ChangePresets.BoonsAgainst.FromMagical": "Boons on rolls against you from magical effects +",
 
@@ -891,6 +896,8 @@
 "WW.Effect.ChangePresets.BanesAgainst.Intellect": "Banes on rolls against your Intellect +",
 "WW.Effect.ChangePresets.BanesAgainst.Will": "Banes on rolls against your Will +",
 "WW.Effect.ChangePresets.BanesAgainst.FromAttacks": "Banes on rolls against you from attacks +",
+"WW.Effect.ChangePresets.BanesAgainst.FromMeleeAttacks": "Banes on rolls against you from melee attacks +",
+"WW.Effect.ChangePresets.BanesAgainst.FromRangedAttacks": "Banes on rolls against you from ranged attacks +",
 "WW.Effect.ChangePresets.BanesAgainst.FromSpells": "Banes on rolls against you from spells +",
 "WW.Effect.ChangePresets.BanesAgainst.FromMagical": "Banes on rolls against you from magical effects +",
 
