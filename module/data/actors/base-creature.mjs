@@ -1,11 +1,15 @@
 import { capitalize } from "../../helpers/utils.mjs";
-import { makeAttributeField, makeHtmlField, makeIntField, makeFloField, makeStrField } from "../field-presets.mjs";
+import {
+  makeAttributeField, makeAttributeIntFieldsObject, makeAttributeBooFieldsObject,
+  makeHtmlField, makeIntField, makeFloField, makeStrField,
+  makeBooField
+} from "../field-presets.mjs";
 
 export default class BaseActorModel extends foundry.abstract.TypeDataModel {
   /** @inheritdoc */
   static defineSchema() {
     const fields = foundry.data.fields;
-
+    
     const schema = {
       // Description
       description: makeHtmlField(),
@@ -23,7 +27,9 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
         defense: new fields.SchemaField({
           total: makeIntField(),
           natural: makeIntField({ initial: 10 }),
-          details: makeStrField()
+          details: makeStrField(),
+          armored: makeIntField({ persisted: false }),
+          bonus: makeIntField({ persisted: false }),
         }),
 
         health: new fields.SchemaField({
@@ -42,8 +48,41 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
 
         speed: new fields.SchemaField({
           normal: makeIntField({ initial: 5 }),
-          current: makeIntField()
-        })
+          current: makeIntField(),
+          halved: makeBooField({ persisted: false })
+        }),
+
+        reach: makeIntField({ initial: 1, persisted: false }),
+      }),
+
+      // Boons and banes (Non-persisted)
+      boons: new fields.SchemaField({
+        selfRoll: new fields.SchemaField({
+          ...makeAttributeIntFieldsObject(),
+          luck: makeIntField({ persisted: false }),
+          attacks: makeIntField({ persisted: false }),
+          spells: makeIntField({ persisted: false }),
+          resistMagical: makeIntField({ persisted: false })
+        }),
+
+        against: new fields.SchemaField({
+          ...makeAttributeIntFieldsObject(),
+          def: makeIntField({ persisted: false }),
+          fromAttacks: makeIntField({ persisted: false }),
+          fromSpells: makeIntField({ persisted: false }),
+          fromMagical: makeIntField({ persisted: false })
+        }),
+
+        forMeleeAttack: makeIntField({ persisted: false }),
+        forRangedAttack: makeIntField({ persisted: false })
+      }),
+
+      // Automatic failure (Non-persisted)
+      autoFail: new fields.SchemaField( makeAttributeBooFieldsObject() ),
+
+      // Automatic success (Non-persisted)
+      autoSuccess: new fields.SchemaField({
+        against: new fields.SchemaField( makeAttributeBooFieldsObject() )
       }),
 
       // List Entries

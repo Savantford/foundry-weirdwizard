@@ -141,3 +141,21 @@ export function makeAttributeField(options={}) {
     }, options))
   })
 }
+
+export function makeAttributeIntFieldsObject(options={}) {
+  return {
+    str: makeIntField({ persisted: false }),
+    agi: makeIntField({ persisted: false }),
+    int: makeIntField({ persisted: false }),
+    wil: makeIntField({ persisted: false })
+  }
+}
+
+export function makeAttributeBooFieldsObject(options={}) {
+  return {
+    str: makeBooField({ persisted: false }),
+    agi: makeBooField({ persisted: false }),
+    int: makeBooField({ persisted: false }),
+    wil: makeBooField({ persisted: false })
+  }
+}

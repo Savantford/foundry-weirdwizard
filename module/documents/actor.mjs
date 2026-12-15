@@ -248,50 +248,9 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
    * Data modifications in this step occur before processing embedded
    * documents (including active effects) or derived data.
   */
-  prepareBaseData() {
+  /*prepareBaseData() {
     super.prepareBaseData();
-    
-    // Return earlier if a Group
-    if (this.type === 'group') return;
-
-    // Initialize boons and banes
-    this.system.boons = {
-      selfRoll: {
-        luck: 0,
-        attacks: 0,
-        spells: 0,
-        resistMagical: 0
-      },
-
-      against: {
-        def: 0,
-        fromAttacks: 0,
-        fromSpells: 0,
-        fromMagical: 0
-      }
-
-    };
-
-    // Initialize auto failure
-    this.system.autoFail = {};
-    this.system.autoSuccess = { against: {} };
-    // Initialize Attributes boons and banes
-    ['str', 'agi', 'int', 'wil'].forEach(attribute => {
-      this.system.boons.selfRoll[attribute] = 0;
-
-      this.system.boons.against[attribute] = 0;
-
-      this.system.autoFail[attribute] = false;
-      this.system.autoSuccess.against[attribute] = false;
-    })
-
-    // Initialize Speed variables
-    this.system.stats.speed.halved = false;
-
-    // Initialize dynamic Defense properties
-    this.system.stats.defense.armored = 0;
-    this.system.stats.defense.bonus = 0;
-  }
+  }*/
 
   /* -------------------------------------------- */
 
@@ -329,9 +288,6 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
     this._prepareCharacterData(system);
     this._prepareNpcData(system);
     this._prepareGroupData(system);
-
-    // Sync Character Options
-    //this._updateCharOptions({ event: 'dataPrep' });
   }
 
   /* -------------------------------------------- */
@@ -522,7 +478,6 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
       (defense.natural > defense.armored) ? defense.total = defense.natural : defense.total = defense.armored;
       defense.total += defense.bonus;
     }
-    
   }
 
   /* -------------------------------------------- */

@@ -146,7 +146,7 @@ export default class WWActiveEffectConfig extends WWSheetMixin(foundry.applicati
 
           // Assign field
           switch (valueType) { // TODO - Automate somehow using character.schema.getField(change.key) or something else
-            case 'boo': change.field = makeBooField(true); break;
+            case 'boo': change.field = makeBooField({ initial: true }); break;
             case 'flo': change.field = makeFloField(); break;
             case 'int': change.field = makePosIntField(); break;
             case 'str': change.field = makeStrField(); break;
