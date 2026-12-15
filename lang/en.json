@@ -344,7 +344,6 @@
 "WW.Activity.Target.TargetingInfo": "In order to select targets, either use Foundry's targeting tool, the buttons above or drag and drop a combatant to this area.",
 "WW.Activity.Target.None": "No valid targets selected.",
 "WW.Activity.Target.PlaceArea": "Place a persistent area",
-"WW.Activity.Target.ExpectHint": "This activity expects targets to be selected. Please make sure to select targets in case you forgot it!",
 "WW.Activity.Confirm": "Confirm",
 
 "WW.Targeting.Label": "Targeting",
@@ -353,6 +352,8 @@
 "WW.Targeting.Range": "Range",
 "WW.Targeting.RangeOut": "Out of range!",
 "WW.Targeting.RangeWeaponTip": "You can customize the Range/Thrown value in the Automations tab.",
+"WW.Targeting.UseCurrent": "Use current targets",
+"WW.Targeting.ExpectHint": "This activity expects targets to be selected. Please make sure to select targets in case you forgot it!",
 
 "WW.Targeting.Methods.Label": "Targeting Method",
 "WW.Targeting.Methods.Manual": "Target tokens manually",

@@ -240,7 +240,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     context.currentStep = this.currentStep;
 
     // Prepare targets
-    context.needTargets = item?.needTargets;
+    context.needTargets = this.needTargets;
 
     if (this.targets.valid.length) {
       const valid = [];
@@ -522,6 +522,44 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
   get currentStep() {
     return this.activity.system.steps[this.currentIdx];
+  }
+  
+  /* -------------------------------------------- */
+
+  /**
+   * Check if activty still needs targets.
+   * @returns {boolean} Need targets?
+  */ 
+  get needTargets() {
+    /*// Check if an against attribute is checked
+    if (this.system?.against) return true;
+  
+    // Check if any Active Effect needs tokens as targets
+    if (this.effects) {
+      for (const e of this.effects) {
+        if (e.target != 'none') return true;
+      }
+    }
+  
+    // Check if any Active Effect needs tokens as targets
+    if (this.system?.instant) {
+      for (const e of this.system.instant) {
+        if (e.target != 'none') return true;
+      }
+    }*/
+
+    // Check automation steps
+    const stepsNeeded = Object.keys(CONFIG.WW.AUTOMATION_STEP_OPERATIONS).filter(x => !['target', 'placeArea'].includes(x));
+    
+    const nextSteps = this.activity.system.steps.slice(this.currentIdx + 1);
+    console.log(stepsNeeded)
+    console.log(nextSteps)
+    for (const step of nextSteps) {
+      console.log(step)
+      if (stepsNeeded.includes(step.operation)) return true;
+    }
+    
+    return false;
   }
 
   /* -------------------------------------------- */

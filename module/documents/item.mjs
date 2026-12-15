@@ -102,35 +102,6 @@ export default class WWItem extends WWDocumentMixin(foundry.documents.Item) {
   /* -------------------------------------------- */
 
   /**
-   * Check if item needs targets.
-   * @returns {boolean} Need targets?
-  */ 
-  get needTargets() {
-    let need = false;
-  
-    // Check if an against attribute is checked
-    if (this.system?.against) need = true;
-  
-    // Check if any Active Effect needs tokens as targets
-    if (this.effects) {
-      for (const e of this.effects) {
-        if (e.target != 'none') need = true;
-      }
-    }
-  
-    // Check if any Active Effect needs tokens as targets
-    if (this.system?.instant) {
-      for (const e of this.system.instant) {
-        if (e.target != 'none') need = true;
-      }
-    }
-  
-    return need;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
    * Attempt to infer an Actor token for the item.
    * @returns {TokenDocument}
   */

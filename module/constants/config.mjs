@@ -343,6 +343,7 @@ WW.AUTOMATION_STEP_ICONS = {
 }
 
 WW.AUTOMATION_STEP_NEXT_LABELS = {
+  'target': 'WW.Targeting.UseCurrent',
   'roll': 'WW.Roll.InChat',
   'rollRequest': 'WW.Automation.Operations.RequestRoll',
   'damage': 'WW.Automation.Operations.Damage',
@@ -354,6 +355,7 @@ WW.AUTOMATION_STEP_NEXT_LABELS = {
 }
 
 WW.AUTOMATION_STEP_NEXT_ICONS = {
+  'target': 'fa-solid fa-user-check',
   'roll': 'fa-solid fa-dice',
   'rollRequest': 'fa-solid fa-bell',
   'damage': 'fa-solid fa-burst',

@@ -153,7 +153,6 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
 
     // Prepare attribute labels
     context.system.attributeLabel = CONFIG.WW.ATTRIBUTES[context.system.attribute];
-    context.needTargets = this.document.needTargets;
 
     // Prepare Automation Steps
     const prepareSteps = (rawSteps, indexOffset) => {

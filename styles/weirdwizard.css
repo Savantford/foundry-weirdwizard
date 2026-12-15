@@ -5468,7 +5468,7 @@ details.document-card .card-header:hover::after {
   }
 }
 
-/* Use Activity App */
+/* Activity App */
 .weirdwizard.activity-app {
   .window-content {
     gap: 1em;
@@ -5607,6 +5607,13 @@ details.document-card .card-header:hover::after {
         text-align: center;
         width: 30px;
       }
+    }
+  }
+
+  .form-footer {
+    .buttons {
+      flex-wrap: wrap;
+      justify-content: center;
     }
   }
 }
