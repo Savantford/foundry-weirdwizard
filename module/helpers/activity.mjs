@@ -3,6 +3,7 @@ import TargetingHelper from "../apps/targeting-helper.mjs";
 import ActivityModel from "../data/activities/activity.mjs";
 import AutomationStepModel from "../data/activities/automation-step.mjs";
 import WWRoll from "../dice/roll.mjs";
+import { enemiesOrAllies } from "./utils.mjs";
 
 export class Activity {
   constructor(options) {
@@ -195,8 +196,8 @@ export class Activity {
       case 'heal':
       case 'healthLose':
       case 'healthRegain': await this.resolveInstantEffect(step); break;
-      //case 'affliction': 'fa-solid fa-skull-crossbones'; break;
-      //case 'activeEffect': 'fa-solid fa-wand-sparkles'; break;
+      case 'affliction': await this.resolveAffliction(step); break;
+      //case 'activeEffect': await this.resolveActiveEffect(step); break;
       default: break;
     }
     
@@ -408,7 +409,7 @@ export class Activity {
     }).evaluate();
 
     for (const target of this.lastTargets.valid) {
-      if (this.conditionValid(step, target)) rollsArray.push(await makeRoll(target));
+      if (this.validateTarget(step, target)) rollsArray.push(await makeRoll(target));
     }
 
     if (!rollsArray.length) rollsArray.push(await makeRoll());
@@ -434,6 +435,44 @@ export class Activity {
     // Send message
     await ChatMessage.applyMode(messageData, game.settings.get('core', 'messageMode'));
     await ChatMessage.create(messageData);
+  }
+
+  /* -------------------------------------------- */
+
+  async resolveAffliction(step) {
+    // Check valid targets
+    for (const target of this.lastTargets.valid) {
+      const token = await fromUuid(target.uuid);
+      const actor = await token.actor;
+
+      if (this.validateTarget(step, target)) actor.applyAffliction(step.affliction.key);
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  validateTarget(step, target) {
+    const rolls = this.lastRollsArray;
+    const token = fromUuidSync(target.uuid);
+    
+    // Add Instant Effects
+    const roll = rolls.find(x => x.options.target?.uuid === target.uuid);
+    if (!roll) return true;
+    
+    // Validate condition
+    let valid = true;
+
+    switch (step.condition) {
+      case 'rollSuccess': valid = roll.isSuccess; break;
+      case 'rollCriticalSuccess': valid = roll.isCriticalSuccess; break;
+      case 'rollFailure': valid = roll.isFailure; break;
+      case 'rollCriticalFailure': valid = roll.isCriticalFailure; break;
+    }
+
+    // Validate restriction
+    if (step.restriction !== enemiesOrAllies(this.token, token)) valid = false;
+
+    return valid;
   }
 
   /* -------------------------------------------- */
@@ -655,23 +694,5 @@ export class Activity {
     })
     
     return effs;
-  }
-
-  /* -------------------------------------------- */
-
-  conditionValid(step, target) {
-    const rolls = this.lastRollsArray;
-    
-    // Add Instant Effects
-    const roll = rolls.find(x => x.options.target?.uuid === target.uuid);
-    if (!roll) return true;
-
-    switch (step.condition) {
-      case 'rollSuccess': return roll.isSuccess;
-      case 'rollCriticalSuccess': return roll.isCriticalSuccess;
-      case 'rollFailure': return roll.isFailure;
-      case 'rollCriticalFailure': return roll.isCriticalFailure;
-      default: return true;
-    }
   }
 }
