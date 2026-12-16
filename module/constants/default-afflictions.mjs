@@ -241,7 +241,7 @@ export class DefaultAfflictions {
 // Helper functions
 const keyFromPreset = preset => {
   const [groupKey] = preset ? preset.split('.') : [];
-  console.log(CONFIG.WW.EFFECT_CHANGE_PRESET_DATA?.[groupKey]?.options?.[preset].key)
+  
   return CONFIG.WW.EFFECT_CHANGE_PRESET_DATA?.[groupKey]?.options?.[preset].key;
 };
 

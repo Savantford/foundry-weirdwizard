@@ -265,6 +265,7 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
   */
   prepareDerivedData() {
     const system = this.system;
+    const stats = system.stats;
     const flags = this.flags.weirdwizard || {};
 
     // Return earlier if a Group
@@ -283,6 +284,9 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
 
     // Calculate Speed
     this._calculateSpeed(system);
+
+    // Calculate reach
+    this.system.stats.reach = stats.size >= 1 ? stats.size : 1;
 
     // Make separate methods for each Actor type (character, npc, etc) to keep things organized.
     this._prepareCharacterData(system);

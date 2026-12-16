@@ -67,6 +67,7 @@
 "WW.Stats.Size": "Size",
 "WW.Stats.SizeNormal": "Normal Size",
 "WW.Stats.SizeTip": "You are editing the Normal Size value. The final Size score should be {value}.",
+"WW.Stats.Reach": "Reach",
 "WW.Stats.Speed": "Speed",
 "WW.Stats.SpeedNormal": "Normal Speed",
 "WW.Stats.SpeedNormalNPC": "Speed (Normal)",

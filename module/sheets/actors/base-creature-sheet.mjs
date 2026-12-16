@@ -179,6 +179,17 @@ export default class WWCreatureSheet extends WWActorSheet {
       inputTooltip: _loc('WW.Stats.SizeTip', { value: context.system.stats.sizeFraction })
     }
 
+    // Size
+    context.stats.reach = {
+      name: 'system.stats.reach',
+      field: field(`stats.reach`),
+      label: _loc("WW.Stats.Reach"),
+
+      sourceValue: context.system._source.stats.reach,
+      finalValue: context.system.stats.reach,
+      autoTooltip: _loc('WW.Stats.AutomationHint', { stat: _loc("WW.Stats.Reach") })
+    }
+
     // Normal Speed
     context.stats.speedNormal = {
       name: 'system.stats.speed.normal',

@@ -241,6 +241,13 @@ Hooks.once('init', function () {
     listEntryPreview: "systems/weirdwizard/templates/generic/list-entry-preview.hbs"
   })
 
+  // Register custom handlebars helpers
+  Handlebars.registerHelper({
+    ww: {
+      field: (schema, path) => schema.getFieldForProperty(path),
+    }
+  });
+
   // Canvas related settings and classes
   
   // Adjusting "Blink (Teleport)" to just be "Teleport" and maintain its use elsewhere

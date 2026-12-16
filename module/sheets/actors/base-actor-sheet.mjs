@@ -61,14 +61,16 @@ export default class WWActorSheet extends WWSheetMixin(ActorSheetV2) {
    * @returns {Promise<ApplicationRenderContext>}   Context data for the render operation
    */
   async _prepareContext(options = {}) {
-    const context = await super._prepareContext(options);
+    const context = {
+      ...await super._prepareContext(options),
     
-    context.actor = this.actor; // Use a safe clone of the actor data for further operations.
-    context.system = this.actor.system; // Add the actor's data to context.system for easier access, as well as flags.
-    context.flags = this.actor.flags;
-    context.dtypes = ['String', 'Number', 'Boolean'];
-    context.itemSources = CONFIG.WW.TALENT_SOURCES;
-    context.tiers = CONFIG.WW.TIERS;
+      actor: this.actor, // Use a safe clone of the actor data for further operations.
+      system: this.actor.system, // Add the actor's data to system for easier access, as well as flags.
+      flags: this.actor.flags,
+      dtypes: ['String', 'Number', 'Boolean'],
+      itemSources: CONFIG.WW.TALENT_SOURCES,
+      tiers: CONFIG.WW.TIERS
+    }
 
     // Prepare list entries
     context.listEntries = await this.actor.listEntries;
