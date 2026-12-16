@@ -39,6 +39,30 @@
         <span class="boons-display attack">{{numberFormat rollBreakdown.boons.forAttacks sign=true}}</span>
       </div>
       {{/if}}
+
+      {{!-- Melee Attack Boons --}}
+      {{#if rollBreakdown.boons.forMeleeAttacks}}
+      <div class="stat-stretch flex-group-left">
+        {{formInput @root.booField name=(concat "steps." index ".rollBreakdown.boons.applyMeleeAttack") value=rollBreakdown.boons.applyMeleeAttack
+          dataset=(object tooltip="WW.Boons.Apply")}}
+        
+        <label>{{localize "WW.Boons.MeleeAttack"}}</label>
+
+        <span class="boons-display attack">{{numberFormat rollBreakdown.boons.forMeleeAttacks sign=true}}</span>
+      </div>
+      {{/if}}
+
+      {{!-- Ranged Attack Boons --}}
+      {{#if rollBreakdown.boons.forRangedAttacks}}
+      <div class="stat-stretch flex-group-left">
+        {{formInput @root.booField name=(concat "steps." index ".rollBreakdown.boons.applyRangedAttack") value=rollBreakdown.boons.applyRangedAttack
+          dataset=(object tooltip="WW.Boons.Apply")}}
+        
+        <label>{{localize "WW.Boons.RangedAttack"}}</label>
+
+        <span class="boons-display attack">{{numberFormat rollBreakdown.boons.forRangedAttacks sign=true}}</span>
+      </div>
+      {{/if}}
   
       {{!-- Spell Boons --}}
       {{#if rollBreakdown.boons.forSpells}}

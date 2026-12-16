@@ -138,13 +138,15 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
         // Boons
         const boonsB = step.rollBreakdown.boons;
-
+        
         // Calculate and display final boons
         let boonsFinal = 0;
 
         if (boonsB.situational) boonsFinal += boonsB.situational; // Add situational boons input value
         if (boonsB.fromEffects) boonsFinal += boonsB.fromEffects; // If there are boons or banes applied by Active Effects, add it
         if (boonsB.applyAttack && boonsB.forAttacks) boonsFinal += boonsB.forAttacks;
+        if (boonsB.applyMeleeAttack && boonsB.forMeleeAttacks) boonsFinal += boonsB.forMeleeAttacks;
+        if (boonsB.applyRangedAttack && boonsB.forRangedAttacks) boonsFinal += boonsB.forRangedAttacks;
         if (boonsB.applySpell && boonsB.forSpells) boonsFinal += boonsB.forSpells;
         if (boonsB.fixed) boonsFinal += boonsB.fixed; // If there are fixed boons or banes, add it
         
@@ -250,6 +252,8 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         let boonsAgainst = 0;
         //if (tar.boonsAgainst) boonsAgainst += tar.boonsAgainst[against.key]; // Must be fixed later
         if (context.itemProperties.isAttack) boonsAgainst += tar.boonsAgainst.fromAttacks;
+        if (context.itemProperties.isMeleeAttack) boonsAgainst += tar.boonsAgainst.fromMeleeAttacks;
+        if (context.itemProperties.isRangedAttack) boonsAgainst += tar.boonsAgainst.fromRangedAttacks;
         if (context.itemProperties.isSpell) boonsAgainst += tar.boonsAgainst.fromSpells;
         if (context.itemProperties.isMagical) boonsAgainst += tar.boonsAgainst.fromMagical + tar.boons.resistMagical;
 

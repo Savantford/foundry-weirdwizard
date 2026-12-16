@@ -152,7 +152,7 @@ export default class WWActorSheet extends WWSheetMixin(ActorSheetV2) {
           for (const x of i.system.traits) {
             let string = _loc('WW.Weapon.Traits.' + capitalize(x) + '.Label');
 
-            if ((x === 'range') || (x === 'reach' && i.system.targeting.range) || (x === 'thrown')) string += ` ${i.system.targeting.range}`;
+            if ((x === 'range') || (x === 'reach' && i.system.attack.range) || (x === 'thrown')) string += ` ${i.system.attack.range}`;
 
             list = list.concat(list ? ', ' + string : string);
           }

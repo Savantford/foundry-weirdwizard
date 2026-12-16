@@ -33,6 +33,14 @@ export default class BaseItemModel extends foundry.abstract.TypeDataModel {
     return this.subtype === 'weapon' ?? false;
   }
 
+  get isMeleeAttack() {
+    return this.isAttack && !this.traits.has('range');
+  }
+
+  get isRangedAttack() {
+    return this.isAttack && (this.traits.has('range') || this.traits.has('thrown'));
+  }
+
   get isWeapon() {
     return this.subtype === 'weapon' ?? false;
   }

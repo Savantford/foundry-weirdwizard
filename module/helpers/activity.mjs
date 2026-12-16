@@ -72,9 +72,9 @@ export class Activity {
 
     // Add item properties
     if (item) {
-      const { isAttack, isWeapon, isSpell, magical } = item?.system;
+      const { isAttack, isMeleeAttack, isRangedAttack, isWeapon, isSpell, magical } = item?.system;
       this.itemProperties = {
-        isAttack, isWeapon, isSpell,
+        isAttack, isMeleeAttack, isRangedAttack, isWeapon, isSpell,
         isMagical: magical,
         isBrutal: item.system.traits?.has("brutal") ?? false,
         isVersatile: item.system.traits?.has("versatile") ?? false
@@ -99,9 +99,13 @@ export class Activity {
             actor: sys.boons,
             fromEffects: sys.boons.selfRoll[step.roll.attribute], // Conditional boons should be added here later
             forAttacks: sys.boons.selfRoll.attacks,
+            forMeleeAttacks: sys.boons.selfRoll.meleeAttacks,
+            forRangedAttacks: sys.boons.selfRoll.rangedAttacks,
             forSpells: sys.boons.selfRoll.spells,
             fixed: step.roll.boons ?? 0,
             applyAttack: this.itemProperties.isAttack,
+            applyMeleeAttack: this.itemProperties.isMeleeAttack,
+            applyRangedAttack: this.itemProperties.isRangedAttack,
             applySpell: this.itemProperties.isSpell,
             situational: 0
           }
@@ -278,6 +282,8 @@ export class Activity {
     if (boonsB.situational) boonsFinal += boonsB.situational; // Add situational boons input value
     if (boonsB.fromEffects) boonsFinal += boonsB.fromEffects; // If there are boons or banes applied by Active Effects, add it
     if (boonsB.applyAttack && boonsB.forAttacks) boonsFinal += boonsB.forAttacks;
+    if (boonsB.applyMeleeAttack && boonsB.forMeleeAttacks) boonsFinal += boonsB.forMeleeAttacks;
+    if (boonsB.applyRangedAttack && boonsB.forRangedAttacks) boonsFinal += boonsB.forRangedAttacks;
     if (boonsB.applySpell && boonsB.forSpells) boonsFinal += boonsB.forSpells;
     if (boonsB.fixed) boonsFinal += boonsB.fixed; // If there are fixed boons or banes, add it
 
@@ -292,6 +298,8 @@ export class Activity {
         let boonsAgainst = 0;
         if (tar.boonsAgainst) boonsAgainst += tar.boonsAgainst[against];
         if (this.itemProperties.isAttack) boonsAgainst += tar.boonsAgainst.fromAttacks;
+        if (this.itemProperties.isMeleeAttack) boonsAgainst += tar.boonsAgainst.fromMeleeAttacks;
+        if (this.itemProperties.isRangedAttack) boonsAgainst += tar.boonsAgainst.fromRangedAttacks;
         if (this.itemProperties.isSpell) boonsAgainst += tar.boonsAgainst.fromSpells;
         if (this.itemProperties.isMagical) boonsAgainst += tar.boonsAgainst.fromMagical;
 
