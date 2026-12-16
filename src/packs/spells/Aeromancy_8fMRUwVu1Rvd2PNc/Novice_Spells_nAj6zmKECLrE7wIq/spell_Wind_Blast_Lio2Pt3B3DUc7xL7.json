@@ -51,7 +51,111 @@
     "casting": "",
     "target": "<p>One creature or object within 10 yards</p>",
     "duration": "<p>Instantaneous</p>",
-    "grantedBy": null
+    "grantedBy": null,
+    "autoSteps": [
+      {
+        "operation": "target",
+        "targeting": {
+          "range": 10,
+          "method": "manual"
+        },
+        "restriction": "any",
+        "condition": "none",
+        "area": {
+          "shape": "circle",
+          "measure": 5,
+          "width": 1,
+          "attached": true,
+          "color": null,
+          "restriction": {
+            "enabled": true,
+            "type": "move",
+            "priority": 0
+          }
+        },
+        "roll": {
+          "attribute": "str",
+          "against": "",
+          "boons": 0,
+          "boonsAlt": ""
+        },
+        "instant": {
+          "value": "1d6"
+        },
+        "affliction": {
+          "key": "blinded",
+          "trigger": "onUse"
+        }
+      },
+      {
+        "operation": "damage",
+        "instant": {
+          "value": "1d6"
+        },
+        "condition": "rollSuccess",
+        "restriction": "any",
+        "targeting": {
+          "range": 0,
+          "method": "manual"
+        },
+        "area": {
+          "shape": "circle",
+          "measure": 5,
+          "width": 1,
+          "attached": true,
+          "color": null,
+          "restriction": {
+            "enabled": true,
+            "type": "move",
+            "priority": 0
+          }
+        },
+        "roll": {
+          "attribute": "str",
+          "against": "",
+          "boons": 0,
+          "boonsAlt": ""
+        },
+        "affliction": {
+          "key": "blinded",
+          "trigger": "onUse"
+        }
+      },
+      {
+        "operation": "damage",
+        "instant": {
+          "value": "1d6"
+        },
+        "condition": "rollCriticalSuccess",
+        "restriction": "any",
+        "targeting": {
+          "range": 0,
+          "method": "manual"
+        },
+        "area": {
+          "shape": "circle",
+          "measure": 5,
+          "width": 1,
+          "attached": true,
+          "color": null,
+          "restriction": {
+            "enabled": true,
+            "type": "move",
+            "priority": 0
+          }
+        },
+        "roll": {
+          "attribute": "str",
+          "against": "",
+          "boons": 0,
+          "boonsAlt": ""
+        },
+        "affliction": {
+          "key": "blinded",
+          "trigger": "onUse"
+        }
+      }
+    ]
   },
   "effects": [],
   "sort": 0,
@@ -63,11 +167,11 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "14.368",
+    "coreVersion": "14.370",
     "systemId": "weirdwizard",
     "systemVersion": "#{VERSION}#",
     "createdTime": 1744750285970,
-    "modifiedTime": 1791305125814,
+    "modifiedTime": 1796316257915,
     "lastModifiedBy": "zin7Kb6P2LomswaD",
     "exportSource": null
   },
