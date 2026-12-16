@@ -181,7 +181,8 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
         operation: 'target',
         label: "WW.Attack.Label",
         targeting: {
-          range: attack.range
+          range: attack.range,
+          useReach: !attack.range
         }
       }),
 
