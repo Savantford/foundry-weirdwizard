@@ -353,6 +353,7 @@
 "WW.Targeting.Range": "Range",
 "WW.Targeting.RangeOut": "Out of range!",
 "WW.Targeting.RangeWeaponTip": "You can customize the Range/Thrown value in the Automations tab.",
+"WW.Targeting.UseReach": "Use Reach",
 "WW.Targeting.UseCurrent": "Use current targets",
 "WW.Targeting.ExpectHint": "This activity expects targets to be selected. Please make sure to select targets in case you forgot it!",
 

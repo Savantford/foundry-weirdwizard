@@ -12,9 +12,24 @@
     {{!-- Range --}}
     <span class="stat-inline">
       <label>{{localize "WW.Targeting.Range"}}:</label>
-      
-      {{formInput fields.targeting.fields.range name=(ifThen artificial "" (concat "system.autoSteps." idx ".targeting.range")) disabled=artificial
-        value=targeting.range dataset=(object tooltip="WW.System.YardsHint")}}
+    
+      {{!-- Range Input --}}
+      {{#unless targeting.useReach}}
+        {{formInput fields.targeting.fields.range name=(ifThen artificial "" (concat "system.autoSteps." idx ".targeting.range")) disabled=artificial
+          value=targeting.range dataset=(object tooltip="WW.System.YardsHint")}}
+      {{/unless}}
+    
+      {{!-- Use Reach --}}
+      <span class="stat-inline {{#unless targeting.useReach}}ml-1{{/unless}}">
+        {{#unless targeting.useReach}}({{/unless}}
+        
+        <span class="mr-1">{{localize "WW.Targeting.UseReach"}}</span>
+    
+        {{formInput fields.targeting.fields.useReach name=(ifThen artificial "" (concat "system.autoSteps." idx ".targeting.useReach"))
+          value=targeting.useReach disabled=artificial}}
+        
+        {{#unless targeting.useReach}}){{/unless}}
+      </span>
     </span>
   
     {{!-- Targeting Method --}}

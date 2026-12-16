@@ -30,7 +30,9 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         method: makeRequiredStrField({
           initial: 'manual',
           choices: CONFIG.WW.TARGETING_METHODS
-        })
+        }),
+
+        useReach: makeBooField()
       }),
 
       // Area (Scene Region)

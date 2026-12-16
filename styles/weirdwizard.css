@@ -996,6 +996,7 @@ body.theme-dark.application.weirdwizard .window-content {
 
   input[type="checkbox"] {
     height: var(--checkbox-size);
+    margin: 0;
   }
 }
 
