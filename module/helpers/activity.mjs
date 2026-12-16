@@ -20,7 +20,8 @@ export class Activity {
         operation: 'target',
         label: "WW.Attack.Label",
         targeting: {
-          range: attack.range
+          range: attack.range,
+          useReach: !attack.range
         }
       })
 

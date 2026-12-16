@@ -86,6 +86,14 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
         against: new fields.SchemaField( makeAttributeBooFieldsObject() )
       }),
 
+      // Extra Damage (Non-persisted)
+      extraDamage: new fields.SchemaField({
+        attacks: new fields.SchemaField({
+          dice: makeIntField({ persisted: false }),
+          mod: makeIntField({ persisted: false })
+        })
+      }),
+
       // List Entries
       listEntries: new fields.SchemaField({
         descriptors: new fields.SetField( makeStrField() ),
