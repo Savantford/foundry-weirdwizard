@@ -244,17 +244,6 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
   /* -------------------------------------------- */
 
   /**
-   * @override 
-   * Data modifications in this step occur before processing embedded
-   * documents (including active effects) or derived data.
-  */
-  /*prepareBaseData() {
-    super.prepareBaseData();
-  }*/
-
-  /* -------------------------------------------- */
-
-  /**
    * @override
    * Augment the basic actor data with additional dynamic data. Typically,
    * you'll want to handle most of your calculated/derived data in this step.
@@ -265,7 +254,6 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
   */
   prepareDerivedData() {
     const system = this.system;
-    const stats = system.stats;
     const flags = this.flags.weirdwizard || {};
 
     // Return earlier if a Group
@@ -284,9 +272,6 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
 
     // Calculate Speed
     this._calculateSpeed(system);
-
-    // Calculate reach
-    this.system.stats.reach = stats.size >= 1 ? stats.size : 1;
 
     // Make separate methods for each Actor type (character, npc, etc) to keep things organized.
     this._prepareCharacterData(system);
@@ -461,6 +446,7 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
       // Other stats
       level: stats.level,
       size: stats.size,
+      reach: stats,
       bonusDamage: stats.bonusdamage
     }
 

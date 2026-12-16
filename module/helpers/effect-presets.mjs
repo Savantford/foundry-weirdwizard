@@ -349,7 +349,20 @@ export const EFFECT_CHANGE_PRESET_DATA = {
       'size.normal': {
         key: 'system.stats.size',
         label: 'WW.Effect.ChangePresets.Size.Normal'
+      }
+    }
+  },
+  reach: {
+    header: 'WW.Effect.ChangePresets.Reach.Header',
+    options: {
+      'reach.increase': {
+        key: 'system.stats.reach',
+        label: 'WW.Effect.ChangePresets.Reach.Increase'
       },
+      'reach.override': {
+        key: 'system.stats.reach',
+        label: 'WW.Effect.ChangePresets.Reach.Override'
+      }
     }
   },
   bonusDamage: {
@@ -546,6 +559,8 @@ changePresets.boons = {
   wil: addInt(),
   luck: addInt(),
   attacks: addInt(),
+  meleeAttacks: addInt(),
+  rangedAttacks: addInt(),
   spells: addInt(),
   resistMagical: addInt()
 }
@@ -557,6 +572,8 @@ changePresets.banes = {
   wil: subInt(),
   luck: subInt(),
   attacks: subInt(),
+  meleeAttacks: subInt(),
+  rangedAattacks: subInt(),
   spells: subInt(),
   resistMagical: subInt()
 }
@@ -577,6 +594,8 @@ changePresets.boonsAgainst = {
   int: addInt(),
   wil: addInt(),
   fromAttacks: addInt(),
+  fromMeleeAttacks: addInt(),
+  fromRangedAttacks: addInt(),
   fromSpells: addInt(),
   fromMagical: addInt()
 }
@@ -588,6 +607,8 @@ changePresets.banesAgainst = {
   int: subInt(),
   wil: subInt(),
   fromAttacks: subInt(),
+  fromMeleeAttacks: subInt(),
+  fromRangedAttacks: subInt(),
   fromSpells: subInt(),
   fromMagical: subInt()
 }
@@ -637,6 +658,11 @@ changePresets.size = {
   increase: addFlo(),
   override: overFlo(),
   normal: overFlo({ priority: 1 })
+}
+
+changePresets.reach = {
+  increase: addInt({ phase: 'final' }),
+  override: overInt({ phase: 'final' })
 }
 
 changePresets.bonusDamage = {
@@ -713,81 +739,61 @@ changePresets.senses = {
 */
 
 function addInt(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('add', 'int', priority);
+  return makeChangeData('add', 'int', options);
 }
 
 /* -------------------------------------------- */
 
 function subInt(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('subtract', 'int', priority);
+  return makeChangeData('subtract', 'int', options);
 }
 
 /* -------------------------------------------- */
 
 function overInt(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('override', 'int', priority);
+  return makeChangeData('override', 'int', options);
 }
 
 /* -------------------------------------------- */
 
 function upInt(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('upgrade', 'int', priority);
+  return makeChangeData('upgrade', 'int', options);
 }
 
 /* -------------------------------------------- */
 
 function downInt(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('downgrade', 'int', priority);
+  return makeChangeData('downgrade', 'int', options);
 }
 
 /* -------------------------------------------- */
 
 function addFlo(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('add', 'flo', priority);
+  return makeChangeData('add', 'flo', options);
 }
 
 /* -------------------------------------------- */
 
 function overFlo(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('override', 'flo', priority);
+  return makeChangeData('override', 'flo', options);
 }
 
 /* -------------------------------------------- */
 
 function upFlo(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('upgrade', 'flo', priority);
+  return makeChangeData('upgrade', 'flo', options);
 }
 
 /* -------------------------------------------- */
 
 function downFlo(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('downgrade', 'flo', priority);
+  return makeChangeData('downgrade', 'flo', options);
 }
 
 /* -------------------------------------------- */
 
 function setBoo(options={}) {
-  const { priority } = options;
-
-  return makeChangeData('override', 'boo', priority);
+  return makeChangeData('override', 'boo', options);
 }
 
 /* -------------------------------------------- */
@@ -800,13 +806,9 @@ function setBoo(options={}) {
  * @returns 
  */
 function makeChangeData(type, valueType, options={}) {
-  const { priority } = options;
+  const { priority, phase } = options;
 
-  return {
-    type: type,
-    priority: priority,
-    valueType: valueType
-  };
+  return { type, valueType, priority, phase };
 }
 
 /* -------------------------------------------- */
@@ -854,26 +856,3 @@ export function getEffectChangeMeta(presetKey) {
 
 // Stable local copies of lookups for safe use in UI context
 export const effectLookups = { keys: {}, labels: {}, types: {}, priorities: {} };
-
-/* -------------------------------------------- */
-
-/**
- * Shape a list of ActiveEffect changes for rendering in the sheet/template.
- * Adds valueType to each change so the template can render the appropriate input widget.
- * This is a thin layer to avoid reading CONFIG during render and to keep sheets minimal.
- * @param {Array<{key:string,value:any}>} changes
- * @returns {Array<{key:string,value:any,valueType?:'boo'|'flo'|'int'|'str'|}>}
- */
-export function shapeEffectChangesForRender(changes=[]) {
-  return (changes || []).map((c) => {
-    const meta = getEffectChangeMeta(c.key) || {};
-    const hasType = c?.type !== undefined && c?.type !== null && c?.type !== '';
-    const hasPriority = c?.priority !== undefined && c?.priority !== null && c?.priority !== '';
-    return {
-      ...c,
-      valueType: meta.valueType,
-      type: hasType ? c.type : meta.type,
-      priority: hasPriority ? c.priority : meta.priority,
-    };
-  });
-}

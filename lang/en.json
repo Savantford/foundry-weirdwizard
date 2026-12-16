@@ -944,6 +944,10 @@
 "WW.Effect.ChangePresets.Size.Override": "Size becomes",
 "WW.Effect.ChangePresets.Size.Normal": "Normal Size is",
 
+"WW.Effect.ChangePresets.Reach.Header": "Reach",
+"WW.Effect.ChangePresets.Reach.Increase": "Increase Reach by",
+"WW.Effect.ChangePresets.Reach.Override": "Reach becomes",
+
 "WW.Effect.ChangePresets.BonusDamage.Header": "Bonus Damage",
 "WW.Effect.ChangePresets.BonusDamage.Increase": "Increase Bonus Damage by",
 

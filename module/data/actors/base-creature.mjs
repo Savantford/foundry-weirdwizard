@@ -106,6 +106,8 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
 
     return schema;
   }
+  
+  /* -------------------------------------------- */
 
   /** @inheritdoc */
   prepareDerivedData() {
@@ -114,6 +116,7 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
     // Prepare derived stats
     const size = this.stats.size;
     this.stats.sizeFraction = game.weirdwizard.utils.nearestFraction(size);
+    this.stats.reach = this.stats.size >= 1 ? this.stats.size : 1;
 
     // Prepare Size token resizing
     const scale = parseFloat((0.4 / size ** -0.5 + 0.4).toFixed(2));

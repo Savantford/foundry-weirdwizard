@@ -289,7 +289,7 @@ export default class WWActiveEffectConfig extends WWSheetMixin(foundry.applicati
         // Pass preset data to the change
         submitData.system.changes[index] = {
           ...change,
-          ...getEffectChangeMeta(change.preset), // TODO - Improve this
+          ...getEffectChangeMeta(change.preset), // TODO - Get rid of this intermediary function
           key: CONFIG.WW.EFFECT_CHANGE_PRESET_KEYS[change.preset] ?? change.key
         };
       }
