@@ -1,6 +1,4 @@
 <section class="roll-request">
-  {{log roll}}
-  {{log rollBreakdown}}
   {{#with rollBreakdown}}
   {{!-- Icon Expression --}}
   <div class="icons-expression mb-1">
@@ -67,4 +65,6 @@
   {{#if roll.against}}
     {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
   {{/if}}
+
+  <button data-action="requestRolls">Request Rolls</button>
 </section>

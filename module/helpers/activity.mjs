@@ -196,7 +196,8 @@ export class Activity {
   async resolveStep(step) {
     switch (step.operation) {
       case 'target': await this.setLastTargets(step); break;
-      case 'roll': await this.rollDice(step); break; // Needs to be awaited
+      case 'roll': await this.rollDice(step); break;
+      case 'requestRoll': //await this.wrapRequestedRolls(step); break;
       case 'damage':
       case 'heal':
       case 'healthLose':
@@ -254,9 +255,8 @@ export class Activity {
   /* -------------------------------------------- */
 
   /**
-   * Make rolls for an Activity.
-   * @param {AutomationStepModel} system
-   * @returns {AutomationStepModel}
+   * Perform rolls for a Step.
+   * @param {AutomationStepModel} step
    */
   async rollDice(step) {
     const { actor, item } = this;
@@ -376,6 +376,45 @@ export class Activity {
     this.lastRollsArray = rollsArray;
 
     await this.sendMessage();
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Request rolls for a Step.
+   * @param {AutomationStepModel} step
+   */
+  async requestRolls(step) {
+    console.log(step)
+    const { actor, item } = this;
+    const { attribute, against } = step.roll;
+    const { attribute: attributeB, boons: boonsB, flatMod } = step.rollBreakdown;
+
+    await this.setLastTargets(step);
+    const validTargets = this.lastTargets.valid;
+    const activeUsers = game.users.filter(u => u.active).map(u => u.id);
+    const users = Object.fromEntries(activeUsers.map(k => [k, []]));
+    
+    for (const target of validTargets) {
+      const token = await fromUuid(target.uuid);
+
+      const checkUser = user => {
+        const u = game.user;
+        
+        if (!u.active) return false;
+        
+        if (user.character === token.actor) return true;
+        if (token.testUserPermission(user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)) return true;
+        else if (user.isActiveGM) return true;
+        else if (user.isGM) return true;
+        else false;
+      }
+
+      const designated = game.users.getDesignatedUser(checkUser);
+      users[designated.id].push(target);
+    }
+
+    console.log(users)
   }
 
   /* -------------------------------------------- */

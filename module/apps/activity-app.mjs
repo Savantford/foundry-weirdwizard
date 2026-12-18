@@ -43,9 +43,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       targetingRestriction: ActivityApp.#onChangeTargetingRestriction,
       placeArea: ActivityApp.#placeArea,
 
-      // Roll
+      // Roll & Request
       situationalBoonsUp: ActivityApp.#onChangeSituationalBoons,
       situationalBoonsDown: ActivityApp.#onChangeSituationalBoons,
+      requestRolls: ActivityApp.#onRequestRolls,
 
       // Instant Effects
       bonusDamageDown: ActivityApp.#onBonusDamageChanged,
@@ -397,7 +398,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   }
 
   /* -------------------------------------------- */
-  /*  Roll Actions                                */
+  /*  Roll & Request Actions                      */
   /* -------------------------------------------- */
 
   /**
@@ -415,6 +416,16 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     }
     
     this.render();
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * @param {PointerEvent} event - The originating click event
+   * @param {HTMLElement} target - the capturing HTML element which defined a [data-action]
+  */
+  static #onRequestRolls(event, target) {
+    this.activity.requestRolls(this.currentStep);
   }
 
   /* -------------------------------------------- */
