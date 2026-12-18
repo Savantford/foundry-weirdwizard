@@ -332,7 +332,7 @@ WW.AUTOMATION_STEP_OPERATIONS = {
 WW.AUTOMATION_STEP_ICONS = {
   'target': 'fa-regular fa-bullseye',
   'roll': 'fa-regular fa-dice-d20',
-  'requestRoll': 'fa-solid fa-dice-d20',
+  'requestRoll': 'fa-regular fa-bell',
   'placeArea': 'fa-regular fa-arrows-up-down-left-right',
   'damage': 'fa-regular fa-burst',
   'heal': 'fa-regular fa-staff-snake',
