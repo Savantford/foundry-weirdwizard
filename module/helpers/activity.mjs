@@ -110,6 +110,13 @@ export class Activity {
             situational: 0
           }
         }
+
+        if (step.operation === 'requestRoll') {
+          step.requestBreakdown = {
+            requested: false,
+            results: {}
+          }
+        }
       } else if (step.operation === 'damage') {
         // Item variables
         if (item) foundry.utils.mergeObject(step.instant, {
@@ -150,8 +157,10 @@ export class Activity {
     let cancel = false;
     
     if (skipApp || !steps.length) { // Skip Activity app, but maybe open a helper
+      await this.resolveSteps();
+
       // Prompt Area placement
-      if (targeting?.operation === 'placeArea' || (targeting?.operation === 'target' && targeting?.method === 'area')) {
+      /*if (targeting?.operation === 'placeArea' || (targeting?.operation === 'target' && targeting?.method === 'area')) {
         const area = await item.placeArea({ originApp: actor.sheet });
 
         if (!area) cancel = true;
@@ -167,20 +176,16 @@ export class Activity {
         const targetingHelper = await TargetingHelper.wait(helperOptions);
 
         if (targetingHelper.cancel) cancel = true;
-      } 
+      }*/
     } else { // Open Activity app
-      const mutated = await ActivityApp.wait(this);
-      if (mutated) (system, mutated); else cancel = true;
+      const appFinished = await ActivityApp.wait(this);
+      cancel = !appFinished;
     }
 
-    // Cancel activity if needed, otherwise proceed to roll and chat message
+    // Cancel Activity if app was aborted, otherwise proceed
     if (cancel) return;
 
-    await this.resolveSteps();
-
-    await this.sendMessage(system); // Handle chat message creation
-
-    return system;
+    return this.system;
   }
 
   /* -------------------------------------------- */
@@ -386,13 +391,16 @@ export class Activity {
    */
   async requestRolls(step) {
     const { actor, item } = this;
-    const { roll, rollBreakdown } = step;
+    const { roll } = step;
     const activeUsers = game.users.filter(u => u.active).map(u => u.id);
     const users = Object.fromEntries(activeUsers.map(k => [k, []]));
 
     // Set targets and get valid
     await this.setLastTargets(step);
     const validTargets = this.lastTargets.valid;
+    console.log(validTargets)
+    
+    if (!validTargets.length) return ui.notifications.warn(_loc('WW.Activity.Target.None'));
     
     // Create roll request query object
     for (const target of validTargets) {
@@ -415,20 +423,25 @@ export class Activity {
     }
 
     // Query users
+    const rollRequestResults = {};
+
     for (const [userId, targets] of Object.entries(users)) {
       if (!targets.length) continue;
-      console.log(targets)
+      
       const user = await game.users.get(userId);
 
       // Query roll request
-      const rollsArray = await user.query(
+      const rollsObj = await user.query(
         'weirdwizard',
         { type: "requestRoll", actorUuid: actor.uuid, itemUuid: item.uuid, targets, roll },
         { timeout: 30 * 1000 }
       );
-      console.log(rollsArray)
-      // do something with the roll
+      
+      foundry.utils.mergeObject(rollRequestResults, rollsObj);
     }
+    
+    step.requestBreakdown.requested = true;
+    step.requestBreakdown.results = rollRequestResults;
   }
 
   /* -------------------------------------------- */

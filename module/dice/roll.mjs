@@ -189,6 +189,10 @@ export default class WWRoll extends Roll {
     return CONFIG.WW.ROLL_OUTCOME_LABELS[this.outcome] ?? null;
   }
 
+  get outcomeIcon() {
+    return CONFIG.WW.ROLL_OUTCOME_ICONS[this.outcome] ?? null;
+  }
+
   get forcedOutcome() {
     const opt = this.options;
 

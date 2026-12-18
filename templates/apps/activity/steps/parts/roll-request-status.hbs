@@ -1,0 +1,33 @@
+<div class="roll-request-status targets-box mt-1 mb-1" {{#if (eq operation "target")}}data-tooltip="WW.Activity.Target.TargetingInfo"{{/if}}>
+  {{!-- Valid Targets --}}
+  {{log this}}
+  {{#each requestBreakdownDisplay as |target id|}}
+    <li>
+      <label><img class="target-icon" src="{{ img }}"> {{ name }}</label>
+
+      {{#if autoSuccess}}
+        <div class="target-against" data-tooltip="{{localize 'WW.Roll.AutoSuccess'}}">
+          <img class="forced-icon success" src="systems/weirdwizard/assets/icons/chained-d20.svg">
+        </div>
+      {{else}}
+        {{#with roll}}
+        <div class="dice-comparison">
+          {{!-- Attribute Dice No --}}
+          <div class="dice-number rolled-number {{#if (eq isOutcomePositive (not isForcedOutcome))}}highlight{{/if}}" data-tooltip='{{> "systems/weirdwizard/templates/sidebar/chat/dice-tooltip.hbs" formula=formula terms=terms}}'>
+            {{#if isForcedOutcome}}
+            <img class="forced-icon {{#if isOutcomePositive}}success{{else}}failure{{/if}}" src="systems/weirdwizard/assets/icons/chained-d20.svg">
+            {{else}}
+            <span>{{ total }}</span>
+            {{/if}}
+          </div>
+
+          {{!-- Outcome Icon --}}
+          <i class="{{ outcomeIcon }}" data-tooltip="{{ outcomeLabel }}"></i>
+        </div>
+        {{/with}}
+      {{/if}}
+    </li>
+  {{else}}
+    {{localize "WW.Activity.Target.None"}}
+  {{/each}}
+</div>

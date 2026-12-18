@@ -376,6 +376,8 @@
 "WW.Roll.Settings": "Roll Settings",
 "WW.Roll.SeeDetails": "See Roll Details",
 "WW.Roll.ForEach": "Roll separately for each target",
+"WW.Roll.Request": "Request Roll",
+"WW.Roll.RequestPlural": "Request Rolls",
 "WW.Roll.AgainstWrn": "Nothing selected to roll against. Please select Defense or an attribute to roll against in the Weapon's Automation & Effects tab.",
 "WW.Roll.Outcome": "Roll Outcome",
 "WW.Roll.Success": "Success",

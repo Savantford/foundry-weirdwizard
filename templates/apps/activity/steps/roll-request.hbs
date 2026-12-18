@@ -57,14 +57,15 @@
   {{!-- Text Expression --}}
   <div class="roll-expression">{{ expression }}</div>
   {{/with}}
-
-  {{!-- Roll Details Collapsible --}}
-  {{!--> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs"--}}
-
-  {{!-- Targets Box --}}
-  {{#if roll.against}}
+  
+  {{#if requestBreakdown.requested}}
+    {{!-- Roll Request Status --}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-request-status.hbs"}}
+  {{else}}
+    {{!-- Targets Box --}}
     {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
-  {{/if}}
 
-  <button data-action="requestRolls">Request Rolls</button>
+    {{!-- Request Rolls Button --}}
+    <button data-action="requestRolls">{{localize (ifThen (gt validTargets.size 1) "WW.Roll.Request" "WW.Roll.RequestPlural")}}</button>
+  {{/if}}
 </section>

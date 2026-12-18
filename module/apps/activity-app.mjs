@@ -1,5 +1,6 @@
 import AutomationStepModel from '../data/activities/automation-step.mjs';
 import { makeBooField, makeIntField, makeNullIntField } from '../data/field-presets.mjs';
+import WWRoll from '../dice/roll.mjs';
 import { getAutomationStepSummary, makeRollStepExpression, plusify } from '../helpers/utils.mjs';
 import TargetingHelper from './targeting-helper.mjs';
 
@@ -84,6 +85,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         'systems/weirdwizard/templates/apps/activity/steps/roll.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/roll-request.hbs',
+        "systems/weirdwizard/templates/apps/activity/steps/parts/roll-request-status.hbs",
         'systems/weirdwizard/templates/apps/activity/steps/targeting.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/area.hbs',
@@ -128,6 +130,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     const steps = context.system.steps;
 
     if (steps && steps.length) for (const [idx, step] of steps.entries()) {
+      // Prepare Roll and Roll Request
       if (step.operation === 'roll' || step.operation === 'requestRoll') {
         // Attribute variables
         const { attribute, against } = step.roll;
@@ -219,11 +222,23 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
         // Prepare expression
         step.rollBreakdown.expression = makeRollStepExpression(step)/*attDisplay + boonsDisplay + againstDisplay*/;
-
       }
-      /*else if (step.operation === 'damage') {
-        //
-      }*/
+
+      // Prepare Roll Request
+      if (step.operation === 'requestRoll') {
+        // Prepare Roll Request breakdown
+        const valid = [];
+
+        this.targets.valid.forEach(tar => {
+          valid.push({
+            img: tar.img,
+            name: tar.name,
+            roll: step.requestBreakdown.results[tar.id] ? WWRoll.fromData(step.requestBreakdown.results[tar.id]) : null
+          })
+        });
+
+        step.requestBreakdownDisplay = valid;
+      }
 
       // Restrictions
       step.restrictions = Object.entries(CONFIG.WW.AUTOMATION_STEP_RESTRICTIONS).map(([action, label]) => {
@@ -246,6 +261,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     // Prepare targets
     context.needTargets = this.needTargets;
 
+    // Prepare valid targets
     if (this.targets.valid.length) {
       const valid = [];
       
@@ -276,18 +292,15 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       context.validTargets = valid;
     }
 
-    // Prepare valid targets
+    // Prepare invalid targets
     if (this.targets.invalid.length) {
       const invalid = [];
       
       this.targets.invalid.forEach(tar => {
-        // Boons against count
-
         invalid.push({
           img: tar.img,
           name: tar.name
         })
-
       });
 
       context.invalidTargets = invalid;
@@ -320,8 +333,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     await this.activity.resolveStep(this.currentStep);
     this.currentIdx++;
     
-    if (this.currentIdx > this.activity.system.steps.length - 1) this.close();
-    else {
+    if (this.currentIdx > this.activity.system.steps.length - 1) {
+      this.finished = true;
+      this.close();
+    } else {
       await this.render(); // First re-render is need to update the displayed info
       await this.maximize();
       this.render(); // Second re-render is needed to ensure the app's height is reset to "auto"
@@ -426,8 +441,10 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
    * @param {PointerEvent} event - The originating click event
    * @param {HTMLElement} target - the capturing HTML element which defined a [data-action]
   */
-  static #onRequestRolls(event, target) {
-    this.activity.requestRolls(this.currentStep);
+  static async #onRequestRolls(event, target) {
+    await this.activity.requestRolls(this.currentStep);
+
+    this.render();
   }
 
   /* -------------------------------------------- */
@@ -522,7 +539,8 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
   /** @override */
   _onClose(options) {
-    this.#resolvers.resolve(null);
+    // Return finished status
+    this.#resolvers.resolve(this.finished);
 
     // Turn off targeting hook
     Hooks.off('targetToken');

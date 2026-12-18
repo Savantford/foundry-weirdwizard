@@ -843,7 +843,7 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
     options.actor = this;
     const activity = new Activity(options);
     
-    activity.use();
+    return await activity.use();
   }
 
   /* -------------------------------------------- */
