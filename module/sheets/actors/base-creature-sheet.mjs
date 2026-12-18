@@ -613,25 +613,8 @@ export default class WWCreatureSheet extends WWActorSheet {
 
   static #onAttributeUse(event, button) {
     const dataset = Object.assign({}, button.dataset);
-    const attKey = dataset.key;
-    const title = _loc(CONFIG.WW.ATTRIBUTE_ROLLS[attKey]);
-    const activityOptions = {
-      title,
-      message: {
-        icon: CONFIG.WW.ATTRIBUTE_ICONS[attKey],
-        flavor: title,
-        content: ''
-      },
-
-      steps: [{
-        operation: 'roll',
-        roll: {
-          attribute: attKey
-        }
-      }]
-    }
-
-    this.actor.useActivity(activityOptions);
+    
+    this.actor.useAttribute(dataset.key);
   }
 
   /* -------------------------------------------- */

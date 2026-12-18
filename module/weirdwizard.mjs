@@ -65,6 +65,7 @@ import * as utils from './helpers/utils.mjs';
 import { initializeEffectLookups } from './helpers/effect-presets.mjs';
 import { addFormattingOptions } from './helpers/text-editor.mjs';
 import * as migrationsReference from './helpers/migrations.mjs';
+import WWSocketHandler from './helpers/sockets.mjs';
 
 /* -------------------------------------------- */
 /*  Init Hook                                   */
@@ -82,6 +83,9 @@ Hooks.once('init', function () {
   // Add custom constants for configuration.
   CONFIG.WW = WW;
   CONFIG.WW.DEFAULT_ENTRIES = DEFAULT_ENTRIES;
+
+  // Initialize socket handler
+  game.system.socketHandler = new WWSocketHandler();
 
   // Active Effect expiration
   CONFIG.ActiveEffect.expiryAction = 'delete'; // Delete when expired

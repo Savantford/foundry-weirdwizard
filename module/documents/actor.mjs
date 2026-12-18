@@ -837,11 +837,37 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
     }
   }
 
+  /* -------------------------------------------- */
+
   async useActivity(options) {
     options.actor = this;
     const activity = new Activity(options);
     
     activity.use();
+  }
+
+  /* -------------------------------------------- */
+
+  async useAttribute(key) {
+    const title = _loc(CONFIG.WW.ATTRIBUTE_ROLLS[key]);
+
+    const options = {
+      title,
+      message: {
+        icon: CONFIG.WW.ATTRIBUTE_ICONS[key],
+        flavor: title,
+        content: ''
+      },
+
+      steps: [{
+        operation: 'roll',
+        roll: {
+          attribute: key
+        }
+      }]
+    }
+
+    this.useActivity(options);
   }
 
   /* -------------------------------------------- */

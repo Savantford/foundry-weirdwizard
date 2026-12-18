@@ -103,10 +103,10 @@ export class Activity {
             forRangedAttacks: sys.boons.selfRoll.rangedAttacks,
             forSpells: sys.boons.selfRoll.spells,
             fixed: step.roll.boons ?? 0,
-            applyAttack: this.itemProperties.isAttack,
-            applyMeleeAttack: this.itemProperties.isMeleeAttack,
-            applyRangedAttack: this.itemProperties.isRangedAttack,
-            applySpell: this.itemProperties.isSpell,
+            applyAttack: item ? this.itemProperties.isAttack : false,
+            applyMeleeAttack: item ? this.itemProperties.isMeleeAttack : false,
+            applyRangedAttack: item ? this.itemProperties.isRangedAttack : false,
+            applySpell: item ? this.itemProperties.isSpell : false,
             situational: 0
           }
         }
@@ -385,16 +385,16 @@ export class Activity {
    * @param {AutomationStepModel} step
    */
   async requestRolls(step) {
-    console.log(step)
     const { actor, item } = this;
-    const { attribute, against } = step.roll;
-    const { attribute: attributeB, boons: boonsB, flatMod } = step.rollBreakdown;
-
-    await this.setLastTargets(step);
-    const validTargets = this.lastTargets.valid;
+    const { roll, rollBreakdown } = step;
     const activeUsers = game.users.filter(u => u.active).map(u => u.id);
     const users = Object.fromEntries(activeUsers.map(k => [k, []]));
+
+    // Set targets and get valid
+    await this.setLastTargets(step);
+    const validTargets = this.lastTargets.valid;
     
+    // Create roll request query object
     for (const target of validTargets) {
       const token = await fromUuid(target.uuid);
 
@@ -414,7 +414,21 @@ export class Activity {
       users[designated.id].push(target);
     }
 
-    console.log(users)
+    // Query users
+    for (const [userId, targets] of Object.entries(users)) {
+      if (!targets.length) continue;
+      console.log(targets)
+      const user = await game.users.get(userId);
+
+      // Query roll request
+      const rollsArray = await user.query(
+        'weirdwizard',
+        { type: "requestRoll", actorUuid: actor.uuid, itemUuid: item.uuid, targets, roll },
+        { timeout: 30 * 1000 }
+      );
+      console.log(rollsArray)
+      // do something with the roll
+    }
   }
 
   /* -------------------------------------------- */
