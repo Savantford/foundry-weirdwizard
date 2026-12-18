@@ -169,7 +169,7 @@ export function getAutomationStepSummary(step) {
 export function makeRollStepExpression(step, options={}) {
   const { roll, rollBreakdown } = step;
   const { simplified, request } = options;
-
+  
   // Prepare Modifiers
   let attribute = _loc(CONFIG.WW.ROLL_ATTRIBUTES[roll.attribute]);
 
@@ -185,7 +185,8 @@ export function makeRollStepExpression(step, options={}) {
   const boonsAbs = Math.abs(boonsValue);
   let boons = '';
 
-  if (!simplified) {
+  if (!simplified) boons = roll.boons;
+  else {
     if (boonsValue > 1) boons = _loc("WW.Roll.Expression.Boons", { number: boonsAbs });
     else if (boonsValue > 0) boons = _loc("WW.Roll.Expression.Boon", { number: boonsAbs });
     else if (boonsValue < -1) boons = _loc("WW.Roll.Expression.Banes", { number: boonsAbs });
@@ -200,13 +201,14 @@ export function makeRollStepExpression(step, options={}) {
   const expLocs = {
     complete: request ? "WW.Roll.Expression.RequestComplete" : "WW.Roll.Expression.Complete",
     noAgainst: request ? "WW.Roll.Expression.RequestNoAgainst" : "WW.Roll.Expression.NoAgainst",
-    noBoons: request ? "WW.Roll.Expression.RequestNoBoons" : "WW.Roll.Expression.NoBoons"
+    noBoons: request ? "WW.Roll.Expression.RequestNoBoons" : "WW.Roll.Expression.NoBoons",
+    minimal: request ? "WW.Roll.Expression.RequestMinimal" : "WW.Roll.Expression.Minimal",
   }
 
   if (attribute && boons && against) return _loc(expLocs.complete, { attribute, boons, against });
   if (attribute && boons) return _loc(expLocs.noAgainst, { attribute, boons });
   if (attribute && against) return _loc(expLocs.noBoons, { attribute, against });
-  return _loc("WW.Roll.Expression.Minimal", { attribute });
+  return _loc(expLocs.minimal, { attribute });
 }
 
 /**

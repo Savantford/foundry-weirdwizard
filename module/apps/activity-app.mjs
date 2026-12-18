@@ -127,7 +127,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     const steps = context.system.steps;
 
     if (steps && steps.length) for (const [idx, step] of steps.entries()) {
-      if (step.operation === 'roll') {
+      if (step.operation === 'roll' || step.operation === 'requestRoll') {
         // Attribute variables
         const { attribute, against } = step.roll;
         const { flatMod } = step.rollBreakdown;

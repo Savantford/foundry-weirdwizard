@@ -87,7 +87,7 @@ export class Activity {
       step.number = idx + 1;
 
       // Roll
-      if (step.operation === 'roll') {
+      if (step.operation === 'roll' || step.operation === 'requestRoll') {
         const roll = step.roll;
         const attribute = roll.attribute;
         

@@ -1,4 +1,6 @@
 <section class="roll-request">
+  {{log roll}}
+  {{log rollBreakdown}}
   {{#with rollBreakdown}}
   {{!-- Icon Expression --}}
   <div class="icons-expression mb-1">
@@ -59,7 +61,7 @@
   {{/with}}
 
   {{!-- Roll Details Collapsible --}}
-  {{> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs"}}
+  {{!--> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs"--}}
 
   {{!-- Targets Box --}}
   {{#if roll.against}}
