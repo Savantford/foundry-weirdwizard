@@ -376,8 +376,6 @@
 "WW.Roll.Settings": "Roll Settings",
 "WW.Roll.SeeDetails": "See Roll Details",
 "WW.Roll.ForEach": "Roll separately for each target",
-"WW.Roll.Request": "Request Roll",
-"WW.Roll.RequestPlural": "Request Rolls",
 "WW.Roll.AgainstWrn": "Nothing selected to roll against. Please select Defense or an attribute to roll against in the Weapon's Automation & Effects tab.",
 "WW.Roll.Outcome": "Roll Outcome",
 "WW.Roll.Success": "Success",
@@ -396,6 +394,11 @@
 "WW.Roll.FlatHint": "This number will be added to the total roll sum, regardless if there an attribute modifier exists or not.",
 "WW.Roll.Boons": "Boons",
 "WW.Roll.Banes": "Banes",
+
+"WW.Roll.Request.Label": "Request Roll",
+"WW.Roll.Request.Plural": "Request Rolls",
+"WW.Roll.Request.UserDone": "{user} is done rolling.",
+"WW.Roll.Request.UserPending": "{user} is thinking.",
 
 "WW.Roll.Expression.Complete": "Roll {attribute} with {boons} against {against}",
 "WW.Roll.Expression.NoBoons": "Roll {attribute} against {against}",

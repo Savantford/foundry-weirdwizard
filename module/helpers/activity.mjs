@@ -114,7 +114,10 @@ export class Activity {
         if (step.operation === 'requestRoll') {
           step.requestBreakdown = {
             requested: false,
-            results: {}
+            results: {
+              user: null,
+              roll: {}
+            }
           }
         }
       } else if (step.operation === 'damage') {
@@ -390,8 +393,6 @@ export class Activity {
    * @param {AutomationStepModel} step
    */
   async requestRolls(step) {
-    const { actor, item } = this;
-    const { roll } = step;
     const activeUsers = game.users.filter(u => u.active).map(u => u.id);
     const users = Object.fromEntries(activeUsers.map(k => [k, []]));
 
@@ -423,24 +424,57 @@ export class Activity {
 
     // Query users
     const rollRequestResults = validTargets.map(t => t.id);
+    const promises = [];
+    step.requestBreakdown.requested = true;
 
     for (const [userId, targets] of Object.entries(users)) {
       if (!targets.length) continue;
       
       const user = await game.users.get(userId);
 
-      // Query roll request
-      const rollsObj = await user.query(
-        'weirdwizard',
-        { type: "requestRoll", actorUuid: actor.uuid, itemUuid: item.uuid, targets, roll },
-        { timeout: 30 * 1000 }
-      );
+      // Request rolls and register them
+      const query = this.queryPlayer(user, step, targets);
+      promises.push(query);
       
-      foundry.utils.mergeObject(rollRequestResults, rollsObj);
+      // Get roll results array
+      //return targetRolls;
+
+      //foundry.utils.mergeObject(rollRequestResults, query);
+      //console.log('user loop')
     }
-    
-    step.requestBreakdown.requested = true;
-    step.requestBreakdown.results = rollRequestResults;
+
+    const test = await Promise.all(promises);
+    console.log('end of requestRolls', test)
+    //this.doSomething();
+  }
+
+  async queryPlayer(user, step, targets) {
+    // Update designated user display
+    for (const target of targets) {
+      step.requestBreakdown.results[target.id] = {
+        user,
+        roll: null
+      };
+    }
+
+    this.app.render();
+
+    // Process queries
+    for (const target of targets) {
+      // Send query
+      const roll = await user.query(
+        'weirdwizard',
+        { type: "requestRoll", target, roll: step.roll },
+        { timeout: 60 * 1000 }
+      );
+
+      // Record result
+      step.requestBreakdown.results[target.id].roll = roll;
+      
+      this.app.render();
+    }
+
+    ui.notifications.warn(_loc("WW.Roll.Request.UserDone", { user: user.name }));
   }
 
   /* -------------------------------------------- */

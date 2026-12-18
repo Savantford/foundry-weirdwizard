@@ -21,7 +21,7 @@ export default class WWSocketHandler {
   /**
    * Query a user for an attribute or luck roll.
   */
-  static async #requestRoll({ roll, targets }, { timeout }) {
+  static async #requestRoll({ roll, target }, { timeout }) {
     const title = _loc(CONFIG.WW.ATTRIBUTE_ROLLS[roll.attribute]);
 
     const options = {
@@ -38,18 +38,11 @@ export default class WWSocketHandler {
       }]
     }
 
-    // Request rolls and register them
-    const targetRolls = {};
-
-    for (const target of targets) {
-      const token = await fromUuid(target.uuid);
-      const activity = await token.actor.useActivity(options);
+    // Peform activity and send back the rollsArray
+    const token = await fromUuid(target.uuid);
+    const activity = await token.actor.useActivity(options);
       
-      targetRolls[target.id] = activity.steps[0].rollsArray[0];
-    }
-
-    // Get roll results array
-    return targetRolls;
+    return activity.steps[0].rollsArray[0];
   }
 
   /* -------------------------------------------------- */

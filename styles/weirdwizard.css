@@ -5637,6 +5637,7 @@ details.document-card .card-header:hover::after {
   li {
     --breakdown-icon-size: 30px;
     display: flex;
+    align-items: center;
 
     label {
       display: inline-flex;
@@ -5665,6 +5666,18 @@ details.document-card .card-header:hover::after {
       > div:not(.dice-vs).highlight {
         filter: drop-shadow(0 0 2px black);
       }
+    }
+
+    .pending {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid;
+      border-radius: 50%;
+      font-size: 1lh;
+      cursor: help;
     }
   }
 }

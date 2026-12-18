@@ -22,6 +22,9 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     // Minimize related Actor sheet
     if (options.actor) options.actor.sheet.minimize();
 
+    // Register Activity App in the Activity
+    options.app = this;
+
     // Enable token targeting listener
     Hooks.on("targetToken", () => this.debounceRender() );
   }
@@ -228,12 +231,14 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       if (step.operation === 'requestRoll') {
         // Prepare Roll Request breakdown
         const valid = [];
+        const results = step.requestBreakdown.results;
 
         this.targets.valid.forEach(tar => {
           valid.push({
             img: tar.img,
             name: tar.name,
-            roll: step.requestBreakdown.results[tar.id] ? WWRoll.fromData(step.requestBreakdown.results[tar.id]) : null
+            user: results[tar.id]?.user ?? null,
+            roll: results[tar.id]?.roll ? WWRoll.fromData(results[tar.id]?.roll) : null
           })
         });
 
