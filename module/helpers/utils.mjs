@@ -131,6 +131,13 @@ export function getAutomationStepSummary(step) {
       };
     };
 
+    case 'requestRoll': {
+      return {
+        title: makeRollStepExpression(step, { simplified: true, request: true }),
+        subtitle: null
+      };
+    };
+
     case 'placeArea': return {
       title: _loc(CONFIG.WW.AUTOMATION_STEP_OPERATIONS[step.operation]),
       subtitle: areaInfo
@@ -161,11 +168,12 @@ export function getAutomationStepSummary(step) {
 
 export function makeRollStepExpression(step, options={}) {
   const { roll, rollBreakdown } = step;
+  const { simplified, request } = options;
 
   // Prepare Modifiers
   let attribute = _loc(CONFIG.WW.ROLL_ATTRIBUTES[roll.attribute]);
 
-  if (!options.simplified) {
+  if (!simplified) {
     const attMod = rollBreakdown.attribute.mod;
     const flatMod = rollBreakdown.flatMod;
     if (attMod) attribute += ` (${attMod})`;
@@ -177,7 +185,7 @@ export function makeRollStepExpression(step, options={}) {
   const boonsAbs = Math.abs(boonsValue);
   let boons = '';
 
-  if (!options.simplified) {
+  if (!simplified) {
     if (boonsValue > 1) boons = _loc("WW.Roll.Expression.Boons", { number: boonsAbs });
     else if (boonsValue > 0) boons = _loc("WW.Roll.Expression.Boon", { number: boonsAbs });
     else if (boonsValue < -1) boons = _loc("WW.Roll.Expression.Banes", { number: boonsAbs });
@@ -189,9 +197,15 @@ export function makeRollStepExpression(step, options={}) {
   const against = customTn ?? (!!roll.against ? _loc(CONFIG.WW.ROLL_AGAINST[roll.against]) : null);
   
   // Prepare Expression
-  if (attribute && boons && against) return _loc("WW.Roll.Expression.Complete", { attribute, boons, against });
-  if (attribute && boons) return _loc("WW.Roll.Expression.NoAgainst", { attribute, boons });
-  if (attribute && against) return _loc("WW.Roll.Expression.NoBoons", { attribute, against });
+  const expLocs = {
+    complete: request ? "WW.Roll.Expression.RequestComplete" : "WW.Roll.Expression.Complete",
+    noAgainst: request ? "WW.Roll.Expression.RequestNoAgainst" : "WW.Roll.Expression.NoAgainst",
+    noBoons: request ? "WW.Roll.Expression.RequestNoBoons" : "WW.Roll.Expression.NoBoons"
+  }
+
+  if (attribute && boons && against) return _loc(expLocs.complete, { attribute, boons, against });
+  if (attribute && boons) return _loc(expLocs.noAgainst, { attribute, boons });
+  if (attribute && against) return _loc(expLocs.noBoons, { attribute, against });
   return _loc("WW.Roll.Expression.Minimal", { attribute });
 }
 

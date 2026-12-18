@@ -34,13 +34,9 @@
   {{#if (eq operation "target")}}
     {{> "systems/weirdwizard/templates/sheets/items/automation/targeting.hbs"}}
 
-  {{!-- Roll --}}
-  {{else if (eq operation "roll")}}
+  {{!-- Roll / Request Roll --}}
+  {{else if (or (eq operation "roll") (eq operation "requestRoll"))}}
     {{> "systems/weirdwizard/templates/sheets/items/automation/roll.hbs"}}
-
-  {{!-- Request Roll --}}
-  {{else if (eq operation "requestRoll")}}
-    {{!--> "systems/weirdwizard/templates/sheets/items/automation/roll-request.hbs"--}}
 
   {{!-- Area --}}
   {{else if (eq operation "placeArea")}}

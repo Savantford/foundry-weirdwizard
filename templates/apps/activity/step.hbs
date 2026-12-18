@@ -23,9 +23,9 @@
   {{else if (eq operation "roll")}}
     {{> "systems/weirdwizard/templates/apps/activity/steps/roll.hbs"}}
 
-  {{!-- Request Roll --}}
+  {{!-- Roll Request --}}
   {{else if (eq operation "requestRoll")}}
-    {{!--> "systems/weirdwizard/templates/apps/activity/steps/roll-request.hbs"--}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/roll-request.hbs" }}
 
   {{!-- Area --}}
   {{else if (eq operation "placeArea")}}

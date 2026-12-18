@@ -319,7 +319,7 @@ WW.ARMOR_TYPES = {
 WW.AUTOMATION_STEP_OPERATIONS = {
   'target': 'WW.Automation.Operations.TargetTokens',
   'roll': 'WW.Automation.Operations.RollAttribute',
-  'rollRequest': 'WW.Automation.Operations.RequestRoll',
+  'requestRoll': 'WW.Automation.Operations.RequestRoll',
   'placeArea': 'WW.Automation.Operations.PlaceArea',
   'damage': 'WW.Automation.Operations.Damage',
   'heal': 'WW.Automation.Operations.Heal',
@@ -332,7 +332,7 @@ WW.AUTOMATION_STEP_OPERATIONS = {
 WW.AUTOMATION_STEP_ICONS = {
   'target': 'fa-regular fa-bullseye',
   'roll': 'fa-regular fa-dice-d20',
-  'rollRequest': 'fa-solid fa-dice-d20',
+  'requestRoll': 'fa-solid fa-dice-d20',
   'placeArea': 'fa-regular fa-arrows-up-down-left-right',
   'damage': 'fa-regular fa-burst',
   'heal': 'fa-regular fa-staff-snake',
@@ -345,7 +345,7 @@ WW.AUTOMATION_STEP_ICONS = {
 WW.AUTOMATION_STEP_NEXT_LABELS = {
   'target': 'WW.Targeting.UseCurrent',
   'roll': 'WW.Roll.InChat',
-  'rollRequest': 'WW.Automation.Operations.RequestRoll',
+  'requestRoll': 'WW.Automation.Operations.RequestRoll',
   'damage': 'WW.Automation.Operations.Damage',
   'heal': 'WW.Automation.Operations.Heal',
   'healthLose': 'WW.Automation.Operations.HealthLose',
@@ -357,7 +357,7 @@ WW.AUTOMATION_STEP_NEXT_LABELS = {
 WW.AUTOMATION_STEP_NEXT_ICONS = {
   'target': 'fa-solid fa-user-check',
   'roll': 'fa-solid fa-dice',
-  'rollRequest': 'fa-solid fa-bell',
+  'requestRoll': 'fa-solid fa-bell',
   'damage': 'fa-solid fa-burst',
   'heal': 'fa-solid fa-staff-snake',
   'healthLose': 'fa-solid fa-heart-circle-minus',

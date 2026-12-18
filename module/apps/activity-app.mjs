@@ -82,6 +82,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
       templates: [
         'systems/weirdwizard/templates/apps/activity/steps/roll.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/roll-details.hbs',
+        'systems/weirdwizard/templates/apps/activity/steps/roll-request.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/targeting.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs',
         'systems/weirdwizard/templates/apps/activity/steps/area.hbs',
