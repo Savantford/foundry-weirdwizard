@@ -5624,6 +5624,51 @@ details.document-card .card-header:hover::after {
   }
 }
 
+.weirdwizard .roll-breakdown {
+  display: flex;
+  flex-flow: column;
+  gap: 5px;
+  background: var(--background-color-shadow);
+  border: 1px solid var(--purple-dark);
+  border-radius: 5px;
+  padding: 5px;
+  text-align: center;
+
+  li {
+    --breakdown-icon-size: 30px;
+    display: flex;
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      margin-right: auto;
+    }
+
+    img.target-icon {
+      width: var(--breakdown-icon-size);
+      height: auto;
+      border-radius: 50%;
+    }
+
+    .dice-comparison {
+      > div {
+        font-size: var(--font-size-16);
+      }
+
+      > div:not(.dice-vs) {
+        width: var(--breakdown-icon-size);
+        height: var(--breakdown-icon-size);
+      }
+
+      > div:not(.dice-vs).highlight {
+        filter: drop-shadow(0 0 2px black);
+      }
+    }
+  }
+}
+
 /* Damage Roll App (Obsolete?) */
 #roll-damage {
   .damage-input {
@@ -6989,14 +7034,15 @@ p {
   border-image-width: 10px;
 }
 
+.weirdwizard .tint-red,
 .weirdwizard .chat-failure,
-.weirdwizard .red,
 .weirdwizard .forced-icon.failure,
 .weirdwizard .indicator.failure {
   color: #a51700;
   filter: brightness(0) saturate(100%) invert(10%) sepia(91%) saturate(6105%) hue-rotate(20deg) brightness(86%) contrast(100%);
 }
 
+.weirdwizard .tint-green,
 .weirdwizard .chat-success,
 .weirdwizard .forced-icon.success,
 .weirdwizard .indicator.success {

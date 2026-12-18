@@ -398,7 +398,6 @@ export class Activity {
     // Set targets and get valid
     await this.setLastTargets(step);
     const validTargets = this.lastTargets.valid;
-    console.log(validTargets)
     
     if (!validTargets.length) return ui.notifications.warn(_loc('WW.Activity.Target.None'));
     
@@ -423,7 +422,7 @@ export class Activity {
     }
 
     // Query users
-    const rollRequestResults = {};
+    const rollRequestResults = validTargets.map(t => t.id);
 
     for (const [userId, targets] of Object.entries(users)) {
       if (!targets.length) continue;

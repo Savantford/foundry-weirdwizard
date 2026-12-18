@@ -63,9 +63,9 @@
     {{> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-request-status.hbs"}}
   {{else}}
     {{!-- Targets Box --}}
-    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
-
-    {{!-- Request Rolls Button --}}
-    <button data-action="requestRolls">{{localize (ifThen (gt validTargets.size 1) "WW.Roll.Request" "WW.Roll.RequestPlural")}}</button>
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}  
   {{/if}}
+
+  {{!-- Request Rolls Button --}}
+  <button data-action="requestRolls">{{localize (ifThen (gt validTargets.size 1) "WW.Roll.Request" "WW.Roll.RequestPlural")}}</button>
 </section>
