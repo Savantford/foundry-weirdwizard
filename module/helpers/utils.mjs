@@ -185,13 +185,10 @@ export function makeRollStepExpression(step, options={}) {
   const boonsAbs = Math.abs(boonsValue);
   let boons = '';
 
-  if (!simplified) boons = roll.boons;
-  else {
-    if (boonsValue > 1) boons = _loc("WW.Roll.Expression.Boons", { number: boonsAbs });
-    else if (boonsValue > 0) boons = _loc("WW.Roll.Expression.Boon", { number: boonsAbs });
-    else if (boonsValue < -1) boons = _loc("WW.Roll.Expression.Banes", { number: boonsAbs });
-    else if (boonsValue < 0) boons = _loc("WW.Roll.Expression.Bane", { number: boonsAbs });
-  }
+  if (boonsValue > 1) boons = _loc("WW.Roll.Expression.Boons", { number: boonsAbs });
+  else if (boonsValue > 0) boons = _loc("WW.Roll.Expression.Boon", { number: boonsAbs });
+  else if (boonsValue < -1) boons = _loc("WW.Roll.Expression.Banes", { number: boonsAbs });
+  else if (boonsValue < 0) boons = _loc("WW.Roll.Expression.Bane", { number: boonsAbs });
 
   // Prepare Against
   const customTn = rollBreakdown?.against?.customTn;
