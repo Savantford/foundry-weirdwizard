@@ -144,7 +144,7 @@ export class Activity {
 
   get lastResolvedRoll() {
     const step = this.system.steps.find(step => step.resolved && step.operation === "roll");
-    console.log(step?.rollsArray)
+    
     return { step, results: step?.rollsArray ?? null }
   }
 
@@ -152,8 +152,7 @@ export class Activity {
 
   get lastResolvedRollRequest() {
     const step = this.system.steps.find(step => step.resolved && step.operation === "requestRoll");
-    console.log(step)
-
+    
     return { step, breakdown: step?.requestBreakdown ?? null }
   }
 
@@ -418,7 +417,6 @@ export class Activity {
         this.prepareDSN(roll, index);
 
         // Push roll to roll array
-        console.log(roll)
         rollsArray.push(roll);
       }
 
@@ -454,7 +452,6 @@ export class Activity {
 
     // Record final rolls array and send roll message
     step.rollsArray = rollsArray;
-    console.log(step.rollsArray)
     await this.sendRollMessage(step);
   }
 
@@ -679,7 +676,6 @@ export class Activity {
     if (!rollsArray.length) rollsArray.push(await makeRoll());
 
     // Record rolls array
-    console.log(rollsArray)
     step.rollsArray = rollsArray;
     
     // Prepare message data
@@ -717,12 +713,10 @@ export class Activity {
   /* -------------------------------------------- */
 
   validateTarget(step, target) {
-    console.log(this.lastResolvedRoll.results)
     const rolls = this.lastResolvedRoll.results;
     const token = fromUuidSync(target.uuid);
     
     // Add Instant Effects
-    console.log(rolls)
     const roll = rolls.find(x => x.options.target?.uuid === target.uuid);
     if (!roll) return true;
     

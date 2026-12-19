@@ -376,7 +376,6 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
   /* -------------------------------------------- */
 
   async _updateCharOptions(options={}) {
-    console.log('syncing')
     const { event, user } = options;
 
     if (user && user !== game.user.id) return;
