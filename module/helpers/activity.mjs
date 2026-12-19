@@ -144,7 +144,7 @@ export class Activity {
 
   get lastResolvedRoll() {
     const step = this.system.steps.find(step => step.resolved && step.operation === "roll");
-
+    console.log(step?.rollsArray)
     return { step, results: step?.rollsArray ?? null }
   }
 
@@ -418,6 +418,7 @@ export class Activity {
         this.prepareDSN(roll, index);
 
         // Push roll to roll array
+        console.log(roll)
         rollsArray.push(roll);
       }
 
@@ -443,7 +444,7 @@ export class Activity {
         autoFailure
       });
       await roll.evaluate();
-      console.log(roll)
+      
       // Prepare DSN data
       this.prepareDSN(roll, 0);
 
@@ -453,6 +454,7 @@ export class Activity {
 
     // Record final rolls array and send roll message
     step.rollsArray = rollsArray;
+    console.log(step.rollsArray)
     await this.sendRollMessage(step);
   }
 
@@ -527,7 +529,7 @@ export class Activity {
     const messageData = {
       ...message,
       type: 'd20-roll',
-      rolls: step.rollsArray,
+      rolls: [...step.rollsArray],
       speaker: game.weirdwizard.utils.getSpeaker({ actor }),
       sound: CONFIG.sounds.dice,
       'flags.weirdwizard': {
@@ -619,7 +621,7 @@ export class Activity {
         { type: "requestRoll", target, roll: step.roll },
         { timeout: 60 * 1000 }
       );
-      console.log(roll)
+      
       // Record result
       step.requestBreakdown.results[target.id].roll = roll;
       

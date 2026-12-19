@@ -44,7 +44,7 @@ export default class WWSocketHandler {
     const token = await fromUuid(target.uuid);
     const activity = await token.actor.useActivity(options);
 
-    // Rebuild Roll instance from JSON and send back
-    return WWRoll.fromJSON(activity.steps[0].rollsArray[0]);
+    // Send Roll instance back to the original Activity
+    return activity.steps[0].rollsArray[0];
   }
 }
