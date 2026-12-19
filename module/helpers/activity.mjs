@@ -66,7 +66,6 @@ export class Activity {
       actor, item,
       token: item?.inferToken ?? actor?.inferToken,
       lastTargets: { all: [], valid: [], invalid: [] },
-      lastRollsArray: [],
       skipApp: args.skipApp ?? !!(args.noRoll && args.noTargeting && args.noArea)
     })
 
@@ -114,10 +113,7 @@ export class Activity {
         if (step.operation === 'requestRoll') {
           step.requestBreakdown = {
             requested: false,
-            results: {
-              user: null,
-              roll: {}
-            }
+            results: {}
           }
         }
       } else if (step.operation === 'damage') {
@@ -140,6 +136,25 @@ export class Activity {
         this.updateDamageExpression(step);
       }
     }
+  }
+
+  /* -------------------------------------------- */
+  /*  Getters                                     */
+  /* -------------------------------------------- */
+
+  get lastResolvedRoll() {
+    const step = this.system.steps.find(step => step.resolved && step.operation === "roll");
+
+    return { step, results: step?.rollsArray ?? null }
+  }
+
+  /* -------------------------------------------- */
+
+  get lastResolvedRollRequest() {
+    const step = this.system.steps.find(step => step.resolved && step.operation === "requestRoll");
+    console.log(step)
+
+    return { step, breakdown: step?.requestBreakdown ?? null }
   }
 
   /* -------------------------------------------- */
@@ -202,10 +217,12 @@ export class Activity {
   /* -------------------------------------------- */
 
   async resolveStep(step) {
+    step.resolved = true;
+
     switch (step.operation) {
       case 'target': await this.setLastTargets(step); break;
       case 'roll': await this.rollDice(step); break;
-      case 'requestRoll': //await this.wrapRequestedRolls(step); break;
+      case 'requestRoll': break; // Skip
       case 'damage':
       case 'heal':
       case 'healthLose':
@@ -214,8 +231,6 @@ export class Activity {
       //case 'activeEffect': await this.resolveActiveEffect(step); break;
       default: break;
     }
-    
-    step.resolved = true;
   }
 
   /* -------------------------------------------- */
@@ -381,7 +396,6 @@ export class Activity {
 
     // Add rolls array to step and last rolls array
     step.rollsArray = rollsArray;
-    this.lastRollsArray = rollsArray;
 
     await this.sendMessage();
   }
@@ -407,15 +421,14 @@ export class Activity {
       const token = await fromUuid(target.uuid);
 
       const checkUser = user => {
-        const u = game.user;
+        if (!game.user.active) return false;
         
-        if (!u.active) return false;
-        
+        // Check conditions
         if (user.character === token.actor) return true;
         if (token.testUserPermission(user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)) return true;
-        else if (user.isActiveGM) return true;
-        else if (user.isGM) return true;
-        else false;
+        if (user.isActiveGM) return true;
+        if (user.isGM) return true;
+        return false;
       }
 
       const designated = game.users.getDesignatedUser(checkUser);
@@ -423,7 +436,6 @@ export class Activity {
     }
 
     // Query users
-    const rollRequestResults = validTargets.map(t => t.id);
     const promises = [];
     step.requestBreakdown.requested = true;
 
@@ -433,22 +445,18 @@ export class Activity {
       const user = await game.users.get(userId);
 
       // Request rolls and register them
-      const query = this.queryPlayer(user, step, targets);
-      promises.push(query);
-      
-      // Get roll results array
-      //return targetRolls;
-
-      //foundry.utils.mergeObject(rollRequestResults, query);
-      //console.log('user loop')
+      const query = await this.queryUser(user, step, targets);
+      //promises.push(query);
     }
 
-    const test = await Promise.all(promises);
-    console.log('end of requestRolls', test)
-    //this.doSomething();
+    //const test = await Promise.all(promises);
+    //this.lastRollRequestBreakdown = test;
+    ui.notifications.info(_loc("WW.Roll.Request.AllDone"));
   }
 
-  async queryPlayer(user, step, targets) {
+  /* -------------------------------------------- */
+
+  async queryUser(user, step, targets) {
     // Update designated user display
     for (const target of targets) {
       step.requestBreakdown.results[target.id] = {
@@ -467,14 +475,14 @@ export class Activity {
         { type: "requestRoll", target, roll: step.roll },
         { timeout: 60 * 1000 }
       );
-
+      console.log(roll)
       // Record result
       step.requestBreakdown.results[target.id].roll = roll;
       
       this.app.render();
     }
 
-    ui.notifications.warn(_loc("WW.Roll.Request.UserDone", { user: user.name }));
+    ui.notifications.info(_loc("WW.Roll.Request.UserDone", { user: user.name }));
   }
 
   /* -------------------------------------------- */
@@ -504,7 +512,7 @@ export class Activity {
     
     // Prepare rolls array
     const rollsArray = [];
-    const rolls = this.lastRollsArray;
+    const rolls = this.lastResolvedRoll.results;
 
     const makeRoll = async target => await new WWRoll(data.value, actor.getRollData(), {
       template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
@@ -523,6 +531,7 @@ export class Activity {
     if (!rollsArray.length) rollsArray.push(await makeRoll());
 
     // Record rolls array
+    console.log(rollsArray)
     step.rollsArray = rollsArray;
     
     // Prepare message data
@@ -560,7 +569,7 @@ export class Activity {
   /* -------------------------------------------- */
 
   validateTarget(step, target) {
-    const rolls = this.lastRollsArray;
+    const rolls = this.lastResolvedRoll.results;
     const token = fromUuidSync(target.uuid);
     
     // Add Instant Effects
@@ -589,13 +598,13 @@ export class Activity {
    * Create a Chat Message for an Activity.
    */
   async sendMessage() {
-    const { actor, item, lastRollsArray: rollsArray=[] } = this;
+    const { actor, item } = this;
     const message = this.system.message;
     
     const messageData = {
       ...message,
       type: 'd20-roll',
-      rolls: [...rollsArray],
+      rolls: this.lastResolvedRoll.results,
       speaker: game.weirdwizard.utils.getSpeaker({ actor }),
       sound: CONFIG.sounds.dice,
       'flags.weirdwizard': {

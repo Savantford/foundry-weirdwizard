@@ -345,7 +345,7 @@ WW.AUTOMATION_STEP_ICONS = {
 WW.AUTOMATION_STEP_NEXT_LABELS = {
   'target': 'WW.Targeting.UseCurrent',
   'roll': 'WW.Roll.InChat',
-  'requestRoll': 'WW.Roll.Request.UseResults',
+  'requestRoll': 'WW.Roll.Request.ConfirmResults',
   'damage': 'WW.Automation.Operations.Damage',
   'heal': 'WW.Automation.Operations.Heal',
   'healthLose': 'WW.Automation.Operations.HealthLose',

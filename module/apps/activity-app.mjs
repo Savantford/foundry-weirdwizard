@@ -118,6 +118,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   /* -------------------------------------------- */
 
   async _prepareContext(options = {}) {
+    //console.log(this.activity.lastResolvedRollRequest)
     const fields = (new AutomationStepModel).schema.fields;
     const context = {
       ...await super._prepareContext(options),
@@ -232,13 +233,17 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         // Prepare Roll Request breakdown
         const valid = [];
         const results = step.requestBreakdown.results;
-
+        //console.log(results)
+        
         this.targets.valid.forEach(tar => {
+          const targetResults = results?.[tar.id];
+          const roll = targetResults ? targetResults.roll : null;
+          console.log(roll)
           valid.push({
             img: tar.img,
             name: tar.name,
-            user: results[tar.id]?.user ?? null,
-            roll: results[tar.id]?.roll ? WWRoll.fromData(results[tar.id]?.roll) : null
+            user: targetResults?.user ?? null,
+            roll: roll ? WWRoll.fromData(roll) : null
           })
         });
 
