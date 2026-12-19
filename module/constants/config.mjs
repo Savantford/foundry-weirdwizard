@@ -368,18 +368,28 @@ WW.AUTOMATION_STEP_NEXT_ICONS = {
 
 WW.AUTOMATION_STEP_CONDITIONS = {
   '': 'WW.Automation.Condition.None',
+
   'rollSuccess': 'WW.Automation.Condition.RollSuccess',
-  'rollCriticalSuccess': 'WW.Automation.Condition.RollCriticalSuccess',
   'rollFailure': 'WW.Automation.Condition.RollFailure',
+  'rollCriticalSuccess': 'WW.Automation.Condition.RollCriticalSuccess',
   'rollCriticalFailure': 'WW.Automation.Condition.RollCriticalFailure',
-  'none': 'test'
+
+  'rollRequestFailure': 'WW.Automation.Condition.RollRequestFailure',
+  'rollRequestSuccess': 'WW.Automation.Condition.RollRequestSuccess',
+  'rollRequestCriticalFailure': 'WW.Automation.Condition.RollRequestCriticalFailure',
+  'rollRequestCriticalSuccess': 'WW.Automation.Condition.RollRequestCriticalSuccess',
 }
 
 WW.AUTOMATION_STEP_CONDITION_ICONS = {
   'rollSuccess': 'fa-solid fa-check color-green',
   'rollCriticalSuccess': 'fa-solid fa-check-double color-green',
-  'rollFailure': 'fa-solid fa-x color-red',
-  'rollCriticalFailure': 'fa-solid fa-skull color-red'
+  'rollFailure': 'fa-solid fa-xmark color-red',
+  'rollCriticalFailure': 'fa-solid fa-skull-crossbones color-red',
+
+  'rollRequestFailure': 'fa-solid fa-xmark color-red',
+  'rollRequestSuccess': 'fa-solid fa-check color-green',
+  'rollRequestCriticalFailure': 'fa-solid fa-skull-crossbones color-red',
+  'rollRequestCriticalSuccess': 'fa-solid fa-check-double color-green',
 }
 
 WW.AUTOMATION_STEP_RESTRICTIONS = {

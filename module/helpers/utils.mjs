@@ -111,8 +111,12 @@ export function getAutomationStepSummary(step) {
   }
 
   const areaInfo = `${areaDetails[area.shape]} within ${targeting.range} yards`;
+  const extraIcon = step.condition.includes('rollRequest') ? `<i class="fa-solid fa-bell info" data-tooltip="WW.Roll.Request.Term"></i>`
+    : step.condition.includes('roll') ? `<i class="fa-regular fa-dice-d20 info" data-tooltip="WW.Roll.Label"></i>`
+    : null;
   const conditionIcon = step.condition
-    ? `<i class="${CONFIG.WW.AUTOMATION_STEP_CONDITION_ICONS[step.condition]} info" data-tooltip-text="${_loc(CONFIG.WW.AUTOMATION_STEP_CONDITIONS[step.condition])}"></i>`
+    ? `${extraIcon} <i class="${CONFIG.WW.AUTOMATION_STEP_CONDITION_ICONS[step.condition]} info"
+      data-tooltip="${CONFIG.WW.AUTOMATION_STEP_CONDITIONS[step.condition]}"></i>`
     : '';
 
   switch (step.operation) {

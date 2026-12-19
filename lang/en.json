@@ -318,10 +318,16 @@
 
 "WW.Automation.Condition.Label": "Condition",
 "WW.Automation.Condition.None": "None",
+
 "WW.Automation.Condition.RollSuccess": "Roll - Success",
-"WW.Automation.Condition.RollCriticalSuccess": "Roll - Critical Success",
 "WW.Automation.Condition.RollFailure": "Roll - Failure",
+"WW.Automation.Condition.RollCriticalSuccess": "Roll - Critical Success",
 "WW.Automation.Condition.RollCriticalFailure": "Roll - Critical Failure",
+
+"WW.Automation.Condition.RollRequestFailure": "Roll Request - Failure",
+"WW.Automation.Condition.RollRequestSuccess": "Roll Request - Success",
+"WW.Automation.Condition.RollRequestCriticalFailure": "Roll Request - Critical Failure",
+"WW.Automation.Condition.RollRequestCriticalSuccess": "Roll Request - Critical Success",
 
 "WW.Item.Area.Label": "Area",
 "WW.Item.Area.Settings": "Area Settings",
@@ -397,6 +403,7 @@
 
 "WW.Roll.Request.Label": "Request Roll",
 "WW.Roll.Request.Plural": "Request Rolls",
+"WW.Roll.Request.Term": "Roll Request",
 "WW.Roll.Request.UserDone": "{user} is done rolling.",
 "WW.Roll.Request.UserPending": "{user} is thinking.",
 "WW.Roll.Request.AllDone": "Roll requests are done!",
