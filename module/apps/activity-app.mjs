@@ -237,13 +237,12 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         
         this.targets.valid.forEach(tar => {
           const targetResults = results?.[tar.id];
-          const roll = targetResults ? targetResults.roll : null;
-          console.log(roll)
+
           valid.push({
             img: tar.img,
             name: tar.name,
             user: targetResults?.user ?? null,
-            roll: roll ? WWRoll.fromData(roll) : null
+            roll: targetResults?.roll ? WWRoll.fromData(targetResults?.roll) : null
           })
         });
 

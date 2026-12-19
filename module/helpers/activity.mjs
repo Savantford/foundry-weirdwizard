@@ -161,6 +161,42 @@ export class Activity {
   /*  Methods                                     */
   /* -------------------------------------------- */
 
+  updateDamageExpression(step) {
+    const { applyVersatileBonus, applyAttackDice, applyAttackMod, otherDice, otherMod, usedBonusDamage } = step.instant;
+    const { isAttack, isBrutal } = this.itemProperties;
+    let diceCount = 0;
+    
+    if (applyVersatileBonus) diceCount += 1;
+    if (applyAttackDice) diceCount += this.actor ? this.actor.system.extraDamage.attacks.dice : 0;
+    if (otherDice) diceCount += otherDice;
+
+    // Count extra damage modifier
+    let modCount = 0;
+
+    if (applyAttackMod) modCount += this.actor ? this.actor.system.extraDamage.attacks.mod : 0;
+    if (otherMod) modCount += otherMod;
+
+    // Create final dice expression
+    const addDice = function (value, exp) {
+      const prefix = exp ? ' + ' : '';
+      return prefix + value + 'd6';
+    }
+
+    let exp = step.instant.value;
+    if (isAttack && usedBonusDamage) exp += addDice(usedBonusDamage, exp);
+    if (diceCount) exp += addDice(diceCount, exp);
+    if (modCount) exp += (exp ? ' + ' : '') + modCount;
+
+    // Apply Brutal reroll 1 indicator
+    if (isBrutal) exp = exp.replaceAll('d6', 'd6r1');
+
+    // Display final expression
+    step.instant.expression = exp;
+    //parent.querySelector('.roll-expression').innerHTML = this.finalExp;
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * Handle the use of an Activity.
    * @param {ActivityOptions} options
@@ -197,6 +233,7 @@ export class Activity {
       }*/
     } else { // Open Activity app
       const appFinished = await ActivityApp.wait(this);
+      
       cancel = !appFinished;
     }
 
@@ -217,8 +254,6 @@ export class Activity {
   /* -------------------------------------------- */
 
   async resolveStep(step) {
-    step.resolved = true;
-
     switch (step.operation) {
       case 'target': await this.setLastTargets(step); break;
       case 'roll': await this.rollDice(step); break;
@@ -231,6 +266,8 @@ export class Activity {
       //case 'activeEffect': await this.resolveActiveEffect(step); break;
       default: break;
     }
+
+    step.resolved = true;
   }
 
   /* -------------------------------------------- */
@@ -241,40 +278,60 @@ export class Activity {
 
   /* -------------------------------------------- */
 
-  updateDamageExpression(step) {
-    const { applyVersatileBonus, applyAttackDice, applyAttackMod, otherDice, otherMod, usedBonusDamage } = step.instant;
-    const { isAttack, isBrutal } = this.itemProperties;
-    let diceCount = 0;
-    
-    if (applyVersatileBonus) diceCount += 1;
-    if (applyAttackDice) diceCount += this.actor ? this.actor.system.extraDamage.attacks.dice : 0;
-    if (otherDice) diceCount += otherDice;
+  getTargets(step) {
+    const all = [], valid = [], invalid = [];
+    const restriction = step.restriction ?? 'any';
 
-    // Count extra damage modifier
-    let modCount = 0;
-
-    if (applyAttackMod) modCount += this.actor ? this.actor.system.extraDamage.attacks.mod : 0;
-    if (otherMod) modCount += otherMod;
-
-    // Create final dice expression
-    const addDice = function (value, exp) {
-      const prefix = exp ? ' + ' : '';
-      return prefix + value + 'd6';
+    // Validate disposition
+    function validateDispo(tokenDispo) {
+      if (restriction === 'allies' && tokenDispo === 1) return true;
+      else if (restriction === 'enemies' && tokenDispo === -1) return true;
+      else if (restriction === 'any') return true;
+      else return false;
     }
 
-    let exp = step.instant.value;
-    if (isAttack && usedBonusDamage) exp += addDice(usedBonusDamage, exp);
-    if (diceCount) exp += addDice(diceCount, exp);
-    if (modCount) exp += (exp ? ' + ' : '') + modCount;
+    // If Targeting Method is Self, infer token and target it
+    const item = this.item;
+    if (item?.system?.targeting?.method === 'self' && item?.inferToken) canvas.tokens.setTargets([item.inferToken.object.id]);
 
-    // Apply Brutal reroll 1 indicator
-    if (isBrutal) exp = exp.replaceAll('d6', 'd6r1');
+    // Loop through targets
+    game.user.targets.forEach(target => {
+      const tokenDoc = target.document;
+      const actor = tokenDoc.actor;
+      const sys = actor?.system;
 
-    // Display final expression
-    step.instant.expression = exp;
-    //parent.querySelector('.roll-expression').innerHTML = this.finalExp;
+      // Prepare shared actor data
+      const targetData = {
+        id: target.id,
+        uuid: tokenDoc.uuid,
+        img: tokenDoc.texture.src,
+        name: game.weirdwizard.utils.getAlias({ token: tokenDoc, actor: actor }),
+        dispostion: tokenDoc.disposition,
+        isCreature: actor.type === 'character' || actor.type === 'npc'
+      };
+
+      // Add Creature specific data
+      if (targetData.isCreature) foundry.utils.mergeObject(targetData, {
+        attributes: sys.attributes,
+        defense: sys.stats.defense.total,
+        againstNo: step.roll.against === 'def' ? sys.stats.defense.total : (step.roll.against ? sys.attributes[step.roll.against]?.value : null),
+        boons: sys.boons.selfRoll,
+        boonsAgainst: sys.boons.against,
+        autoSuccessAgainst: sys.autoSuccess.against
+      })
+
+      // Push to correct arrays
+      all.push(targetData);
+
+      if (targetData.isCreature && validateDispo(tokenDoc.disposition)) valid.push(targetData);
+      else invalid.push(targetData);
+    });
+
+    return { all, valid, invalid };
   }
 
+  /* -------------------------------------------- */
+  /*  Attribute & Luck Roll Resolution            */
   /* -------------------------------------------- */
 
   /**
@@ -386,7 +443,7 @@ export class Activity {
         autoFailure
       });
       await roll.evaluate();
-
+      console.log(roll)
       // Prepare DSN data
       this.prepareDSN(roll, 0);
 
@@ -394,12 +451,99 @@ export class Activity {
       rollsArray.push(roll);
     }
 
-    // Add rolls array to step and last rolls array
+    // Record final rolls array and send roll message
     step.rollsArray = rollsArray;
-
-    await this.sendMessage();
+    await this.sendRollMessage(step);
   }
 
+  /* -------------------------------------------- */
+
+  prepareDSN(roll, index) {
+    for (let i = 0; i < roll.dice.length; i++) {
+      roll.dice[i].options.rollOrder = index;
+
+      const exp = roll.dice[i].expression;
+      if (exp.includes('d20')) {
+        roll.dice[i].options.appearance = {
+          colorset: 'wwd20',
+          texture: 'stars',
+          material: 'metal',
+          font: 'Amiri',
+          foreground: '#FFAE00', // Label Color
+          background: "#AE00FF", // Dice Color
+          outline: '#FF7B00',
+          edge: '#FFAE00',
+          material: 'metal',
+          font: 'Amiri',
+          default: true
+        };
+      }
+
+      if (exp.includes('d6')) {
+        const sub = roll.formula.substring(0, roll.formula.indexOf(exp)).trim();
+        const sign = sub.slice(-1);
+
+        if (sign === '+') { // Boon dice
+          roll.dice[i].options.appearance = {
+            colorset: 'wwboon',
+            texture: 'stars',
+            material: 'metal',
+            font: 'Amiri',
+            foreground: '#FFAE00', // Label Color
+            background: "#4394FE", // Dice Color
+            outline: '#FF7B00',
+            edge: '#FFAE00',
+            material: 'metal',
+            font: 'Amiri'
+          };
+
+        } else if (sign === '-') { // Bane dice
+          roll.dice[i].options.appearance = {
+            colorset: 'wwbane',
+            texture: 'stars',
+            material: 'metal',
+            font: 'Amiri',
+            foreground: '#FFAE00', // Label Color
+            background: "#C70000", // Dice Color
+            outline: '#FF7B00',
+            edge: '#FFAE00',
+            material: 'metal',
+            font: 'Amiri'
+          };
+        }
+      }
+    }
+  }
+
+  /* -------------------------------------------- */
+  
+  /**
+   * Create a Chat Message for a Roll Step.
+   */
+  async sendRollMessage(step) {
+    const { actor, item } = this;
+    const message = this.system.message;
+    
+    const messageData = {
+      ...message,
+      type: 'd20-roll',
+      rolls: step.rollsArray,
+      speaker: game.weirdwizard.utils.getSpeaker({ actor }),
+      sound: CONFIG.sounds.dice,
+      'flags.weirdwizard': {
+        icon: message.icon ?? (item?.img ?? null),
+        item: item?.uuid,
+        emptyContent: !message.content ?? true
+      }
+    }
+    
+    // Apply roll mode and send to chat
+    await ChatMessage.applyMode(messageData, game.settings.get('core', 'messageMode'));
+    await ChatMessage.create(messageData);
+  }
+
+  /* -------------------------------------------- */
+  /*  Roll Request Resolution                     */
   /* -------------------------------------------- */
 
   /**
@@ -486,6 +630,8 @@ export class Activity {
   }
 
   /* -------------------------------------------- */
+  /*  Instant Effect & Affliction Resolution      */
+  /* -------------------------------------------- */
 
   async resolveInstantEffect(step) {
     const { actor, item } = this;
@@ -569,10 +715,12 @@ export class Activity {
   /* -------------------------------------------- */
 
   validateTarget(step, target) {
+    console.log(this.lastResolvedRoll.results)
     const rolls = this.lastResolvedRoll.results;
     const token = fromUuidSync(target.uuid);
     
     // Add Instant Effects
+    console.log(rolls)
     const roll = rolls.find(x => x.options.target?.uuid === target.uuid);
     if (!roll) return true;
     
@@ -593,145 +741,7 @@ export class Activity {
   }
 
   /* -------------------------------------------- */
-  
-  /**
-   * Create a Chat Message for an Activity.
-   */
-  async sendMessage() {
-    const { actor, item } = this;
-    const message = this.system.message;
-    
-    const messageData = {
-      ...message,
-      type: 'd20-roll',
-      rolls: this.lastResolvedRoll.results,
-      speaker: game.weirdwizard.utils.getSpeaker({ actor }),
-      sound: CONFIG.sounds.dice,
-      'flags.weirdwizard': {
-        icon: message.icon ?? (item?.img ?? null),
-        item: item?.uuid,
-        emptyContent: !message.content ?? true
-      }
-    }
-    
-    // Apply roll mode and send to chat
-    await ChatMessage.applyMode(messageData, game.settings.get('core', 'messageMode'));
-    await ChatMessage.create(messageData);
-  }
-  
-  /* -------------------------------------------- */
-
-  prepareDSN(roll, index) {
-    for (let i = 0; i < roll.dice.length; i++) {
-      roll.dice[i].options.rollOrder = index;
-
-      const exp = roll.dice[i].expression;
-      if (exp.includes('d20')) {
-        roll.dice[i].options.appearance = {
-          colorset: 'wwd20',
-          texture: 'stars',
-          material: 'metal',
-          font: 'Amiri',
-          foreground: '#FFAE00', // Label Color
-          background: "#AE00FF", // Dice Color
-          outline: '#FF7B00',
-          edge: '#FFAE00',
-          material: 'metal',
-          font: 'Amiri',
-          default: true
-        };
-      }
-
-      if (exp.includes('d6')) {
-        const sub = roll.formula.substring(0, roll.formula.indexOf(exp)).trim();
-        const sign = sub.slice(-1);
-
-        if (sign === '+') { // Boon dice
-          roll.dice[i].options.appearance = {
-            colorset: 'wwboon',
-            texture: 'stars',
-            material: 'metal',
-            font: 'Amiri',
-            foreground: '#FFAE00', // Label Color
-            background: "#4394FE", // Dice Color
-            outline: '#FF7B00',
-            edge: '#FFAE00',
-            material: 'metal',
-            font: 'Amiri'
-          };
-
-        } else if (sign === '-') { // Bane dice
-          roll.dice[i].options.appearance = {
-            colorset: 'wwbane',
-            texture: 'stars',
-            material: 'metal',
-            font: 'Amiri',
-            foreground: '#FFAE00', // Label Color
-            background: "#C70000", // Dice Color
-            outline: '#FF7B00',
-            edge: '#FFAE00',
-            material: 'metal',
-            font: 'Amiri'
-          };
-        }
-      }
-    }
-  }
-
-  /* -------------------------------------------- */
-
-  getTargets(step) {
-    const all = [], valid = [], invalid = [];
-    const restriction = step.restriction ?? 'any';
-
-    // Validate disposition
-    function validateDispo(tokenDispo) {
-      if (restriction === 'allies' && tokenDispo === 1) return true;
-      else if (restriction === 'enemies' && tokenDispo === -1) return true;
-      else if (restriction === 'any') return true;
-      else return false;
-    }
-
-    // If Targeting Method is Self, infer token and target it
-    const item = this.item;
-    if (item?.system?.targeting?.method === 'self' && item?.inferToken) canvas.tokens.setTargets([item.inferToken.object.id]);
-
-    // Loop through targets
-    game.user.targets.forEach(target => {
-      const tokenDoc = target.document;
-      const actor = tokenDoc.actor;
-      const sys = actor?.system;
-
-      // Prepare shared actor data
-      const targetData = {
-        id: target.id,
-        uuid: tokenDoc.uuid,
-        img: tokenDoc.texture.src,
-        name: game.weirdwizard.utils.getAlias({ token: tokenDoc, actor: actor }),
-        dispostion: tokenDoc.disposition,
-        isCreature: actor.type === 'character' || actor.type === 'npc'
-      };
-
-      // Add Creature specific data
-      if (targetData.isCreature) foundry.utils.mergeObject(targetData, {
-        attributes: sys.attributes,
-        defense: sys.stats.defense.total,
-        againstNo: step.roll.against === 'def' ? sys.stats.defense.total : (step.roll.against ? sys.attributes[step.roll.against]?.value : null),
-        boons: sys.boons.selfRoll,
-        boonsAgainst: sys.boons.against,
-        autoSuccessAgainst: sys.autoSuccess.against
-      })
-
-      // Push to correct arrays
-      all.push(targetData);
-
-      if (targetData.isCreature && validateDispo(tokenDoc.disposition)) valid.push(targetData);
-      else invalid.push(targetData);
-    });
-
-    return { all, valid, invalid };
-  }
-
+  /*  OBSOLETE?                                   */
   /* -------------------------------------------- */
 
   getActiveEffects() {
@@ -765,7 +775,7 @@ export class Activity {
 
   /* -------------------------------------------- */
 
-  getInstantEffects() { // Obsolete?
+  getInstantEffects() {
     const effs = {
       onUse: [],
       onSuccess: [],

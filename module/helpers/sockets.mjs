@@ -1,3 +1,5 @@
+import WWRoll from "../dice/roll.mjs";
+
 export default class WWSocketHandler {
   constructor() {
     this.#registerQueries();
@@ -38,11 +40,11 @@ export default class WWSocketHandler {
       }]
     }
 
-    // Peform activity and send back the rollsArray
+    // Peform activity
     const token = await fromUuid(target.uuid);
     const activity = await token.actor.useActivity(options);
-    console.log(activity)
-    console.log(activity.steps[0].rollsArray[0])
-    return activity.steps[0].rollsArray[0];
+
+    // Rebuild Roll instance from JSON and send back
+    return WWRoll.fromJSON(activity.steps[0].rollsArray[0]);
   }
 }
