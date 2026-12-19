@@ -399,6 +399,7 @@
 "WW.Roll.Request.Plural": "Request Rolls",
 "WW.Roll.Request.UserDone": "{user} is done rolling.",
 "WW.Roll.Request.UserPending": "{user} is thinking.",
+"WW.Roll.Request.UseResults": "Use rolled results",
 
 "WW.Roll.Expression.Complete": "Roll {attribute} with {boons} against {against}",
 "WW.Roll.Expression.NoBoons": "Roll {attribute} against {against}",

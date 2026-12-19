@@ -345,7 +345,7 @@ WW.AUTOMATION_STEP_ICONS = {
 WW.AUTOMATION_STEP_NEXT_LABELS = {
   'target': 'WW.Targeting.UseCurrent',
   'roll': 'WW.Roll.InChat',
-  'requestRoll': 'WW.Automation.Operations.RequestRoll',
+  'requestRoll': 'WW.Roll.Request.UseResults',
   'damage': 'WW.Automation.Operations.Damage',
   'heal': 'WW.Automation.Operations.Heal',
   'healthLose': 'WW.Automation.Operations.HealthLose',
@@ -357,7 +357,7 @@ WW.AUTOMATION_STEP_NEXT_LABELS = {
 WW.AUTOMATION_STEP_NEXT_ICONS = {
   'target': 'fa-solid fa-user-check',
   'roll': 'fa-solid fa-dice',
-  'requestRoll': 'fa-solid fa-bell',
+  'requestRoll': 'fa-solid fa-list-check',
   'damage': 'fa-solid fa-burst',
   'heal': 'fa-solid fa-staff-snake',
   'healthLose': 'fa-solid fa-heart-circle-minus',

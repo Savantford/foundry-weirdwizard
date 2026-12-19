@@ -67,5 +67,9 @@
   {{/if}}
 
   {{!-- Request Rolls Button --}}
-  <button data-action="requestRolls">{{localize (ifThen (gt validTargets.size 1) "WW.Roll.Request.Label" "WW.Roll.Request.Plural")}}</button>
+  <button data-action="requestRolls">
+    <i class="fa-solid fa-bell"></i>
+
+    {{localize (ifThen (gt validTargets.size 1) "WW.Roll.Request.Label" "WW.Roll.Request.Plural")}}
+  </button>
 </section>
