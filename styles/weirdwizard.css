@@ -5531,6 +5531,10 @@ details.document-card .card-header:hover::after {
           }
         }
       }
+
+      .damage-details {
+        margin-top: 0;
+      }
     }
   }
 
@@ -5612,6 +5616,22 @@ details.document-card .card-header:hover::after {
       .boons-display {
         text-align: center;
         width: 30px;
+      }
+    }
+
+    .instant-effect {
+      input[type=text],
+      input[type=number] {
+        padding: 0;
+      }
+
+      input[type=text] {
+        max-width: 7ch;
+        text-align: right;
+      }
+
+      input[type=number] {
+        max-width: 3ch;
       }
     }
   }

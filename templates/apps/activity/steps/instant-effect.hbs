@@ -1,23 +1,33 @@
 <div class="instant-effect">
+  {{#unless (eq operation "damage")}}
   <div class="stat-row">
     {{!-- Value --}}
-    {{#unless (eq operation "damage")}}
     <span class="stat-inline">
       <label>{{localize "WW.InstantEffect.Value"}}:</label>
 
       {{formInput @root.fields.instant.fields.value name=(concat "steps." index ".instant.value") value=instant.value}}
     </span>
-    {{/unless}}
     
+  </div>
+  {{/unless}}
+
+  {{!-- Damage Fields --}}
+  {{#if (eq operation "damage")}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/damage-details.hbs"}}
+  {{/if}}
+
+  {{!-- Filters --}}
+  <h6 class="mt-2">{{localize "WW.Automation.Condition.AndRestriction"}}</h6>
+  
+  {{!-- Filter Row --}}
+  <div class="stat-row mb-1">
     {{!-- Condition --}}
     <span class="stat-inline">
-      <label>{{localize "WW.Automation.Condition.Label"}}:</label>
-
       {{formInput @root.fields.condition name=(concat "steps." index ".condition") value=condition localize=true blank=false}}
     </span>
 
     {{!-- Restriction --}}
-    <div class="split-button targeting-restriction mt-1">
+    <div class="split-button targeting-restriction">
       {{#each restrictions as |restriction|}}
       <button type="button" class="ui-control" data-action="targetingRestriction"
         data-restriction="{{ restriction.action }}" aria-pressed="{{ restriction.active }}">
@@ -27,8 +37,12 @@
     </div>
   </div>
 
-  {{!-- Damage Fields --}}
-  {{#if (eq operation "damage")}}
-    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/damage-details.hbs"}}
+  {{!-- Last Resolved Rolls --}}
+  {{#if (and condition requestBreakdownDisplay)}}
+    {{!-- Roll Request Status --}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-request-status.hbs"}}
+  {{else if (and condition targetBreakdownDisplay)}}
+    {{!-- Targets Box --}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
   {{/if}}
 </div>

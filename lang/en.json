@@ -317,6 +317,7 @@
 "WW.Automation.Operations.ApplyEffect": "Apply Ongoing Effect",
 
 "WW.Automation.Condition.Label": "Condition",
+"WW.Automation.Condition.AndRestriction": "Condition & Restriction",
 "WW.Automation.Condition.None": "None",
 
 "WW.Automation.Condition.RollSuccess": "Roll - Success",

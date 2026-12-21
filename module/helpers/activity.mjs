@@ -156,7 +156,7 @@ export class Activity {
 
     if (step?.requestBreakdown) {
       for (const result of Object.values(step.requestBreakdown.results)) {
-        results.push(WWRoll.fromData(result.roll))
+        results.push(WWRoll.fromData(result.roll));
       }
     }
     
@@ -724,7 +724,6 @@ export class Activity {
         emptyContent: true
       }
     };
-    console.log(messageData)
     
     // Send message
     await ChatMessage.applyMode(messageData, game.settings.get('core', 'messageMode'));

@@ -118,11 +118,12 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
   /* -------------------------------------------- */
 
   async _prepareContext(options = {}) {
-    //console.log(this.activity.lastResolvedRollRequest)
     const fields = (new AutomationStepModel).schema.fields;
     const context = {
       ...await super._prepareContext(options),
       ...this.activity,
+      lastResolvedRoll: this.activity.lastResolvedRoll,
+      lastResolvedRollRequest: this.activity.lastResolvedRollRequest,
       fields,
       intField: makeIntField(),
       nullIntField: makeNullIntField(),
@@ -133,6 +134,7 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
     const sys = context.actor.system;
     const steps = context.system.steps;
 
+    // Prepare steps
     if (steps && steps.length) for (const [idx, step] of steps.entries()) {
       // Prepare Roll and Roll Request
       if (step.operation === 'roll' || step.operation === 'requestRoll') {
@@ -233,7 +235,6 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         // Prepare Roll Request breakdown
         const valid = [];
         const results = step.requestBreakdown.results;
-        //console.log(results)
         
         this.targets.valid.forEach(tar => {
           const targetResults = results?.[tar.id];
@@ -247,6 +248,28 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
         });
 
         step.requestBreakdownDisplay = valid;
+      }
+
+      // Prepare Instant Effect & Affliction
+      if (['damage', 'heal', 'healthLose', 'healthRegain', 'affliction'].includes(step.operation)) {
+        const lastRequest = this.activity.lastResolvedRollRequest;
+
+        // Prepare Last Roll Request breakdown display
+        if (lastRequest.results) {
+          const lastBreakdown = [];
+
+          lastRequest.results.forEach(roll => {
+            const actor = fromUuidSync(roll.options.actorUuid);
+
+            lastBreakdown.push({
+              roll,
+              img: actor.img,
+              name: actor.name
+            })
+          });
+
+          step.requestBreakdownDisplay = lastBreakdown;
+        }
       }
 
       // Restrictions
