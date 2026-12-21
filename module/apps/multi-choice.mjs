@@ -139,7 +139,7 @@ export default class MultiChoice extends HandlebarsApplicationMixin(ApplicationV
       case 'updateAfflictions': {
         const ActiveEffect = getDocumentClass("ActiveEffect");
 
-        for (const affId in CONFIG.WW.AFFLICTIONS) {
+        for (const affId in CONFIG.WW.AFFLICTION_LABELS) {
           if (selected[affId]) {
             const affliction = await ActiveEffect.fromStatusEffect(affId, {parent: opt.document});
             

@@ -570,7 +570,7 @@ WW.EFFECT_DURATION_PRESETS = {
   'nextTargetTurnEnd': 'WW.Effect.DurationPresets.NextTargetTurnEnd',
 }
 
-WW.AFFLICTIONS = {
+WW.AFFLICTION_LABELS = {
   'blinded': 'WW.Affliction.Blinded',
   'confused': 'WW.Affliction.Confused',
   'controlled': 'WW.Affliction.Controlled',

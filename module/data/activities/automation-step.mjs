@@ -91,7 +91,7 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
       affliction: new fields.SchemaField({
         key: makeRequiredStrField({
           initial: 'blinded',
-          choices: CONFIG.WW.AFFLICTIONS
+          choices: CONFIG.WW.AFFLICTION_LABELS
         })
       })
     }

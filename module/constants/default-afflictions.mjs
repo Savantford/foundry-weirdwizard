@@ -14,9 +14,9 @@ export class DefaultAfflictions {
       return {
         ... data,
         type: 'affliction',
-        name: _loc(CONFIG.WW.AFFLICTIONS[data.id]),
+        name: _loc(CONFIG.WW.AFFLICTION_LABELS[data.id]),
         tint: '#FF0900',
-        description: data.id.includes('impaired') ? _loc('WW.Affliction.ImpairedDesc') : _loc(CONFIG.WW.AFFLICTIONS[data.id] + 'Desc'),
+        description: data.id.includes('impaired') ? _loc('WW.Affliction.ImpairedDesc') : _loc(CONFIG.WW.AFFLICTION_LABELS[data.id] + 'Desc'),
         duration: { expiry: 'luckEnds' },
         system: {
           durationPreset: 'luckEnds',

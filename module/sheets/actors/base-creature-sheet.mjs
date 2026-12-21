@@ -666,7 +666,7 @@ export default class WWCreatureSheet extends WWActorSheet {
     
     // Create MultiChoice choices data
     CONFIG.statusEffects.forEach(a => {
-      if (a.id in CONFIG.WW.AFFLICTIONS) afflictions.push({
+      if (a.id in CONFIG.WW.AFFLICTION_LABELS) afflictions.push({
         id: a.id,
         label: a.name,
         img: a.img,

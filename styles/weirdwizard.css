@@ -5634,6 +5634,13 @@ details.document-card .card-header:hover::after {
         max-width: 3ch;
       }
     }
+
+    .affliction {
+      .icon {
+        height: 20px;
+        width: auto;
+      }
+    }
   }
 
   .form-footer {

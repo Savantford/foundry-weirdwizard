@@ -119,11 +119,15 @@ export default class ActivityApp extends HandlebarsApplicationMixin(ApplicationV
 
   async _prepareContext(options = {}) {
     const fields = (new AutomationStepModel).schema.fields;
+    const afflictions = game.settings.get('weirdwizard', 'availableAfflictions');
+    
     const context = {
       ...await super._prepareContext(options),
       ...this.activity,
       lastResolvedRoll: this.activity.lastResolvedRoll,
       lastResolvedRollRequest: this.activity.lastResolvedRollRequest,
+      afflictionIcons: Object.fromEntries(Object.entries(afflictions).map(([k, { img }]) => [k, img])),
+      
       fields,
       intField: makeIntField(),
       nullIntField: makeNullIntField(),

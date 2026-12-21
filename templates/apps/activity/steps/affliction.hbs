@@ -4,18 +4,24 @@
     <span class="stat-inline">
       <label>{{localize "WW.Affliction.Label"}}:</label>
 
+      {{#if (lookup @root.afflictionIcons affliction.key)}}<img class="icon mr-1" src="{{lookup @root.afflictionIcons affliction.key}}">{{/if}}
+
       {{formInput @root.fields.affliction.fields.key name=(concat "steps." index ".affliction.key") value=affliction.key localize=true blank=false}}
     </span>
-    
+  </div>
+
+  {{!-- Filters --}}
+  <h6 class="mt-2">{{localize "WW.Automation.Condition.AndRestriction"}}</h6>
+  
+  {{!-- Filter Row --}}
+  <div class="stat-row mb-1">
     {{!-- Condition --}}
     <span class="stat-inline">
-      <label>{{localize "WW.Automation.Condition.Label"}}:</label>
-
       {{formInput @root.fields.condition name=(concat "steps." index ".condition") value=condition localize=true blank=false}}
     </span>
 
     {{!-- Restriction --}}
-    <div class="split-button targeting-restriction mt-1">
+    <div class="split-button targeting-restriction">
       {{#each restrictions as |restriction|}}
       <button type="button" class="ui-control" data-action="targetingRestriction"
         data-restriction="{{ restriction.action }}" aria-pressed="{{ restriction.active }}">
@@ -24,4 +30,13 @@
       {{/each}}
     </div>
   </div>
+
+  {{!-- Last Resolved Rolls --}}
+  {{#if (and condition requestBreakdownDisplay)}}
+    {{!-- Roll Request Status --}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/roll-request-status.hbs"}}
+  {{else if (and condition targetBreakdownDisplay)}}
+    {{!-- Targets Box --}}
+    {{> "systems/weirdwizard/templates/apps/activity/steps/parts/targets-box.hbs"}}
+  {{/if}}
 </div>

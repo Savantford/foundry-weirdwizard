@@ -158,7 +158,7 @@ export function getAutomationStepSummary(step) {
 
     // Affliction
     case 'affliction': return {
-      title: `${_loc("WW.Affliction.Bestow", { affliction: _loc(CONFIG.WW.AFFLICTIONS[step.affliction.key]) })} ${conditionIcon}`,
+      title: `${_loc("WW.Affliction.Bestow", { affliction: _loc(CONFIG.WW.AFFLICTION_LABELS[step.affliction.key]) })} ${conditionIcon}`,
       subtitle: null
     };
 
