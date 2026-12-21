@@ -269,6 +269,7 @@ export function enemiesOrAllies(a, b) {
   if (!Number.isInteger(a)) a = a.disposition;
   if (!Number.isInteger(b)) b = b.disposition;
   
+  // Do the check and return
   if ((a === FRIENDLY && b === HOSTILE) || (a === HOSTILE && b === FRIENDLY)) return 'enemies';
   else return 'allies';
 }

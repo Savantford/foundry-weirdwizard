@@ -152,12 +152,43 @@ export class Activity {
 
   get lastResolvedRollRequest() {
     const step = this.system.steps.find(step => step.resolved && step.operation === "requestRoll");
+    const results = [];
+
+    if (step?.requestBreakdown) {
+      for (const result of Object.values(step.requestBreakdown.results)) {
+        results.push(WWRoll.fromData(result.roll))
+      }
+    }
     
-    return { step, breakdown: step?.requestBreakdown ?? null }
+    return {
+      step, results,
+      breakdown: step?.requestBreakdown ?? null
+    }
   }
 
   /* -------------------------------------------- */
   /*  Methods                                     */
+  /* -------------------------------------------- */
+
+  getLastRelevantRollsArray(step) {
+    return step.condition.includes('rollRequest') ? this.lastResolvedRollRequest.results : this.lastResolvedRoll.results;
+  }
+
+  /* -------------------------------------------- */
+
+  findCommonUuid = (rolls, target) => rolls.find(roll => {
+    const opts = roll.options;
+    const rollTarget = opts.target;
+    const rollActorUuid = opts.actorUuid;
+    const targetToken = fromUuidSync(target.uuid);
+    const targetActor = targetToken.actor;
+
+    // Compare and return result
+    if (rollTarget?.uuid === target.uuid) return true;
+    if (rollActorUuid === targetActor.uuid) return true;
+    return false;
+  });
+
   /* -------------------------------------------- */
 
   updateDamageExpression(step) {
@@ -346,6 +377,7 @@ export class Activity {
     const rollData = actor.getRollData();
     const rollOptions = {
       actor, item,
+      actorUuid: actor.uuid,
       template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
       originUuid: item ? item.uuid : actor.uuid, // TODO: Replace with item/actor
       attribute: attribute,
@@ -657,7 +689,7 @@ export class Activity {
     
     // Prepare rolls array
     const rollsArray = [];
-    const rolls = this.lastResolvedRoll.results;
+    const rolls = this.getLastRelevantRollsArray(step);
 
     const makeRoll = async target => await new WWRoll(data.value, actor.getRollData(), {
       template: "systems/weirdwizard/templates/sidebar/chat/roll.hbs",
@@ -665,7 +697,7 @@ export class Activity {
       target,
       dataset: {
         ... data,
-        conditionRollOutcome: target ? rolls.find(x => x.options.target.uuid === target.uuid)?.outcome : null
+        conditionRollOutcome: rolls.length && target ? this.findCommonUuid(rolls, target)?.outcome : null
       }
     }).evaluate();
 
@@ -681,7 +713,7 @@ export class Activity {
     // Prepare message data
     const messageData = {
       type: 'd6-roll',
-      rolls: rollsArray,
+      rolls: [... rollsArray],
       speaker: game.weirdwizard.utils.getSpeaker({ actor }),
       flavor,
       content: '',
@@ -692,6 +724,7 @@ export class Activity {
         emptyContent: true
       }
     };
+    console.log(messageData)
     
     // Send message
     await ChatMessage.applyMode(messageData, game.settings.get('core', 'messageMode'));
@@ -713,21 +746,34 @@ export class Activity {
   /* -------------------------------------------- */
 
   validateTarget(step, target) {
-    const rolls = this.lastResolvedRoll.results;
     const token = fromUuidSync(target.uuid);
+
+    // Determine the data to use
+    const rolls = this.getLastRelevantRollsArray(step);
     
     // Add Instant Effects
-    const roll = rolls.find(x => x.options.target?.uuid === target.uuid);
+    const roll = this.findCommonUuid(rolls, target);
     if (!roll) return true;
     
     // Validate condition
     let valid = true;
-
+    
     switch (step.condition) {
-      case 'rollSuccess': valid = roll.isSuccess; break;
-      case 'rollCriticalSuccess': valid = roll.isCriticalSuccess; break;
-      case 'rollFailure': valid = roll.isFailure; break;
-      case 'rollCriticalFailure': valid = roll.isCriticalFailure; break;
+      // Roll/Request: Success
+      case 'rollSuccess': 
+      case 'rollRequestSuccess': valid = roll.isSuccess; break;
+
+      // Roll/Request: Critical Success
+      case 'rollCriticalSuccess':
+      case 'rollRequestCriticalSuccess': valid = roll.isCriticalSuccess; break;
+
+      // Roll/Request: Failure
+      case 'rollFailure':
+      case 'rollRequestFailure': valid = roll.isFailure; break;
+
+      // Roll/Request: Critical Failure
+      case 'rollCriticalFailure':
+      case 'rollRequestCriticalFailure': valid = roll.isCriticalFailure; break;
     }
 
     // Validate restriction
