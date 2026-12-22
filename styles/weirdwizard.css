@@ -67,6 +67,7 @@ body {
   --sheet-input-height: 100%;
 
   /* Other */
+  --paper-color: #DEE0E2;
   --paper-bg: url(../assets/ui/backgrounds/paper.webp);
 
   /* Sheets */
@@ -1055,6 +1056,12 @@ body.theme-dark.application.weirdwizard .window-content {
   min-height: 1lh;
   line-height: normal;
   padding: 0;
+
+  option,
+  optgroup {
+    background: var(--paper-color);
+    border: none;
+  }
 }
 
 .weirdwizard select:hover:not([disabled]) {
