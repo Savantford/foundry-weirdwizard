@@ -708,7 +708,7 @@ export default class WWActor extends WWDocumentMixin(foundry.documents.Actor) {
       preset: 'size.normal',
       key: 'system.stats.size',
       value: stats.sizeNormal,
-      type: "upgrade",
+      type: "override",
       priority: 1
     })
 
