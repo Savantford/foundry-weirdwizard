@@ -1,7 +1,7 @@
 <div class="roll-settings">
   {{!-- Operation --}}
   <div class="stat-inline">
-    <label>{{localize "WW.Automation.Operations.Label"}}:</label>
+    <label>{{localize "WW.Automation.Operation.Label"}}:</label>
     
     {{formInput fields.operation name=(ifThen artificial "" (concat "system.autoSteps." idx ".operation")) disabled=artificial
       value=operation blank=false localize=true}}

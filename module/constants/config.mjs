@@ -317,22 +317,24 @@ WW.ARMOR_TYPES = {
 /* Automation Steps */
 
 WW.AUTOMATION_STEP_OPERATIONS = {
-  'target': 'WW.Automation.Operations.TargetTokens',
-  'roll': 'WW.Automation.Operations.RollAttribute',
-  'requestRoll': 'WW.Automation.Operations.RequestRoll',
-  'placeArea': 'WW.Automation.Operations.PlaceArea',
-  'damage': 'WW.Automation.Operations.Damage',
-  'heal': 'WW.Automation.Operations.Heal',
-  'healthLose': 'WW.Automation.Operations.HealthLose',
-  'healthRegain': 'WW.Automation.Operations.HealthRegain',
-  'affliction': 'WW.Automation.Operations.Affliction',
-  'activeEffect': 'WW.Automation.Operations.ApplyEffect'
+  'target': 'WW.Automation.Operation.TargetTokens',
+  'roll': 'WW.Automation.Operation.RollAttribute',
+  'requestRoll': 'WW.Automation.Operation.RequestRoll',
+  'requestMovement': 'WW.Automation.Operation.RequestMovement',
+  'placeArea': 'WW.Automation.Operation.PlaceArea',
+  'damage': 'WW.Automation.Operation.Damage',
+  'heal': 'WW.Automation.Operation.Heal',
+  'healthLose': 'WW.Automation.Operation.HealthLose',
+  'healthRegain': 'WW.Automation.Operation.HealthRegain',
+  'affliction': 'WW.Automation.Operation.Affliction',
+  'activeEffect': 'WW.Automation.Operation.ApplyEffect'
 },
 
 WW.AUTOMATION_STEP_ICONS = {
   'target': 'fa-regular fa-bullseye',
   'roll': 'fa-regular fa-dice-d20',
   'requestRoll': 'fa-regular fa-bell',
+  'requestMovement': 'fa-solid fa-arrows-split-up-and-left',
   'placeArea': 'fa-regular fa-arrows-up-down-left-right',
   'damage': 'fa-regular fa-burst',
   'heal': 'fa-regular fa-staff-snake',
@@ -346,18 +348,20 @@ WW.AUTOMATION_STEP_NEXT_LABELS = {
   'target': 'WW.Targeting.UseCurrent',
   'roll': 'WW.Roll.InChat',
   'requestRoll': 'WW.Roll.Request.ConfirmResults',
-  'damage': 'WW.Automation.Operations.Damage',
-  'heal': 'WW.Automation.Operations.Heal',
-  'healthLose': 'WW.Automation.Operations.HealthLose',
-  'healthRegain': 'WW.Automation.Operations.HealthRegain',
-  'affliction': 'WW.Automation.Operations.Affliction',
-  'activeEffect': 'WW.Automation.Operations.ApplyEffect'
+  'requestMovement': 'WW.Automation.ConfirmMovement',
+  'damage': 'WW.Automation.Operation.Damage',
+  'heal': 'WW.Automation.Operation.Heal',
+  'healthLose': 'WW.Automation.Operation.HealthLose',
+  'healthRegain': 'WW.Automation.Operation.HealthRegain',
+  'affliction': 'WW.Automation.Operation.Affliction',
+  'activeEffect': 'WW.Automation.Operation.ApplyEffect'
 }
 
 WW.AUTOMATION_STEP_NEXT_ICONS = {
   'target': 'fa-solid fa-user-check',
   'roll': 'fa-solid fa-dice',
   'requestRoll': 'fa-solid fa-list-check',
+  'requestMovement': 'fa-solid fa-list-check',
   'damage': 'fa-solid fa-burst',
   'heal': 'fa-solid fa-staff-snake',
   'healthLose': 'fa-solid fa-heart-circle-minus',
@@ -419,9 +423,9 @@ WW.ROLL_AGAINST = {
 /* Targeting */
 
 WW.TARGETING_OPERATIONS = {
-  'none': 'WW.Targeting.Operations.None',
-  'target': 'WW.Targeting.Operations.TargetTokens',
-  'placeArea': 'WW.Targeting.Operations.PlaceArea'
+  'none': 'WW.Targeting.Operation.None',
+  'target': 'WW.Targeting.Operation.TargetTokens',
+  'placeArea': 'WW.Targeting.Operation.PlaceArea'
 }
 
 WW.TARGETING_METHODS = {

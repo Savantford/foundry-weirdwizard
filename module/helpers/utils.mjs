@@ -142,6 +142,13 @@ export function getAutomationStepSummary(step) {
       };
     };
 
+    case 'requestMovement': {
+      return {
+        title: _loc(CONFIG.WW.AUTOMATION_STEP_OPERATIONS[step.operation]),
+        subtitle: _loc(step.movement.instruction ?? "WW.Movement.DefaultInstruction", { number: step.movement.value })
+      };
+    };
+
     case 'placeArea': return {
       title: _loc(CONFIG.WW.AUTOMATION_STEP_OPERATIONS[step.operation]),
       subtitle: areaInfo

@@ -79,6 +79,18 @@ export default class AutomationStepModel extends foundry.abstract.DataModel {
         })
       }),
 
+      // Movement
+      movement: new fields.SchemaField({
+        value: makeRequiredStrField({
+          placeholder: "WW.Movement.Placeholder",
+          initial: '1d6'
+        }),
+        instruction: makeRequiredStrField({
+          placeholder: "WW.Movement.Placeholder",
+          initial: "WW.Movement.InstructionDefault"
+        })
+      }),
+
       // Instant Effect
       instant: new fields.SchemaField({
         value: makeRequiredStrField({
