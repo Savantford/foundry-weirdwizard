@@ -348,7 +348,7 @@ WW.AUTOMATION_STEP_NEXT_LABELS = {
   'target': 'WW.Targeting.UseCurrent',
   'roll': 'WW.Roll.InChat',
   'requestRoll': 'WW.Roll.Request.ConfirmResults',
-  'requestMovement': 'WW.Automation.ConfirmMovement',
+  'requestMovement': 'WW.Movement.Confirm',
   'damage': 'WW.Automation.Operation.Damage',
   'heal': 'WW.Automation.Operation.Heal',
   'healthLose': 'WW.Automation.Operation.HealthLose',

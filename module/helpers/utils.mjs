@@ -145,7 +145,7 @@ export function getAutomationStepSummary(step) {
     case 'requestMovement': {
       return {
         title: _loc(CONFIG.WW.AUTOMATION_STEP_OPERATIONS[step.operation]),
-        subtitle: _loc(step.movement.instruction ?? "WW.Movement.DefaultInstruction", { number: step.movement.value })
+        subtitle: _loc(step.movement.instruction ?? "WW.Movement.DefaultInstruction", { value: step.movement.value })
       };
     };
 

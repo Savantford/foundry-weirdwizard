@@ -450,9 +450,13 @@
 "WW.Boons.ExtraBoons": "Extra boon(s) against this target",
 "WW.Boons.ExtraBanes": "Extra bane(s) against this target",
 
-"WW.Movement.Placeholder": "ie 5 or 1d6",
-"WW.Movement.InstructionDefault": "Move {number} yards",
-"WW.Movement.InstructionHint": "The instruction to display to players. Regardless of the instruction you write, make sure to include {number} somewhere, or the automation won't work.",
+"WW.Movement.Value": "Value",
+"WW.Movement.ValuePH": "ie 5 or 1d6",
+"WW.Movement.ValueTip": "The value in yards for the requested movement. It can be a dice expression or a flat number.",
+"WW.Movement.Instruction": "Instruction",
+"WW.Movement.InstructionDefault": "Move {value} yards",
+"WW.Movement.InstructionTip": "The instruction to display to players. Regardless of the instruction you write, make sure to include {value} somewhere, or the automation won't work.",
+"WW.Movement.Confirm": "Confirm movement",
 
 "WW.InstantEffect.MessageLabel.Damage": "Damage of {origin}",
 "WW.InstantEffect.MessageLabel.Heal": "Healing of {origin}",

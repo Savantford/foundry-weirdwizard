@@ -1,0 +1,51 @@
+<div class="movement">
+  <div class="stat-row">
+    {{!-- Operation --}}
+    <span class="stat-inline">
+      <label>{{localize "WW.Automation.Operation.Label"}}:</label>
+      
+      {{formInput fields.operation name=(ifThen artificial "" (concat "system.autoSteps." idx ".operation")) disabled=artificial
+        value=operation blank=false localize=true}}
+    </span>
+  </div>
+
+  <div class="stat-row">
+    {{!-- Instruction --}}
+    <span class="instruction stat-inline">
+      <label>{{localize "WW.Movement.Instruction"}}:</label>
+
+      {{formInput fields.movement.fields.instruction name=(ifThen artificial "" (concat "system.autoSteps." idx ".movement.instruction")) disabled=artificial
+        value=movement.instruction}}
+
+      <i class="fa-solid fa-circle-question info ml-1" data-tooltip="WW.Movement.InstructionTip"></i>
+    </span>
+
+    {{!-- Value --}}
+    <span class="value stat-inline">
+      <label>{{localize "WW.Movement.Value"}}:</label>
+
+      {{formInput fields.movement.fields.value name=(ifThen artificial "" (concat "system.autoSteps." idx ".movement.value")) disabled=artificial
+        value=movement.value}}
+      
+      <i class="fa-solid fa-circle-question info ml-1" data-tooltip="WW.Movement.ValueTip"></i>
+    </span>
+  </div>
+  
+  <div class="stat-row">
+    {{!-- Condition --}}
+    <span class="stat-inline">
+      <label>{{localize "WW.Automation.Condition.Label"}}:</label>
+      
+      {{formInput fields.condition name=(ifThen artificial "" (concat "system.autoSteps." idx ".condition")) disabled=artificial
+        value=condition localize=true blank=false}}
+    </span>
+
+    {{!-- Restriction --}}
+    <span class="stat-inline">
+      <label>{{localize "WW.Targeting.Restrictions.Label"}}:</label>
+
+      {{formInput fields.restriction name=(ifThen artificial "" (concat "system.autoSteps." idx ".restriction")) disabled=artificial
+        value=restriction localize=true blank=false}}
+    </span>
+  </div>
+</div>

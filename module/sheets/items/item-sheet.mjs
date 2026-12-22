@@ -82,9 +82,12 @@ export default class WWItemSheet extends WWSheetMixin(ItemSheetV2) {
         'systems/weirdwizard/templates/sheets/items/automation/step.hbs',
         'systems/weirdwizard/templates/sheets/items/automation/targeting.hbs',
         'systems/weirdwizard/templates/sheets/items/automation/roll.hbs',
+        'systems/weirdwizard/templates/sheets/items/automation/movement.hbs',
         'systems/weirdwizard/templates/sheets/items/automation/area.hbs',
         'systems/weirdwizard/templates/sheets/items/automation/instant-effect.hbs',
-        'systems/weirdwizard/templates/sheets/items/automation/affliction.hbs'
+        'systems/weirdwizard/templates/sheets/items/automation/affliction.hbs',
+        //'systems/weirdwizard/templates/sheets/items/automation/active-effect.hbs',
+        //'systems/weirdwizard/templates/sheets/items/automation/list-entry.hbs'
       ]
     },
     effects: {

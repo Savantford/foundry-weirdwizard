@@ -1948,6 +1948,20 @@ body.theme-dark.application.weirdwizard .window-content {
       font-weight: 900;
       color: #006920;
     }
+
+    .movement {
+      .value input {
+        max-width: 7ch;
+      }
+
+      .instruction {
+        flex: 1;
+
+        input {
+          min-width: 100px;
+        }
+      }
+    }
   }
 }
 
@@ -5616,6 +5630,16 @@ details.document-card .card-header:hover::after {
       .boons-display {
         text-align: center;
         width: 30px;
+      }
+    }
+
+    .movement {
+      .value input {
+        max-width: 30px;
+      }
+
+      .instruction input {
+        max-width: 100%;
       }
     }
 
